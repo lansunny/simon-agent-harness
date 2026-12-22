@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+.simon_state/
+*.sqlite
+*.sqlite-*
+*.db
+.env
+.env.*
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+tmp/

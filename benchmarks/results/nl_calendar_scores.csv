@@ -1,0 +1,161 @@
+method,key,category,earliest_required,answer,format_ok,legal_feasible,strict_target_match,reason,spec_exact_match,repair_used,certificate
+template_regex_only,nl_colloquial_01,relative_time,true,parse_error,false,false,false,parse_error,,,
+llm_direct,nl_colloquial_01,relative_time,true,"Monday, 11:00 - 12:00",true,true,true,,,,
+llm_generic_retry,nl_colloquial_01,relative_time,true,"Monday, 11:00 - 12:00",true,true,true,,,,
+neuro_symbolic_harness,nl_colloquial_01,relative_time,true,"Monday, 11:00 - 12:00",true,true,true,,true,false,"All earlier slots are blocked: 09:00-10:00 blocked by busy 09:30-11:00; 09:30-10:30 blocked by busy 09:30-11:00; 10:00-11:00 blocked by busy 09:30-11:00; 10:30-11:30 blocked by busy 09:30-11:00. Earliest feasible slot is Monday, 11:00 - 12:00."
+template_regex_only,nl_colloquial_02,relative_time,false,parse_error,false,false,false,parse_error,,,
+llm_direct,nl_colloquial_02,relative_time,false,"Tuesday, 08:30 - 09:00",true,true,true,,,,
+llm_generic_retry,nl_colloquial_02,relative_time,false,"Tuesday, 11:00 - 11:30",true,true,true,,,,
+neuro_symbolic_harness,nl_colloquial_02,relative_time,false,"Tuesday, 08:30 - 09:00",true,true,true,,true,false,"First feasible slot selected (Tuesday, 08:30 - 09:00); earliest_required=false."
+template_regex_only,nl_colloquial_03,relative_time,true,parse_error,false,false,false,parse_error,,,
+llm_direct,nl_colloquial_03,relative_time,true,"Wednesday, 13:30 - 15:00",true,true,true,,,,
+llm_generic_retry,nl_colloquial_03,relative_time,true,"Wednesday, 13:30 - 15:00",true,true,true,,,,
+neuro_symbolic_harness,nl_colloquial_03,relative_time,true,"Wednesday, 13:30 - 15:00",true,true,true,,true,false,"All earlier slots are blocked: 09:00-10:30 blocked by avoid 09:30-11:00; 09:30-11:00 blocked by avoid 09:30-11:00; 10:00-11:30 blocked by avoid 09:30-11:00; 10:30-12:00 blocked by avoid 09:30-11:00; 11:00-12:30 blocked by avoid 12:00-13:30; 11:30-13:00 blocked by avoid 12:00-13:30; 12:00-13:30 blocked by avoid 12:00-13:30; 12:30-14:00 blocked by avoid 12:00-13:30; 13:00-14:30 blocked by avoid 12:00-13:30. Earliest feasible slot is Wednesday, 13:30 - 15:00."
+template_regex_only,nl_colloquial_04,relative_time,false,parse_error,false,false,false,parse_error,,,
+llm_direct,nl_colloquial_04,relative_time,false,"Thursday, 10:00 - 10:30",true,true,true,,,,
+llm_generic_retry,nl_colloquial_04,relative_time,false,"Thursday, 15:30 - 16:00",true,true,true,,,,
+neuro_symbolic_harness,nl_colloquial_04,relative_time,false,"Thursday, 10:00 - 10:30",true,true,true,,true,false,"First feasible slot selected (Thursday, 10:00 - 10:30); earliest_required=false."
+template_regex_only,nl_colloquial_05,relative_time,false,parse_error,false,false,false,parse_error,,,
+llm_direct,nl_colloquial_05,relative_time,false,"Friday, 10:30 - 11:30",true,true,true,,,,
+llm_generic_retry,nl_colloquial_05,relative_time,false,"Friday, 14:00 - 15:00",true,true,true,,,,
+neuro_symbolic_harness,nl_colloquial_05,relative_time,false,"Friday, 10:30 - 11:30",true,true,true,,true,false,"First feasible slot selected (Friday, 10:30 - 11:30); earliest_required=false."
+template_regex_only,nl_colloquial_06,relative_time,true,parse_error,false,false,false,parse_error,,,
+llm_direct,nl_colloquial_06,relative_time,true,"Monday, 09:30 - 10:00",true,true,true,,,,
+llm_generic_retry,nl_colloquial_06,relative_time,true,"Monday, 09:30 - 10:00",true,true,true,,,,
+neuro_symbolic_harness,nl_colloquial_06,relative_time,true,"Monday, 09:30 - 10:00",true,true,true,,true,false,"All earlier slots are blocked: no earlier grid starts exist. Earliest feasible slot is Monday, 09:30 - 10:00."
+template_regex_only,nl_colloquial_07,relative_time,false,parse_error,false,false,false,parse_error,,,
+llm_direct,nl_colloquial_07,relative_time,false,"Wednesday, 15:00 - 16:30",true,true,true,,,,
+llm_generic_retry,nl_colloquial_07,relative_time,false,"Wednesday, 15:00 - 16:30",true,true,true,,,,
+neuro_symbolic_harness,nl_colloquial_07,relative_time,false,"Wednesday, 11:00 - 12:30",true,true,true,,true,false,"First feasible slot selected (Wednesday, 11:00 - 12:30); earliest_required=false."
+template_regex_only,nl_colloquial_08,revision,true,parse_error,false,false,false,parse_error,,,
+llm_direct,nl_colloquial_08,revision,true,"Monday, 09:00 - 10:00",true,true,true,,,,
+llm_generic_retry,nl_colloquial_08,revision,true,"Monday, 09:00 - 10:00",true,true,true,,,,
+neuro_symbolic_harness,nl_colloquial_08,revision,true,"Monday, 09:00 - 10:00",true,true,true,,true,false,"All earlier slots are blocked: no earlier grid starts exist. Earliest feasible slot is Monday, 09:00 - 10:00."
+template_regex_only,nl_colloquial_09,revision,false,parse_error,false,false,false,parse_error,,,
+llm_direct,nl_colloquial_09,revision,false,"Tuesday, 09:00 - 09:30",true,true,true,,,,
+llm_generic_retry,nl_colloquial_09,revision,false,"Tuesday, 09:00 - 09:30",true,true,true,,,,
+neuro_symbolic_harness,nl_colloquial_09,revision,false,"Tuesday, 09:00 - 09:30",true,true,true,,true,false,"First feasible slot selected (Tuesday, 09:00 - 09:30); earliest_required=false."
+template_regex_only,nl_colloquial_10,revision,true,parse_error,false,false,false,parse_error,,,
+llm_direct,nl_colloquial_10,revision,true,"Wednesday, 09:00 - 10:30",true,false,false,overlaps busy interval 10:00 - 11:00,,,
+llm_generic_retry,nl_colloquial_10,revision,true,"Wednesday, 11:00 - 12:30",true,true,true,,,,
+neuro_symbolic_harness,nl_colloquial_10,revision,true,"Wednesday, 11:00 - 12:30",true,true,true,,true,false,"All earlier slots are blocked: 09:00-10:30 blocked by busy 10:00-11:00; 09:30-11:00 blocked by busy 10:00-11:00; 10:00-11:30 blocked by busy 10:00-11:00; 10:30-12:00 blocked by busy 10:00-11:00. Earliest feasible slot is Wednesday, 11:00 - 12:30."
+template_regex_only,nl_colloquial_11,revision,false,parse_error,false,false,false,parse_error,,,
+llm_direct,nl_colloquial_11,revision,false,"Thursday, 10:00 - 11:00",true,true,true,,,,
+llm_generic_retry,nl_colloquial_11,revision,false,"Thursday, 16:30 - 17:30",true,true,true,,,,
+neuro_symbolic_harness,nl_colloquial_11,revision,false,"Thursday, 10:00 - 11:00",true,true,true,,true,false,"First feasible slot selected (Thursday, 10:00 - 11:00); earliest_required=false."
+template_regex_only,nl_colloquial_12,revision,false,parse_error,false,false,false,parse_error,,,
+llm_direct,nl_colloquial_12,revision,false,"Friday, 10:30 - 11:00",true,true,true,,,,
+llm_generic_retry,nl_colloquial_12,revision,false,"Friday, 10:30 - 11:00",true,true,true,,,,
+neuro_symbolic_harness,nl_colloquial_12,revision,false,"Friday, 09:00 - 09:30",true,true,true,,true,false,"First feasible slot selected (Friday, 09:00 - 09:30); earliest_required=false."
+template_regex_only,nl_colloquial_13,revision,true,parse_error,false,false,false,parse_error,,,
+llm_direct,nl_colloquial_13,revision,true,"Tuesday, 10:00 - 11:30",true,true,true,,,,
+llm_generic_retry,nl_colloquial_13,revision,true,"Tuesday, 10:00 - 11:30",true,true,true,,,,
+neuro_symbolic_harness,nl_colloquial_13,revision,true,"Tuesday, 10:00 - 11:30",true,true,true,,true,false,"All earlier slots are blocked: 08:30-10:00 blocked by busy 09:00-10:00; 09:00-10:30 blocked by busy 09:00-10:00; 09:30-11:00 blocked by busy 09:00-10:00. Earliest feasible slot is Tuesday, 10:00 - 11:30."
+template_regex_only,nl_colloquial_14,revision,false,parse_error,false,false,false,parse_error,,,
+llm_direct,nl_colloquial_14,revision,false,"Monday, 09:00 - 10:00",true,true,true,,,,
+llm_generic_retry,nl_colloquial_14,revision,false,"Monday, 11:30 - 12:30",true,true,true,,,,
+neuro_symbolic_harness,nl_colloquial_14,revision,false,"Monday, 09:00 - 10:00",true,true,true,,true,false,"First feasible slot selected (Monday, 09:00 - 10:00); earliest_required=false."
+template_regex_only,nl_colloquial_15,negation,true,parse_error,false,false,false,parse_error,,,
+llm_direct,nl_colloquial_15,negation,true,"Wednesday, 09:00 - 10:00",true,true,true,,,,
+llm_generic_retry,nl_colloquial_15,negation,true,"Wednesday, 11:00 - 12:00",true,true,false,not the earliest feasible slot; required earliest start is 09:00,,,
+neuro_symbolic_harness,nl_colloquial_15,negation,true,"Wednesday, 09:00 - 10:00",true,true,true,,true,false,"All earlier slots are blocked: no earlier grid starts exist. Earliest feasible slot is Wednesday, 09:00 - 10:00."
+template_regex_only,nl_colloquial_16,negation,false,parse_error,false,false,false,parse_error,,,
+llm_direct,nl_colloquial_16,negation,false,"Thursday, 09:00 - 09:30",true,true,true,,,,
+llm_generic_retry,nl_colloquial_16,negation,false,"Thursday, 09:00 - 09:30",true,true,true,,,,
+neuro_symbolic_harness,nl_colloquial_16,negation,false,"Thursday, 09:00 - 09:30",true,true,true,,true,false,"First feasible slot selected (Thursday, 09:00 - 09:30); earliest_required=false."
+template_regex_only,nl_colloquial_17,negation,true,parse_error,false,false,false,parse_error,,,
+llm_direct,nl_colloquial_17,negation,true,"Monday, 11:00 - 12:30",true,false,false,overlaps avoid interval 12:00 - 13:30,,,
+llm_generic_retry,nl_colloquial_17,negation,true,"Monday, 11:00 - 12:30",true,false,false,overlaps avoid interval 12:00 - 13:30,,,
+neuro_symbolic_harness,nl_colloquial_17,negation,true,"Monday, 13:30 - 15:00",true,true,true,,true,false,"All earlier slots are blocked: 10:00-11:30 blocked by busy 10:00-11:00; 10:30-12:00 blocked by busy 10:00-11:00; 11:00-12:30 blocked by avoid 12:00-13:30; 11:30-13:00 blocked by avoid 12:00-13:30; 12:00-13:30 blocked by avoid 12:00-13:30; 12:30-14:00 blocked by avoid 12:00-13:30; 13:00-14:30 blocked by avoid 12:00-13:30. Earliest feasible slot is Monday, 13:30 - 15:00."
+template_regex_only,nl_colloquial_18,negation,false,parse_error,false,false,false,parse_error,,,
+llm_direct,nl_colloquial_18,negation,false,"Tuesday, 11:00 - 12:00",true,true,true,,,,
+llm_generic_retry,nl_colloquial_18,negation,false,"Tuesday, 14:30 - 15:30",true,true,true,,,,
+neuro_symbolic_harness,nl_colloquial_18,negation,false,"Tuesday, 11:00 - 12:00",true,true,true,,true,false,"First feasible slot selected (Tuesday, 11:00 - 12:00); earliest_required=false."
+template_regex_only,nl_colloquial_19,negation,true,parse_error,false,false,false,parse_error,,,
+llm_direct,nl_colloquial_19,negation,true,"Friday, 09:00 - 09:30",true,true,true,,,,
+llm_generic_retry,nl_colloquial_19,negation,true,"Friday, 10:30 - 11:00",true,true,false,not the earliest feasible slot; required earliest start is 09:00,,,
+neuro_symbolic_harness,nl_colloquial_19,negation,true,"Friday, 09:00 - 09:30",true,true,true,,true,false,"All earlier slots are blocked: no earlier grid starts exist. Earliest feasible slot is Friday, 09:00 - 09:30."
+template_regex_only,nl_colloquial_20,negation,false,parse_error,false,false,false,parse_error,,,
+llm_direct,nl_colloquial_20,negation,false,"Wednesday, 15:30 - 16:30",true,true,true,,,,
+llm_generic_retry,nl_colloquial_20,negation,false,"Wednesday, 15:30 - 16:30",true,true,true,,,,
+neuro_symbolic_harness,nl_colloquial_20,negation,false,"Wednesday, 10:30 - 11:30",true,true,true,,true,false,"First feasible slot selected (Wednesday, 10:30 - 11:30); earliest_required=false."
+template_regex_only,nl_colloquial_21,negation,false,parse_error,false,false,false,parse_error,,,
+llm_direct,nl_colloquial_21,negation,false,"Thursday, 16:00 - 17:30",true,true,true,,,,
+llm_generic_retry,nl_colloquial_21,negation,false,"Thursday, 16:00 - 17:30",true,true,true,,,,
+neuro_symbolic_harness,nl_colloquial_21,negation,false,"Thursday, 13:30 - 15:00",true,true,true,,true,false,"First feasible slot selected (Thursday, 13:30 - 15:00); earliest_required=false."
+template_regex_only,nl_colloquial_22,multi_person,true,parse_error,false,false,false,parse_error,,,
+llm_direct,nl_colloquial_22,multi_person,true,"Tuesday, 09:00 - 10:00",true,true,true,,,,
+llm_generic_retry,nl_colloquial_22,multi_person,true,"Tuesday, 09:00 - 10:00",true,true,true,,,,
+neuro_symbolic_harness,nl_colloquial_22,multi_person,true,"Tuesday, 09:00 - 10:00",true,true,true,,true,false,"All earlier slots are blocked: no earlier grid starts exist. Earliest feasible slot is Tuesday, 09:00 - 10:00."
+template_regex_only,nl_colloquial_23,multi_person,false,parse_error,false,false,false,parse_error,,,
+llm_direct,nl_colloquial_23,multi_person,false,"Monday, 11:00 - 11:30",true,true,true,,,,
+llm_generic_retry,nl_colloquial_23,multi_person,false,"Monday, 11:00 - 11:30",true,true,true,,,,
+neuro_symbolic_harness,nl_colloquial_23,multi_person,false,"Monday, 09:00 - 09:30",true,true,true,,true,false,"First feasible slot selected (Monday, 09:00 - 09:30); earliest_required=false."
+template_regex_only,nl_colloquial_24,multi_person,true,parse_error,false,false,false,parse_error,,,
+llm_direct,nl_colloquial_24,multi_person,true,"Wednesday, 10:00 - 11:30",true,false,false,overlaps busy interval 10:30 - 12:00,,,
+llm_generic_retry,nl_colloquial_24,multi_person,true,"Wednesday, 15:00 - 16:30",true,false,false,overlaps busy interval 16:00 - 16:30,,,
+neuro_symbolic_harness,nl_colloquial_24,multi_person,true,"Wednesday, 16:30 - 18:00",true,true,true,,true,false,"All earlier slots are blocked: 10:00-11:30 blocked by busy 10:30-12:00; 10:30-12:00 blocked by busy 10:30-12:00; 11:00-12:30 blocked by busy 10:30-12:00, avoid 12:00-13:30; 11:30-13:00 blocked by busy 10:30-12:00, avoid 12:00-13:30; 12:00-13:30 blocked by avoid 12:00-13:30; 12:30-14:00 blocked by busy 13:30-15:00, avoid 12:00-13:30; 13:00-14:30 blocked by busy 13:30-15:00, avoid 12:00-13:30; 13:30-15:00 blocked by busy 13:30-15:00; 14:00-15:30 blocked by busy 13:30-15:00; 14:30-16:00 blocked by busy 13:30-15:00; 15:00-16:30 blocked by busy 16:00-16:30; 15:30-17:00 blocked by busy 16:00-16:30; 16:00-17:30 blocked by busy 16:00-16:30. Earliest feasible slot is Wednesday, 16:30 - 18:00."
+template_regex_only,nl_colloquial_25,multi_person,false,parse_error,false,false,false,parse_error,,,
+llm_direct,nl_colloquial_25,multi_person,false,"Thursday, 10:30 - 11:30",true,true,true,,,,
+llm_generic_retry,nl_colloquial_25,multi_person,false,"Thursday, 10:30 - 11:30",true,true,true,,,,
+neuro_symbolic_harness,nl_colloquial_25,multi_person,false,"Thursday, 10:30 - 11:30",true,true,true,,true,false,"First feasible slot selected (Thursday, 10:30 - 11:30); earliest_required=false."
+template_regex_only,nl_colloquial_26,multi_person,true,parse_error,false,false,false,parse_error,,,
+llm_direct,nl_colloquial_26,multi_person,true,"Friday, 09:00 - 09:30",true,true,true,,,,
+llm_generic_retry,nl_colloquial_26,multi_person,true,"Friday, 09:00 - 09:30",true,true,true,,,,
+neuro_symbolic_harness,nl_colloquial_26,multi_person,true,"Friday, 09:00 - 09:30",true,true,true,,true,false,"All earlier slots are blocked: no earlier grid starts exist. Earliest feasible slot is Friday, 09:00 - 09:30."
+template_regex_only,nl_colloquial_27,multi_person,false,parse_error,false,false,false,parse_error,,,
+llm_direct,nl_colloquial_27,multi_person,false,"Tuesday, 09:30 - 11:00",true,false,false,overlaps busy interval 10:00 - 11:00,,,
+llm_generic_retry,nl_colloquial_27,multi_person,false,"Tuesday, 11:00 - 12:30",true,false,false,overlaps busy interval 12:00 - 13:30,,,
+neuro_symbolic_harness,nl_colloquial_27,multi_person,false,"Tuesday, 13:30 - 15:00",true,true,true,,true,false,"First feasible slot selected (Tuesday, 13:30 - 15:00); earliest_required=false."
+template_regex_only,nl_colloquial_28,multi_person,false,parse_error,false,false,false,parse_error,,,
+llm_direct,nl_colloquial_28,multi_person,false,"Wednesday, 10:30 - 11:00",true,true,true,,,,
+llm_generic_retry,nl_colloquial_28,multi_person,false,"Wednesday, 10:30 - 11:00",true,true,true,,,,
+neuro_symbolic_harness,nl_colloquial_28,multi_person,false,"Wednesday, 09:00 - 09:30",true,true,true,,true,false,"First feasible slot selected (Wednesday, 09:00 - 09:30); earliest_required=false."
+template_regex_only,nl_colloquial_29,code_switch,true,parse_error,false,false,false,parse_error,,,
+llm_direct,nl_colloquial_29,code_switch,true,"Monday, 09:00 - 10:00",true,false,false,overlaps busy interval 09:30 - 10:30,,,
+llm_generic_retry,nl_colloquial_29,code_switch,true,"Monday, 10:30 - 11:30",true,true,true,,,,
+neuro_symbolic_harness,nl_colloquial_29,code_switch,true,"Monday, 10:30 - 11:30",true,true,true,,true,false,"All earlier slots are blocked: 09:00-10:00 blocked by busy 09:30-10:30; 09:30-10:30 blocked by busy 09:30-10:30; 10:00-11:00 blocked by busy 09:30-10:30. Earliest feasible slot is Monday, 10:30 - 11:30."
+template_regex_only,nl_colloquial_30,code_switch,false,parse_error,false,false,false,parse_error,,,
+llm_direct,nl_colloquial_30,code_switch,false,"Tuesday, 09:00 - 09:30",true,true,true,,,,
+llm_generic_retry,nl_colloquial_30,code_switch,false,"Tuesday, 09:00 - 09:30",true,true,true,,,,
+neuro_symbolic_harness,nl_colloquial_30,code_switch,false,"Tuesday, 09:00 - 09:30",true,true,true,,true,false,"First feasible slot selected (Tuesday, 09:00 - 09:30); earliest_required=false."
+template_regex_only,nl_colloquial_31,code_switch,true,parse_error,false,false,false,parse_error,,,
+llm_direct,nl_colloquial_31,code_switch,true,"Wednesday, 14:30 - 16:00",true,true,true,,,,
+llm_generic_retry,nl_colloquial_31,code_switch,true,"Wednesday, 14:30 - 16:00",true,true,true,,,,
+neuro_symbolic_harness,nl_colloquial_31,code_switch,true,"Wednesday, 14:30 - 16:00",true,true,true,,true,false,"All earlier slots are blocked: 10:00-11:30 blocked by busy 10:30-11:30; 10:30-12:00 blocked by busy 10:30-11:30; 11:00-12:30 blocked by busy 10:30-11:30, avoid 12:00-13:00; 11:30-13:00 blocked by avoid 12:00-13:00; 12:00-13:30 blocked by avoid 12:00-13:00; 12:30-14:00 blocked by busy 13:30-14:30, avoid 12:00-13:00; 13:00-14:30 blocked by busy 13:30-14:30; 13:30-15:00 blocked by busy 13:30-14:30; 14:00-15:30 blocked by busy 13:30-14:30. Earliest feasible slot is Wednesday, 14:30 - 16:00."
+template_regex_only,nl_colloquial_32,code_switch,false,parse_error,false,false,false,parse_error,,,
+llm_direct,nl_colloquial_32,code_switch,false,"Thursday, 11:00 - 12:00",true,true,true,,,,
+llm_generic_retry,nl_colloquial_32,code_switch,false,"Thursday, 11:00 - 12:00",true,true,true,,,,
+neuro_symbolic_harness,nl_colloquial_32,code_switch,false,"Thursday, 11:00 - 12:00",true,true,true,,true,false,"First feasible slot selected (Thursday, 11:00 - 12:00); earliest_required=false."
+template_regex_only,nl_colloquial_33,code_switch,true,parse_error,false,false,false,parse_error,,,
+llm_direct,nl_colloquial_33,code_switch,true,"Friday, 09:00 - 09:30",true,true,true,,,,
+llm_generic_retry,nl_colloquial_33,code_switch,true,"Friday, 09:00 - 09:30",true,true,true,,,,
+neuro_symbolic_harness,nl_colloquial_33,code_switch,true,"Friday, 09:00 - 09:30",true,true,true,,true,false,"All earlier slots are blocked: no earlier grid starts exist. Earliest feasible slot is Friday, 09:00 - 09:30."
+template_regex_only,nl_colloquial_34,code_switch,false,parse_error,false,false,false,parse_error,,,
+llm_direct,nl_colloquial_34,code_switch,false,"Monday, 14:30 - 16:00",true,true,true,,,,
+llm_generic_retry,nl_colloquial_34,code_switch,false,"Monday, 14:30 - 16:00",true,true,true,,,,
+neuro_symbolic_harness,nl_colloquial_34,code_switch,false,"Monday, 14:30 - 16:00",true,true,true,,true,false,"First feasible slot selected (Monday, 14:30 - 16:00); earliest_required=false."
+template_regex_only,nl_colloquial_35,duration_constraint,true,parse_error,false,false,false,parse_error,,,
+llm_direct,nl_colloquial_35,duration_constraint,true,"Tuesday, 11:00 - 12:30",true,false,false,overlaps avoid interval 12:00 - 13:00,,,
+llm_generic_retry,nl_colloquial_35,duration_constraint,true,"Tuesday, 15:00 - 16:30",true,true,true,,,,
+neuro_symbolic_harness,nl_colloquial_35,duration_constraint,true,"Tuesday, 15:00 - 16:30",true,true,true,,true,false,"All earlier slots are blocked: 09:00-10:30 blocked by busy 09:30-11:00; 09:30-11:00 blocked by busy 09:30-11:00; 10:00-11:30 blocked by busy 09:30-11:00; 10:30-12:00 blocked by busy 09:30-11:00; 11:00-12:30 blocked by avoid 12:00-13:00; 11:30-13:00 blocked by avoid 12:00-13:00; 12:00-13:30 blocked by avoid 12:00-13:00; 12:30-14:00 blocked by avoid 12:00-13:00; 13:00-14:30 blocked by busy 14:00-15:00; 13:30-15:00 blocked by busy 14:00-15:00; 14:00-15:30 blocked by busy 14:00-15:00; 14:30-16:00 blocked by busy 14:00-15:00. Earliest feasible slot is Tuesday, 15:00 - 16:30."
+template_regex_only,nl_colloquial_36,duration_constraint,false,parse_error,false,false,false,parse_error,,,
+llm_direct,nl_colloquial_36,duration_constraint,false,"Wednesday, 10:00 - 10:30",true,true,true,,,,
+llm_generic_retry,nl_colloquial_36,duration_constraint,false,"Wednesday, 10:00 - 10:30",true,true,true,,,,
+neuro_symbolic_harness,nl_colloquial_36,duration_constraint,false,"Wednesday, 10:00 - 10:30",true,true,true,,true,false,"First feasible slot selected (Wednesday, 10:00 - 10:30); earliest_required=false."
+template_regex_only,nl_colloquial_37,duration_constraint,true,parse_error,false,false,false,parse_error,,,
+llm_direct,nl_colloquial_37,duration_constraint,true,"Thursday, 09:00 - 10:30",true,false,false,overlaps busy interval 10:00 - 11:30,,,
+llm_generic_retry,nl_colloquial_37,duration_constraint,true,"Thursday, 15:00 - 16:30",true,true,false,not the earliest feasible slot; required earliest start is 11:30,,,
+neuro_symbolic_harness,nl_colloquial_37,duration_constraint,true,"Thursday, 11:30 - 13:00",true,true,true,,true,false,"All earlier slots are blocked: 09:00-10:30 blocked by busy 10:00-11:30; 09:30-11:00 blocked by busy 10:00-11:30; 10:00-11:30 blocked by busy 10:00-11:30; 10:30-12:00 blocked by busy 10:00-11:30; 11:00-12:30 blocked by busy 10:00-11:30. Earliest feasible slot is Thursday, 11:30 - 13:00."
+template_regex_only,nl_colloquial_38,duration_constraint,false,parse_error,false,false,false,parse_error,,,
+llm_direct,nl_colloquial_38,duration_constraint,false,"Friday, 11:00 - 12:30",true,true,true,,,,
+llm_generic_retry,nl_colloquial_38,duration_constraint,false,"Friday, 14:30 - 16:00",true,true,true,,,,
+neuro_symbolic_harness,nl_colloquial_38,duration_constraint,false,"Friday, 11:00 - 12:30",true,true,true,,true,false,"First feasible slot selected (Friday, 11:00 - 12:30); earliest_required=false."
+template_regex_only,nl_colloquial_39,duration_constraint,true,parse_error,false,false,false,parse_error,,,
+llm_direct,nl_colloquial_39,duration_constraint,true,"Monday, 10:30 - 11:00",true,true,true,,,,
+llm_generic_retry,nl_colloquial_39,duration_constraint,true,"Monday, 10:30 - 11:00",true,true,true,,,,
+neuro_symbolic_harness,nl_colloquial_39,duration_constraint,true,"Monday, 10:30 - 11:00",true,true,true,,true,false,"All earlier slots are blocked: 09:30-10:00 blocked by avoid 09:30-10:30; 10:00-10:30 blocked by avoid 09:30-10:30. Earliest feasible slot is Monday, 10:30 - 11:00."
+template_regex_only,nl_colloquial_40,duration_constraint,false,parse_error,false,false,false,parse_error,,,
+llm_direct,nl_colloquial_40,duration_constraint,false,"Tuesday, 16:00 - 17:00",true,true,true,,,,
+llm_generic_retry,nl_colloquial_40,duration_constraint,false,"Tuesday, 16:00 - 17:00",true,true,true,,,,
+neuro_symbolic_harness,nl_colloquial_40,duration_constraint,false,"Tuesday, 09:00 - 10:00",true,true,true,,true,false,"First feasible slot selected (Tuesday, 09:00 - 10:00); earliest_required=false."

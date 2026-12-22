@@ -1,0 +1,627 @@
+{
+  "meta": {
+    "baselines": [
+      "skip",
+      "entropy_reply",
+      "max_single_voi",
+      "instant_voi",
+      "timed_voi_unconstrained"
+    ],
+    "module": "voi_guard",
+    "n_per_regime": 128,
+    "n_total": 384,
+    "notes": [
+      "All numbers are measured on synthetic SafeVoiCase instances with deterministic seeds.",
+      "Plan-evaluation counts are instrumentation counts of component-plan solves, not wall-clock speedups and not real user outcomes.",
+      "Each policy count includes one skip/no-query baseline evaluation per instance (3 component solves without cache).",
+      "Full scoring evaluates all 6 queries x 3 timing/info branches x 3 components without caching or pruning.",
+      "Global-skip scoring skips a query only when no ordinary option references its factor; no component cache or UB pruning.",
+      "Expected total tasks and expected critical preservation are model expectations under the synthetic case semantics, not empirical user outcomes."
+    ],
+    "package": "Package 1: Risk-Guarded Time-Aware VOI (Safe-VOI)",
+    "policies": [
+      "skip",
+      "entropy_reply",
+      "max_single_voi",
+      "instant_voi",
+      "timed_voi_unconstrained",
+      "safe_voi_pruned"
+    ],
+    "regimes": [
+      "tight_critical",
+      "moderate_critical",
+      "prehold_enabled"
+    ],
+    "seeds": {
+      "moderate_critical": {
+        "end": 5227,
+        "i": "0..127",
+        "rule": "5100+i",
+        "start": 5100
+      },
+      "prehold_enabled": {
+        "end": 6227,
+        "i": "0..127",
+        "rule": "6100+i",
+        "start": 6100
+      },
+      "tight_critical": {
+        "end": 4227,
+        "i": "0..127",
+        "rule": "4100+i",
+        "start": 4100
+      }
+    },
+    "verification": {
+      "critical_safety": {
+        "prehold_safe_vs_timed": {
+          "agree": 128,
+          "rate": 1.0,
+          "safe_violations": 0,
+          "timed_violations": 0,
+          "total": 128
+        },
+        "safe_voi_pruned_mean_critical_preservation": 1.0,
+        "safe_voi_pruned_violations": 0,
+        "timed_voi_unconstrained_violations_by_regime": {
+          "moderate_critical": 4,
+          "prehold_enabled": 0,
+          "tight_critical": 29
+        }
+      },
+      "decomposition_crosscheck": {
+        "comparisons": 1416,
+        "instances": 24,
+        "max_abs_diff": 1.7763568394002505e-15,
+        "tolerance": 1e-09
+      },
+      "pruned_matches_safe_exact": {
+        "matched": 384,
+        "max_abs_score_diff": 0.0,
+        "tolerance": 1e-09,
+        "total": 384
+      },
+      "upper_bound": {
+        "checks": 2304,
+        "max_excess": 8.881784197001252e-16,
+        "min_slack": -8.881784197001252e-16,
+        "tolerance": 1e-08,
+        "violations": 0
+      }
+    }
+  },
+  "regimes": {
+    "moderate_critical": {
+      "n": 128,
+      "plan_evaluations": {
+        "component_cached_scored": 2968,
+        "full_scored": 7296,
+        "global_skip_scored": 5586,
+        "reduction_vs_full_pct": 81.82565789473684,
+        "reduction_vs_global_skip_pct": 76.26208378088077,
+        "safe_voi_pruned_scored": 1326
+      },
+      "policies": {
+        "entropy_reply": {
+          "action_counts": {
+            "0": 0,
+            "1": 22,
+            "2": 27,
+            "3": 34,
+            "4": 17,
+            "5": 14,
+            "6": 14
+          },
+          "mean_expected_critical_preservation": 0.7921875000000003,
+          "mean_expected_total_tasks": 3.602,
+          "query_ask_count": 128,
+          "worst_case_critical_violations": 68
+        },
+        "instant_voi": {
+          "action_counts": {
+            "0": 0,
+            "1": 1,
+            "2": 42,
+            "3": 61,
+            "4": 15,
+            "5": 6,
+            "6": 3
+          },
+          "mean_expected_critical_preservation": 0.7886718749999999,
+          "mean_expected_total_tasks": 3.655593749999999,
+          "query_ask_count": 128,
+          "worst_case_critical_violations": 58
+        },
+        "max_single_voi": {
+          "action_counts": {
+            "0": 1,
+            "1": 1,
+            "2": 43,
+            "3": 50,
+            "4": 18,
+            "5": 6,
+            "6": 9
+          },
+          "mean_expected_critical_preservation": 0.8691406250000002,
+          "mean_expected_total_tasks": 3.9036953124999987,
+          "query_ask_count": 127,
+          "worst_case_critical_violations": 45
+        },
+        "safe_voi_pruned": {
+          "action_counts": {
+            "0": 44,
+            "1": 6,
+            "2": 21,
+            "3": 24,
+            "4": 25,
+            "5": 5,
+            "6": 3
+          },
+          "mean_expected_critical_preservation": 1.0,
+          "mean_expected_total_tasks": 4.246666992187501,
+          "query_ask_count": 84,
+          "worst_case_critical_violations": 0
+        },
+        "skip": {
+          "action_counts": {
+            "0": 128,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "mean_expected_critical_preservation": 1.0,
+          "mean_expected_total_tasks": 4.074218750000001,
+          "query_ask_count": 0,
+          "worst_case_critical_violations": 0
+        },
+        "timed_voi_unconstrained": {
+          "action_counts": {
+            "0": 43,
+            "1": 6,
+            "2": 20,
+            "3": 27,
+            "4": 25,
+            "5": 4,
+            "6": 3
+          },
+          "mean_expected_critical_preservation": 0.9968750000000002,
+          "mean_expected_total_tasks": 4.259356445312501,
+          "query_ask_count": 85,
+          "worst_case_critical_violations": 4
+        }
+      },
+      "seeds": {
+        "end": 5227,
+        "start": 5100
+      },
+      "win_tie_loss_vs_baselines": {
+        "entropy_reply": {
+          "loss": 3,
+          "tie": 34,
+          "win": 91
+        },
+        "instant_voi": {
+          "loss": 3,
+          "tie": 45,
+          "win": 80
+        },
+        "max_single_voi": {
+          "loss": 3,
+          "tie": 55,
+          "win": 70
+        },
+        "skip": {
+          "loss": 0,
+          "tie": 44,
+          "win": 84
+        },
+        "timed_voi_unconstrained": {
+          "loss": 4,
+          "tie": 124,
+          "win": 0
+        }
+      }
+    },
+    "prehold_enabled": {
+      "n": 128,
+      "plan_evaluations": {
+        "component_cached_scored": 2966,
+        "full_scored": 7296,
+        "global_skip_scored": 5541,
+        "reduction_vs_full_pct": 72.64254385964912,
+        "reduction_vs_global_skip_pct": 63.97762136798411,
+        "safe_voi_pruned_scored": 1996
+      },
+      "policies": {
+        "entropy_reply": {
+          "action_counts": {
+            "0": 0,
+            "1": 32,
+            "2": 27,
+            "3": 16,
+            "4": 25,
+            "5": 16,
+            "6": 12
+          },
+          "mean_expected_critical_preservation": 1.0,
+          "mean_expected_total_tasks": 3.86928125,
+          "query_ask_count": 128,
+          "worst_case_critical_violations": 0
+        },
+        "instant_voi": {
+          "action_counts": {
+            "0": 0,
+            "1": 4,
+            "2": 48,
+            "3": 51,
+            "4": 20,
+            "5": 3,
+            "6": 2
+          },
+          "mean_expected_critical_preservation": 1.0,
+          "mean_expected_total_tasks": 3.7606904296874992,
+          "query_ask_count": 128,
+          "worst_case_critical_violations": 0
+        },
+        "max_single_voi": {
+          "action_counts": {
+            "0": 3,
+            "1": 8,
+            "2": 31,
+            "3": 47,
+            "4": 17,
+            "5": 11,
+            "6": 11
+          },
+          "mean_expected_critical_preservation": 1.0,
+          "mean_expected_total_tasks": 4.068912109374999,
+          "query_ask_count": 125,
+          "worst_case_critical_violations": 0
+        },
+        "safe_voi_pruned": {
+          "action_counts": {
+            "0": 43,
+            "1": 7,
+            "2": 20,
+            "3": 35,
+            "4": 14,
+            "5": 4,
+            "6": 5
+          },
+          "mean_expected_critical_preservation": 1.0,
+          "mean_expected_total_tasks": 4.3478701171875,
+          "query_ask_count": 85,
+          "worst_case_critical_violations": 0
+        },
+        "skip": {
+          "action_counts": {
+            "0": 128,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "mean_expected_critical_preservation": 1.0,
+          "mean_expected_total_tasks": 4.201953125000001,
+          "query_ask_count": 0,
+          "worst_case_critical_violations": 0
+        },
+        "timed_voi_unconstrained": {
+          "action_counts": {
+            "0": 43,
+            "1": 7,
+            "2": 20,
+            "3": 35,
+            "4": 14,
+            "5": 4,
+            "6": 5
+          },
+          "mean_expected_critical_preservation": 1.0,
+          "mean_expected_total_tasks": 4.3478701171875,
+          "query_ask_count": 85,
+          "worst_case_critical_violations": 0
+        }
+      },
+      "seeds": {
+        "end": 6227,
+        "start": 6100
+      },
+      "win_tie_loss_vs_baselines": {
+        "entropy_reply": {
+          "loss": 0,
+          "tie": 26,
+          "win": 102
+        },
+        "instant_voi": {
+          "loss": 0,
+          "tie": 47,
+          "win": 81
+        },
+        "max_single_voi": {
+          "loss": 0,
+          "tie": 57,
+          "win": 71
+        },
+        "skip": {
+          "loss": 0,
+          "tie": 43,
+          "win": 85
+        },
+        "timed_voi_unconstrained": {
+          "loss": 0,
+          "tie": 128,
+          "win": 0
+        }
+      }
+    },
+    "tight_critical": {
+      "n": 128,
+      "plan_evaluations": {
+        "component_cached_scored": 2979,
+        "full_scored": 7296,
+        "global_skip_scored": 5487,
+        "reduction_vs_full_pct": 89.67927631578947,
+        "reduction_vs_global_skip_pct": 86.27665390924003,
+        "safe_voi_pruned_scored": 753
+      },
+      "policies": {
+        "entropy_reply": {
+          "action_counts": {
+            "0": 0,
+            "1": 27,
+            "2": 25,
+            "3": 29,
+            "4": 14,
+            "5": 13,
+            "6": 20
+          },
+          "mean_expected_critical_preservation": 0.45078124999999986,
+          "mean_expected_total_tasks": 3.2424511718750018,
+          "query_ask_count": 128,
+          "worst_case_critical_violations": 103
+        },
+        "instant_voi": {
+          "action_counts": {
+            "0": 0,
+            "1": 3,
+            "2": 50,
+            "3": 47,
+            "4": 24,
+            "5": 0,
+            "6": 4
+          },
+          "mean_expected_critical_preservation": 0.402734375,
+          "mean_expected_total_tasks": 3.173068359375,
+          "query_ask_count": 128,
+          "worst_case_critical_violations": 103
+        },
+        "max_single_voi": {
+          "action_counts": {
+            "0": 0,
+            "1": 6,
+            "2": 38,
+            "3": 46,
+            "4": 25,
+            "5": 3,
+            "6": 10
+          },
+          "mean_expected_critical_preservation": 0.5554687500000001,
+          "mean_expected_total_tasks": 3.5389638671874994,
+          "query_ask_count": 128,
+          "worst_case_critical_violations": 100
+        },
+        "safe_voi_pruned": {
+          "action_counts": {
+            "0": 83,
+            "1": 2,
+            "2": 9,
+            "3": 20,
+            "4": 5,
+            "5": 2,
+            "6": 7
+          },
+          "mean_expected_critical_preservation": 1.0,
+          "mean_expected_total_tasks": 4.150338867187498,
+          "query_ask_count": 45,
+          "worst_case_critical_violations": 0
+        },
+        "skip": {
+          "action_counts": {
+            "0": 128,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "mean_expected_critical_preservation": 1.0,
+          "mean_expected_total_tasks": 4.070703124999999,
+          "query_ask_count": 0,
+          "worst_case_critical_violations": 0
+        },
+        "timed_voi_unconstrained": {
+          "action_counts": {
+            "0": 58,
+            "1": 2,
+            "2": 17,
+            "3": 31,
+            "4": 9,
+            "5": 2,
+            "6": 9
+          },
+          "mean_expected_critical_preservation": 0.9773437500000006,
+          "mean_expected_total_tasks": 4.195902343749999,
+          "query_ask_count": 70,
+          "worst_case_critical_violations": 29
+        }
+      },
+      "seeds": {
+        "end": 4227,
+        "start": 4100
+      },
+      "win_tie_loss_vs_baselines": {
+        "entropy_reply": {
+          "loss": 14,
+          "tie": 20,
+          "win": 94
+        },
+        "instant_voi": {
+          "loss": 16,
+          "tie": 20,
+          "win": 92
+        },
+        "max_single_voi": {
+          "loss": 22,
+          "tie": 24,
+          "win": 82
+        },
+        "skip": {
+          "loss": 0,
+          "tie": 83,
+          "win": 45
+        },
+        "timed_voi_unconstrained": {
+          "loss": 29,
+          "tie": 99,
+          "win": 0
+        }
+      }
+    }
+  },
+  "totals": {
+    "n": 384,
+    "plan_evaluations": {
+      "component_cached_scored": 8913,
+      "full_scored": 21888,
+      "global_skip_scored": 16614,
+      "reduction_vs_full_pct": 81.38249269005848,
+      "reduction_vs_global_skip_pct": 75.47249307812687,
+      "safe_voi_pruned_scored": 4075
+    },
+    "policies": {
+      "entropy_reply": {
+        "action_counts": {
+          "0": 0,
+          "1": 81,
+          "2": 79,
+          "3": 79,
+          "4": 56,
+          "5": 43,
+          "6": 46
+        },
+        "mean_expected_critical_preservation": 0.74765625,
+        "mean_expected_total_tasks": 3.571244140625,
+        "query_ask_count": 384,
+        "worst_case_critical_violations": 171
+      },
+      "instant_voi": {
+        "action_counts": {
+          "0": 0,
+          "1": 8,
+          "2": 140,
+          "3": 159,
+          "4": 59,
+          "5": 9,
+          "6": 9
+        },
+        "mean_expected_critical_preservation": 0.73046875,
+        "mean_expected_total_tasks": 3.5297841796875,
+        "query_ask_count": 384,
+        "worst_case_critical_violations": 161
+      },
+      "max_single_voi": {
+        "action_counts": {
+          "0": 4,
+          "1": 15,
+          "2": 112,
+          "3": 143,
+          "4": 60,
+          "5": 20,
+          "6": 30
+        },
+        "mean_expected_critical_preservation": 0.808203125,
+        "mean_expected_total_tasks": 3.837190429687499,
+        "query_ask_count": 380,
+        "worst_case_critical_violations": 145
+      },
+      "safe_voi_pruned": {
+        "action_counts": {
+          "0": 170,
+          "1": 15,
+          "2": 50,
+          "3": 79,
+          "4": 44,
+          "5": 11,
+          "6": 15
+        },
+        "mean_expected_critical_preservation": 1.0,
+        "mean_expected_total_tasks": 4.2482919921875,
+        "query_ask_count": 214,
+        "worst_case_critical_violations": 0
+      },
+      "skip": {
+        "action_counts": {
+          "0": 384,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "6": 0
+        },
+        "mean_expected_critical_preservation": 1.0,
+        "mean_expected_total_tasks": 4.1156250000000005,
+        "query_ask_count": 0,
+        "worst_case_critical_violations": 0
+      },
+      "timed_voi_unconstrained": {
+        "action_counts": {
+          "0": 144,
+          "1": 15,
+          "2": 57,
+          "3": 93,
+          "4": 48,
+          "5": 10,
+          "6": 17
+        },
+        "mean_expected_critical_preservation": 0.9914062500000003,
+        "mean_expected_total_tasks": 4.267709635416668,
+        "query_ask_count": 240,
+        "worst_case_critical_violations": 33
+      }
+    },
+    "win_tie_loss_vs_baselines": {
+      "entropy_reply": {
+        "loss": 17,
+        "tie": 80,
+        "win": 287
+      },
+      "instant_voi": {
+        "loss": 19,
+        "tie": 112,
+        "win": 253
+      },
+      "max_single_voi": {
+        "loss": 25,
+        "tie": 136,
+        "win": 223
+      },
+      "skip": {
+        "loss": 0,
+        "tie": 170,
+        "win": 214
+      },
+      "timed_voi_unconstrained": {
+        "loss": 33,
+        "tie": 351,
+        "win": 0
+      }
+    }
+  }
+}

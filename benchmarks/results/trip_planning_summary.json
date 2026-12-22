@@ -1,0 +1,1927 @@
+{
+  "colloquial_30": {
+    "by_num_cities": {
+      "3-5": 12,
+      "6-8": 6,
+      "9-10": 12
+    },
+    "llm_direct": {
+      "by_num_cities": {
+        "3-5": {
+          "n": 12,
+          "solve_rate": 0.083333333333,
+          "solved": 1
+        },
+        "6-8": {
+          "n": 6,
+          "solve_rate": 0.0,
+          "solved": 0
+        },
+        "9-10": {
+          "n": 12,
+          "solve_rate": 0.0,
+          "solved": 0
+        }
+      },
+      "correct": 1,
+      "format_ok": 30,
+      "format_ok_rate": 1.0,
+      "initial_spec_valid_count": null,
+      "initial_spec_valid_rate": null,
+      "method": "llm_direct",
+      "n": 30,
+      "num_cities_breakdown": {
+        "3-5": {
+          "n": 12,
+          "solve_rate": 0.083333333333,
+          "solved": 1
+        },
+        "6-8": {
+          "n": 6,
+          "solve_rate": 0.0,
+          "solved": 0
+        },
+        "9-10": {
+          "n": 12,
+          "solve_rate": 0.0,
+          "solved": 0
+        }
+      },
+      "repair_used_count": 0,
+      "solve_rate": 0.033333333333,
+      "solved": 1,
+      "spec_valid_count": null,
+      "spec_valid_rate": null,
+      "subset": "colloquial_30"
+    },
+    "mcnemar": {
+      "neuro_symbolic_harness_vs_llm_direct": {
+        "a_only": 26,
+        "b": 26,
+        "b_only": 0,
+        "c": 0,
+        "discordant": 26,
+        "p_value": 2.9802322387695312e-08
+      },
+      "neuro_symbolic_harness_vs_template_regex_only": {
+        "a_only": 27,
+        "b": 27,
+        "b_only": 0,
+        "c": 0,
+        "discordant": 27,
+        "p_value": 1.4901161193847656e-08
+      }
+    },
+    "methods": {
+      "llm_direct": {
+        "by_num_cities": {
+          "3-5": {
+            "n": 12,
+            "solve_rate": 0.083333333333,
+            "solved": 1
+          },
+          "6-8": {
+            "n": 6,
+            "solve_rate": 0.0,
+            "solved": 0
+          },
+          "9-10": {
+            "n": 12,
+            "solve_rate": 0.0,
+            "solved": 0
+          }
+        },
+        "correct": 1,
+        "format_ok": 30,
+        "format_ok_rate": 1.0,
+        "initial_spec_valid_count": null,
+        "initial_spec_valid_rate": null,
+        "method": "llm_direct",
+        "n": 30,
+        "num_cities_breakdown": {
+          "3-5": {
+            "n": 12,
+            "solve_rate": 0.083333333333,
+            "solved": 1
+          },
+          "6-8": {
+            "n": 6,
+            "solve_rate": 0.0,
+            "solved": 0
+          },
+          "9-10": {
+            "n": 12,
+            "solve_rate": 0.0,
+            "solved": 0
+          }
+        },
+        "repair_used_count": 0,
+        "solve_rate": 0.033333333333,
+        "solved": 1,
+        "spec_valid_count": null,
+        "spec_valid_rate": null,
+        "subset": "colloquial_30"
+      },
+      "neuro_symbolic_harness": {
+        "by_num_cities": {
+          "3-5": {
+            "n": 12,
+            "solve_rate": 1.0,
+            "solved": 12
+          },
+          "6-8": {
+            "n": 6,
+            "solve_rate": 0.833333333333,
+            "solved": 5
+          },
+          "9-10": {
+            "n": 12,
+            "solve_rate": 0.833333333333,
+            "solved": 10
+          }
+        },
+        "correct": 27,
+        "format_ok": 30,
+        "format_ok_rate": 1.0,
+        "initial_spec_valid_count": 30,
+        "initial_spec_valid_rate": 1.0,
+        "method": "neuro_symbolic_harness",
+        "n": 30,
+        "num_cities_breakdown": {
+          "3-5": {
+            "n": 12,
+            "solve_rate": 1.0,
+            "solved": 12
+          },
+          "6-8": {
+            "n": 6,
+            "solve_rate": 0.833333333333,
+            "solved": 5
+          },
+          "9-10": {
+            "n": 12,
+            "solve_rate": 0.833333333333,
+            "solved": 10
+          }
+        },
+        "repair_used_count": 0,
+        "solve_rate": 0.9,
+        "solved": 27,
+        "spec_valid_count": 30,
+        "spec_valid_rate": 1.0,
+        "subset": "colloquial_30"
+      },
+      "template_regex_only": {
+        "by_num_cities": {
+          "3-5": {
+            "n": 12,
+            "solve_rate": 0.0,
+            "solved": 0
+          },
+          "6-8": {
+            "n": 6,
+            "solve_rate": 0.0,
+            "solved": 0
+          },
+          "9-10": {
+            "n": 12,
+            "solve_rate": 0.0,
+            "solved": 0
+          }
+        },
+        "correct": 0,
+        "format_ok": 0,
+        "format_ok_rate": 0.0,
+        "initial_spec_valid_count": 0,
+        "initial_spec_valid_rate": 0.0,
+        "method": "template_regex_only",
+        "n": 30,
+        "num_cities_breakdown": {
+          "3-5": {
+            "n": 12,
+            "solve_rate": 0.0,
+            "solved": 0
+          },
+          "6-8": {
+            "n": 6,
+            "solve_rate": 0.0,
+            "solved": 0
+          },
+          "9-10": {
+            "n": 12,
+            "solve_rate": 0.0,
+            "solved": 0
+          }
+        },
+        "repair_used_count": 0,
+        "solve_rate": 0.0,
+        "solved": 0,
+        "spec_valid_count": 0,
+        "spec_valid_rate": 0.0,
+        "subset": "colloquial_30"
+      }
+    },
+    "n": 30,
+    "neuro_symbolic_harness": {
+      "by_num_cities": {
+        "3-5": {
+          "n": 12,
+          "solve_rate": 1.0,
+          "solved": 12
+        },
+        "6-8": {
+          "n": 6,
+          "solve_rate": 0.833333333333,
+          "solved": 5
+        },
+        "9-10": {
+          "n": 12,
+          "solve_rate": 0.833333333333,
+          "solved": 10
+        }
+      },
+      "correct": 27,
+      "format_ok": 30,
+      "format_ok_rate": 1.0,
+      "initial_spec_valid_count": 30,
+      "initial_spec_valid_rate": 1.0,
+      "method": "neuro_symbolic_harness",
+      "n": 30,
+      "num_cities_breakdown": {
+        "3-5": {
+          "n": 12,
+          "solve_rate": 1.0,
+          "solved": 12
+        },
+        "6-8": {
+          "n": 6,
+          "solve_rate": 0.833333333333,
+          "solved": 5
+        },
+        "9-10": {
+          "n": 12,
+          "solve_rate": 0.833333333333,
+          "solved": 10
+        }
+      },
+      "repair_used_count": 0,
+      "solve_rate": 0.9,
+      "solved": 27,
+      "spec_valid_count": 30,
+      "spec_valid_rate": 1.0,
+      "subset": "colloquial_30"
+    },
+    "subset": "colloquial_30",
+    "template_regex_only": {
+      "by_num_cities": {
+        "3-5": {
+          "n": 12,
+          "solve_rate": 0.0,
+          "solved": 0
+        },
+        "6-8": {
+          "n": 6,
+          "solve_rate": 0.0,
+          "solved": 0
+        },
+        "9-10": {
+          "n": 12,
+          "solve_rate": 0.0,
+          "solved": 0
+        }
+      },
+      "correct": 0,
+      "format_ok": 0,
+      "format_ok_rate": 0.0,
+      "initial_spec_valid_count": 0,
+      "initial_spec_valid_rate": 0.0,
+      "method": "template_regex_only",
+      "n": 30,
+      "num_cities_breakdown": {
+        "3-5": {
+          "n": 12,
+          "solve_rate": 0.0,
+          "solved": 0
+        },
+        "6-8": {
+          "n": 6,
+          "solve_rate": 0.0,
+          "solved": 0
+        },
+        "9-10": {
+          "n": 12,
+          "solve_rate": 0.0,
+          "solved": 0
+        }
+      },
+      "repair_used_count": 0,
+      "solve_rate": 0.0,
+      "solved": 0,
+      "spec_valid_count": 0,
+      "spec_valid_rate": 0.0,
+      "subset": "colloquial_30"
+    }
+  },
+  "english_50": {
+    "by_num_cities": {
+      "3-5": 20,
+      "6-8": 18,
+      "9-10": 12
+    },
+    "llm_direct": {
+      "by_num_cities": {
+        "3-5": {
+          "n": 20,
+          "solve_rate": 0.2,
+          "solved": 4
+        },
+        "6-8": {
+          "n": 18,
+          "solve_rate": 0.055555555556,
+          "solved": 1
+        },
+        "9-10": {
+          "n": 12,
+          "solve_rate": 0.0,
+          "solved": 0
+        }
+      },
+      "correct": 5,
+      "format_ok": 49,
+      "format_ok_rate": 0.98,
+      "initial_spec_valid_count": null,
+      "initial_spec_valid_rate": null,
+      "method": "llm_direct",
+      "n": 50,
+      "num_cities_breakdown": {
+        "3-5": {
+          "n": 20,
+          "solve_rate": 0.2,
+          "solved": 4
+        },
+        "6-8": {
+          "n": 18,
+          "solve_rate": 0.055555555556,
+          "solved": 1
+        },
+        "9-10": {
+          "n": 12,
+          "solve_rate": 0.0,
+          "solved": 0
+        }
+      },
+      "repair_used_count": 0,
+      "solve_rate": 0.1,
+      "solved": 5,
+      "spec_valid_count": null,
+      "spec_valid_rate": null,
+      "subset": "english_50"
+    },
+    "llm_self_check": {
+      "by_num_cities": {
+        "3-5": {
+          "n": 20,
+          "solve_rate": 0.2,
+          "solved": 4
+        },
+        "6-8": {
+          "n": 18,
+          "solve_rate": 0.055555555556,
+          "solved": 1
+        },
+        "9-10": {
+          "n": 12,
+          "solve_rate": 0.0,
+          "solved": 0
+        }
+      },
+      "correct": 5,
+      "format_ok": 50,
+      "format_ok_rate": 1.0,
+      "initial_spec_valid_count": null,
+      "initial_spec_valid_rate": null,
+      "method": "llm_self_check",
+      "n": 50,
+      "num_cities_breakdown": {
+        "3-5": {
+          "n": 20,
+          "solve_rate": 0.2,
+          "solved": 4
+        },
+        "6-8": {
+          "n": 18,
+          "solve_rate": 0.055555555556,
+          "solved": 1
+        },
+        "9-10": {
+          "n": 12,
+          "solve_rate": 0.0,
+          "solved": 0
+        }
+      },
+      "repair_used_count": 0,
+      "solve_rate": 0.1,
+      "solved": 5,
+      "spec_valid_count": null,
+      "spec_valid_rate": null,
+      "subset": "english_50"
+    },
+    "mcnemar": {
+      "neuro_symbolic_harness_vs_llm_direct": {
+        "a_only": 38,
+        "b": 38,
+        "b_only": 1,
+        "c": 1,
+        "discordant": 39,
+        "p_value": 1.4551915228366852e-10
+      },
+      "neuro_symbolic_harness_vs_llm_self_check": {
+        "a_only": 38,
+        "b": 38,
+        "b_only": 1,
+        "c": 1,
+        "discordant": 39,
+        "p_value": 1.4551915228366852e-10
+      },
+      "neuro_symbolic_harness_vs_template_regex_oracle": {
+        "a_only": 0,
+        "b": 0,
+        "b_only": 7,
+        "c": 7,
+        "discordant": 7,
+        "p_value": 0.015625
+      }
+    },
+    "methods": {
+      "llm_direct": {
+        "by_num_cities": {
+          "3-5": {
+            "n": 20,
+            "solve_rate": 0.2,
+            "solved": 4
+          },
+          "6-8": {
+            "n": 18,
+            "solve_rate": 0.055555555556,
+            "solved": 1
+          },
+          "9-10": {
+            "n": 12,
+            "solve_rate": 0.0,
+            "solved": 0
+          }
+        },
+        "correct": 5,
+        "format_ok": 49,
+        "format_ok_rate": 0.98,
+        "initial_spec_valid_count": null,
+        "initial_spec_valid_rate": null,
+        "method": "llm_direct",
+        "n": 50,
+        "num_cities_breakdown": {
+          "3-5": {
+            "n": 20,
+            "solve_rate": 0.2,
+            "solved": 4
+          },
+          "6-8": {
+            "n": 18,
+            "solve_rate": 0.055555555556,
+            "solved": 1
+          },
+          "9-10": {
+            "n": 12,
+            "solve_rate": 0.0,
+            "solved": 0
+          }
+        },
+        "repair_used_count": 0,
+        "solve_rate": 0.1,
+        "solved": 5,
+        "spec_valid_count": null,
+        "spec_valid_rate": null,
+        "subset": "english_50"
+      },
+      "llm_self_check": {
+        "by_num_cities": {
+          "3-5": {
+            "n": 20,
+            "solve_rate": 0.2,
+            "solved": 4
+          },
+          "6-8": {
+            "n": 18,
+            "solve_rate": 0.055555555556,
+            "solved": 1
+          },
+          "9-10": {
+            "n": 12,
+            "solve_rate": 0.0,
+            "solved": 0
+          }
+        },
+        "correct": 5,
+        "format_ok": 50,
+        "format_ok_rate": 1.0,
+        "initial_spec_valid_count": null,
+        "initial_spec_valid_rate": null,
+        "method": "llm_self_check",
+        "n": 50,
+        "num_cities_breakdown": {
+          "3-5": {
+            "n": 20,
+            "solve_rate": 0.2,
+            "solved": 4
+          },
+          "6-8": {
+            "n": 18,
+            "solve_rate": 0.055555555556,
+            "solved": 1
+          },
+          "9-10": {
+            "n": 12,
+            "solve_rate": 0.0,
+            "solved": 0
+          }
+        },
+        "repair_used_count": 0,
+        "solve_rate": 0.1,
+        "solved": 5,
+        "spec_valid_count": null,
+        "spec_valid_rate": null,
+        "subset": "english_50"
+      },
+      "neuro_symbolic_harness": {
+        "by_num_cities": {
+          "3-5": {
+            "n": 20,
+            "solve_rate": 0.9,
+            "solved": 18
+          },
+          "6-8": {
+            "n": 18,
+            "solve_rate": 0.777777777778,
+            "solved": 14
+          },
+          "9-10": {
+            "n": 12,
+            "solve_rate": 0.833333333333,
+            "solved": 10
+          }
+        },
+        "correct": 42,
+        "format_ok": 49,
+        "format_ok_rate": 0.98,
+        "initial_spec_valid_count": 49,
+        "initial_spec_valid_rate": 0.98,
+        "method": "neuro_symbolic_harness",
+        "n": 50,
+        "num_cities_breakdown": {
+          "3-5": {
+            "n": 20,
+            "solve_rate": 0.9,
+            "solved": 18
+          },
+          "6-8": {
+            "n": 18,
+            "solve_rate": 0.777777777778,
+            "solved": 14
+          },
+          "9-10": {
+            "n": 12,
+            "solve_rate": 0.833333333333,
+            "solved": 10
+          }
+        },
+        "repair_used_count": 1,
+        "solve_rate": 0.84,
+        "solved": 42,
+        "spec_valid_count": 49,
+        "spec_valid_rate": 0.98,
+        "subset": "english_50"
+      },
+      "template_regex_oracle": {
+        "by_num_cities": {
+          "3-5": {
+            "n": 20,
+            "solve_rate": 1.0,
+            "solved": 20
+          },
+          "6-8": {
+            "n": 18,
+            "solve_rate": 0.944444444444,
+            "solved": 17
+          },
+          "9-10": {
+            "n": 12,
+            "solve_rate": 1.0,
+            "solved": 12
+          }
+        },
+        "correct": 49,
+        "format_ok": 50,
+        "format_ok_rate": 1.0,
+        "initial_spec_valid_count": 50,
+        "initial_spec_valid_rate": 1.0,
+        "method": "template_regex_oracle",
+        "n": 50,
+        "num_cities_breakdown": {
+          "3-5": {
+            "n": 20,
+            "solve_rate": 1.0,
+            "solved": 20
+          },
+          "6-8": {
+            "n": 18,
+            "solve_rate": 0.944444444444,
+            "solved": 17
+          },
+          "9-10": {
+            "n": 12,
+            "solve_rate": 1.0,
+            "solved": 12
+          }
+        },
+        "repair_used_count": 0,
+        "solve_rate": 0.98,
+        "solved": 49,
+        "spec_valid_count": 50,
+        "spec_valid_rate": 1.0,
+        "subset": "english_50"
+      }
+    },
+    "n": 50,
+    "neuro_symbolic_harness": {
+      "by_num_cities": {
+        "3-5": {
+          "n": 20,
+          "solve_rate": 0.9,
+          "solved": 18
+        },
+        "6-8": {
+          "n": 18,
+          "solve_rate": 0.777777777778,
+          "solved": 14
+        },
+        "9-10": {
+          "n": 12,
+          "solve_rate": 0.833333333333,
+          "solved": 10
+        }
+      },
+      "correct": 42,
+      "format_ok": 49,
+      "format_ok_rate": 0.98,
+      "initial_spec_valid_count": 49,
+      "initial_spec_valid_rate": 0.98,
+      "method": "neuro_symbolic_harness",
+      "n": 50,
+      "num_cities_breakdown": {
+        "3-5": {
+          "n": 20,
+          "solve_rate": 0.9,
+          "solved": 18
+        },
+        "6-8": {
+          "n": 18,
+          "solve_rate": 0.777777777778,
+          "solved": 14
+        },
+        "9-10": {
+          "n": 12,
+          "solve_rate": 0.833333333333,
+          "solved": 10
+        }
+      },
+      "repair_used_count": 1,
+      "solve_rate": 0.84,
+      "solved": 42,
+      "spec_valid_count": 49,
+      "spec_valid_rate": 0.98,
+      "subset": "english_50"
+    },
+    "subset": "english_50",
+    "template_regex_oracle": {
+      "by_num_cities": {
+        "3-5": {
+          "n": 20,
+          "solve_rate": 1.0,
+          "solved": 20
+        },
+        "6-8": {
+          "n": 18,
+          "solve_rate": 0.944444444444,
+          "solved": 17
+        },
+        "9-10": {
+          "n": 12,
+          "solve_rate": 1.0,
+          "solved": 12
+        }
+      },
+      "correct": 49,
+      "format_ok": 50,
+      "format_ok_rate": 1.0,
+      "initial_spec_valid_count": 50,
+      "initial_spec_valid_rate": 1.0,
+      "method": "template_regex_oracle",
+      "n": 50,
+      "num_cities_breakdown": {
+        "3-5": {
+          "n": 20,
+          "solve_rate": 1.0,
+          "solved": 20
+        },
+        "6-8": {
+          "n": 18,
+          "solve_rate": 0.944444444444,
+          "solved": 17
+        },
+        "9-10": {
+          "n": 12,
+          "solve_rate": 1.0,
+          "solved": 12
+        }
+      },
+      "repair_used_count": 0,
+      "solve_rate": 0.98,
+      "solved": 49,
+      "spec_valid_count": 50,
+      "spec_valid_rate": 1.0,
+      "subset": "english_50"
+    }
+  },
+  "mcnemar": {
+    "colloquial_30": {
+      "neuro_symbolic_harness_vs_llm_direct": {
+        "a_only": 26,
+        "b": 26,
+        "b_only": 0,
+        "c": 0,
+        "discordant": 26,
+        "p_value": 2.9802322387695312e-08
+      },
+      "neuro_symbolic_harness_vs_template_regex_only": {
+        "a_only": 27,
+        "b": 27,
+        "b_only": 0,
+        "c": 0,
+        "discordant": 27,
+        "p_value": 1.4901161193847656e-08
+      }
+    },
+    "english_50": {
+      "neuro_symbolic_harness_vs_llm_direct": {
+        "a_only": 38,
+        "b": 38,
+        "b_only": 1,
+        "c": 1,
+        "discordant": 39,
+        "p_value": 1.4551915228366852e-10
+      },
+      "neuro_symbolic_harness_vs_llm_self_check": {
+        "a_only": 38,
+        "b": 38,
+        "b_only": 1,
+        "c": 1,
+        "discordant": 39,
+        "p_value": 1.4551915228366852e-10
+      },
+      "neuro_symbolic_harness_vs_template_regex_oracle": {
+        "a_only": 0,
+        "b": 0,
+        "b_only": 7,
+        "c": 7,
+        "discordant": 7,
+        "p_value": 0.015625
+      }
+    }
+  },
+  "meta": {
+    "benchmark": "natural_plan_trip_planning",
+    "cache_completion_tokens": 55707,
+    "cache_prompt_tokens": 88085,
+    "cache_records": 211,
+    "city_buckets": [
+      "3-5",
+      "6-8",
+      "9-10"
+    ],
+    "colloquial_total": 30,
+    "english_total": 50,
+    "n_total": 80,
+    "notes": [
+      "Official English tasks are from Google DeepMind Natural Plan Trip Planning (50 tasks).",
+      "Colloquial subset contains 30 deterministic Chinese/bilingual paraphrases generated from the first 30 official tasks sorted by key.",
+      "Scoring uses Google's official trip_planning evaluator exact-match logic.",
+      "All outputs are deterministic and contain no timestamps."
+    ],
+    "subsets": [
+      "english_50",
+      "colloquial_30"
+    ]
+  },
+  "methods": {
+    "colloquial_30": {
+      "llm_direct": {
+        "by_num_cities": {
+          "3-5": {
+            "n": 12,
+            "solve_rate": 0.083333333333,
+            "solved": 1
+          },
+          "6-8": {
+            "n": 6,
+            "solve_rate": 0.0,
+            "solved": 0
+          },
+          "9-10": {
+            "n": 12,
+            "solve_rate": 0.0,
+            "solved": 0
+          }
+        },
+        "correct": 1,
+        "format_ok": 30,
+        "format_ok_rate": 1.0,
+        "initial_spec_valid_count": null,
+        "initial_spec_valid_rate": null,
+        "method": "llm_direct",
+        "n": 30,
+        "num_cities_breakdown": {
+          "3-5": {
+            "n": 12,
+            "solve_rate": 0.083333333333,
+            "solved": 1
+          },
+          "6-8": {
+            "n": 6,
+            "solve_rate": 0.0,
+            "solved": 0
+          },
+          "9-10": {
+            "n": 12,
+            "solve_rate": 0.0,
+            "solved": 0
+          }
+        },
+        "repair_used_count": 0,
+        "solve_rate": 0.033333333333,
+        "solved": 1,
+        "spec_valid_count": null,
+        "spec_valid_rate": null,
+        "subset": "colloquial_30"
+      },
+      "neuro_symbolic_harness": {
+        "by_num_cities": {
+          "3-5": {
+            "n": 12,
+            "solve_rate": 1.0,
+            "solved": 12
+          },
+          "6-8": {
+            "n": 6,
+            "solve_rate": 0.833333333333,
+            "solved": 5
+          },
+          "9-10": {
+            "n": 12,
+            "solve_rate": 0.833333333333,
+            "solved": 10
+          }
+        },
+        "correct": 27,
+        "format_ok": 30,
+        "format_ok_rate": 1.0,
+        "initial_spec_valid_count": 30,
+        "initial_spec_valid_rate": 1.0,
+        "method": "neuro_symbolic_harness",
+        "n": 30,
+        "num_cities_breakdown": {
+          "3-5": {
+            "n": 12,
+            "solve_rate": 1.0,
+            "solved": 12
+          },
+          "6-8": {
+            "n": 6,
+            "solve_rate": 0.833333333333,
+            "solved": 5
+          },
+          "9-10": {
+            "n": 12,
+            "solve_rate": 0.833333333333,
+            "solved": 10
+          }
+        },
+        "repair_used_count": 0,
+        "solve_rate": 0.9,
+        "solved": 27,
+        "spec_valid_count": 30,
+        "spec_valid_rate": 1.0,
+        "subset": "colloquial_30"
+      },
+      "template_regex_only": {
+        "by_num_cities": {
+          "3-5": {
+            "n": 12,
+            "solve_rate": 0.0,
+            "solved": 0
+          },
+          "6-8": {
+            "n": 6,
+            "solve_rate": 0.0,
+            "solved": 0
+          },
+          "9-10": {
+            "n": 12,
+            "solve_rate": 0.0,
+            "solved": 0
+          }
+        },
+        "correct": 0,
+        "format_ok": 0,
+        "format_ok_rate": 0.0,
+        "initial_spec_valid_count": 0,
+        "initial_spec_valid_rate": 0.0,
+        "method": "template_regex_only",
+        "n": 30,
+        "num_cities_breakdown": {
+          "3-5": {
+            "n": 12,
+            "solve_rate": 0.0,
+            "solved": 0
+          },
+          "6-8": {
+            "n": 6,
+            "solve_rate": 0.0,
+            "solved": 0
+          },
+          "9-10": {
+            "n": 12,
+            "solve_rate": 0.0,
+            "solved": 0
+          }
+        },
+        "repair_used_count": 0,
+        "solve_rate": 0.0,
+        "solved": 0,
+        "spec_valid_count": 0,
+        "spec_valid_rate": 0.0,
+        "subset": "colloquial_30"
+      }
+    },
+    "english_50": {
+      "llm_direct": {
+        "by_num_cities": {
+          "3-5": {
+            "n": 20,
+            "solve_rate": 0.2,
+            "solved": 4
+          },
+          "6-8": {
+            "n": 18,
+            "solve_rate": 0.055555555556,
+            "solved": 1
+          },
+          "9-10": {
+            "n": 12,
+            "solve_rate": 0.0,
+            "solved": 0
+          }
+        },
+        "correct": 5,
+        "format_ok": 49,
+        "format_ok_rate": 0.98,
+        "initial_spec_valid_count": null,
+        "initial_spec_valid_rate": null,
+        "method": "llm_direct",
+        "n": 50,
+        "num_cities_breakdown": {
+          "3-5": {
+            "n": 20,
+            "solve_rate": 0.2,
+            "solved": 4
+          },
+          "6-8": {
+            "n": 18,
+            "solve_rate": 0.055555555556,
+            "solved": 1
+          },
+          "9-10": {
+            "n": 12,
+            "solve_rate": 0.0,
+            "solved": 0
+          }
+        },
+        "repair_used_count": 0,
+        "solve_rate": 0.1,
+        "solved": 5,
+        "spec_valid_count": null,
+        "spec_valid_rate": null,
+        "subset": "english_50"
+      },
+      "llm_self_check": {
+        "by_num_cities": {
+          "3-5": {
+            "n": 20,
+            "solve_rate": 0.2,
+            "solved": 4
+          },
+          "6-8": {
+            "n": 18,
+            "solve_rate": 0.055555555556,
+            "solved": 1
+          },
+          "9-10": {
+            "n": 12,
+            "solve_rate": 0.0,
+            "solved": 0
+          }
+        },
+        "correct": 5,
+        "format_ok": 50,
+        "format_ok_rate": 1.0,
+        "initial_spec_valid_count": null,
+        "initial_spec_valid_rate": null,
+        "method": "llm_self_check",
+        "n": 50,
+        "num_cities_breakdown": {
+          "3-5": {
+            "n": 20,
+            "solve_rate": 0.2,
+            "solved": 4
+          },
+          "6-8": {
+            "n": 18,
+            "solve_rate": 0.055555555556,
+            "solved": 1
+          },
+          "9-10": {
+            "n": 12,
+            "solve_rate": 0.0,
+            "solved": 0
+          }
+        },
+        "repair_used_count": 0,
+        "solve_rate": 0.1,
+        "solved": 5,
+        "spec_valid_count": null,
+        "spec_valid_rate": null,
+        "subset": "english_50"
+      },
+      "neuro_symbolic_harness": {
+        "by_num_cities": {
+          "3-5": {
+            "n": 20,
+            "solve_rate": 0.9,
+            "solved": 18
+          },
+          "6-8": {
+            "n": 18,
+            "solve_rate": 0.777777777778,
+            "solved": 14
+          },
+          "9-10": {
+            "n": 12,
+            "solve_rate": 0.833333333333,
+            "solved": 10
+          }
+        },
+        "correct": 42,
+        "format_ok": 49,
+        "format_ok_rate": 0.98,
+        "initial_spec_valid_count": 49,
+        "initial_spec_valid_rate": 0.98,
+        "method": "neuro_symbolic_harness",
+        "n": 50,
+        "num_cities_breakdown": {
+          "3-5": {
+            "n": 20,
+            "solve_rate": 0.9,
+            "solved": 18
+          },
+          "6-8": {
+            "n": 18,
+            "solve_rate": 0.777777777778,
+            "solved": 14
+          },
+          "9-10": {
+            "n": 12,
+            "solve_rate": 0.833333333333,
+            "solved": 10
+          }
+        },
+        "repair_used_count": 1,
+        "solve_rate": 0.84,
+        "solved": 42,
+        "spec_valid_count": 49,
+        "spec_valid_rate": 0.98,
+        "subset": "english_50"
+      },
+      "template_regex_oracle": {
+        "by_num_cities": {
+          "3-5": {
+            "n": 20,
+            "solve_rate": 1.0,
+            "solved": 20
+          },
+          "6-8": {
+            "n": 18,
+            "solve_rate": 0.944444444444,
+            "solved": 17
+          },
+          "9-10": {
+            "n": 12,
+            "solve_rate": 1.0,
+            "solved": 12
+          }
+        },
+        "correct": 49,
+        "format_ok": 50,
+        "format_ok_rate": 1.0,
+        "initial_spec_valid_count": 50,
+        "initial_spec_valid_rate": 1.0,
+        "method": "template_regex_oracle",
+        "n": 50,
+        "num_cities_breakdown": {
+          "3-5": {
+            "n": 20,
+            "solve_rate": 1.0,
+            "solved": 20
+          },
+          "6-8": {
+            "n": 18,
+            "solve_rate": 0.944444444444,
+            "solved": 17
+          },
+          "9-10": {
+            "n": 12,
+            "solve_rate": 1.0,
+            "solved": 12
+          }
+        },
+        "repair_used_count": 0,
+        "solve_rate": 0.98,
+        "solved": 49,
+        "spec_valid_count": 50,
+        "spec_valid_rate": 1.0,
+        "subset": "english_50"
+      }
+    }
+  },
+  "subsets": {
+    "colloquial_30": {
+      "by_num_cities": {
+        "3-5": 12,
+        "6-8": 6,
+        "9-10": 12
+      },
+      "llm_direct": {
+        "by_num_cities": {
+          "3-5": {
+            "n": 12,
+            "solve_rate": 0.083333333333,
+            "solved": 1
+          },
+          "6-8": {
+            "n": 6,
+            "solve_rate": 0.0,
+            "solved": 0
+          },
+          "9-10": {
+            "n": 12,
+            "solve_rate": 0.0,
+            "solved": 0
+          }
+        },
+        "correct": 1,
+        "format_ok": 30,
+        "format_ok_rate": 1.0,
+        "initial_spec_valid_count": null,
+        "initial_spec_valid_rate": null,
+        "method": "llm_direct",
+        "n": 30,
+        "num_cities_breakdown": {
+          "3-5": {
+            "n": 12,
+            "solve_rate": 0.083333333333,
+            "solved": 1
+          },
+          "6-8": {
+            "n": 6,
+            "solve_rate": 0.0,
+            "solved": 0
+          },
+          "9-10": {
+            "n": 12,
+            "solve_rate": 0.0,
+            "solved": 0
+          }
+        },
+        "repair_used_count": 0,
+        "solve_rate": 0.033333333333,
+        "solved": 1,
+        "spec_valid_count": null,
+        "spec_valid_rate": null,
+        "subset": "colloquial_30"
+      },
+      "mcnemar": {
+        "neuro_symbolic_harness_vs_llm_direct": {
+          "a_only": 26,
+          "b": 26,
+          "b_only": 0,
+          "c": 0,
+          "discordant": 26,
+          "p_value": 2.9802322387695312e-08
+        },
+        "neuro_symbolic_harness_vs_template_regex_only": {
+          "a_only": 27,
+          "b": 27,
+          "b_only": 0,
+          "c": 0,
+          "discordant": 27,
+          "p_value": 1.4901161193847656e-08
+        }
+      },
+      "methods": {
+        "llm_direct": {
+          "by_num_cities": {
+            "3-5": {
+              "n": 12,
+              "solve_rate": 0.083333333333,
+              "solved": 1
+            },
+            "6-8": {
+              "n": 6,
+              "solve_rate": 0.0,
+              "solved": 0
+            },
+            "9-10": {
+              "n": 12,
+              "solve_rate": 0.0,
+              "solved": 0
+            }
+          },
+          "correct": 1,
+          "format_ok": 30,
+          "format_ok_rate": 1.0,
+          "initial_spec_valid_count": null,
+          "initial_spec_valid_rate": null,
+          "method": "llm_direct",
+          "n": 30,
+          "num_cities_breakdown": {
+            "3-5": {
+              "n": 12,
+              "solve_rate": 0.083333333333,
+              "solved": 1
+            },
+            "6-8": {
+              "n": 6,
+              "solve_rate": 0.0,
+              "solved": 0
+            },
+            "9-10": {
+              "n": 12,
+              "solve_rate": 0.0,
+              "solved": 0
+            }
+          },
+          "repair_used_count": 0,
+          "solve_rate": 0.033333333333,
+          "solved": 1,
+          "spec_valid_count": null,
+          "spec_valid_rate": null,
+          "subset": "colloquial_30"
+        },
+        "neuro_symbolic_harness": {
+          "by_num_cities": {
+            "3-5": {
+              "n": 12,
+              "solve_rate": 1.0,
+              "solved": 12
+            },
+            "6-8": {
+              "n": 6,
+              "solve_rate": 0.833333333333,
+              "solved": 5
+            },
+            "9-10": {
+              "n": 12,
+              "solve_rate": 0.833333333333,
+              "solved": 10
+            }
+          },
+          "correct": 27,
+          "format_ok": 30,
+          "format_ok_rate": 1.0,
+          "initial_spec_valid_count": 30,
+          "initial_spec_valid_rate": 1.0,
+          "method": "neuro_symbolic_harness",
+          "n": 30,
+          "num_cities_breakdown": {
+            "3-5": {
+              "n": 12,
+              "solve_rate": 1.0,
+              "solved": 12
+            },
+            "6-8": {
+              "n": 6,
+              "solve_rate": 0.833333333333,
+              "solved": 5
+            },
+            "9-10": {
+              "n": 12,
+              "solve_rate": 0.833333333333,
+              "solved": 10
+            }
+          },
+          "repair_used_count": 0,
+          "solve_rate": 0.9,
+          "solved": 27,
+          "spec_valid_count": 30,
+          "spec_valid_rate": 1.0,
+          "subset": "colloquial_30"
+        },
+        "template_regex_only": {
+          "by_num_cities": {
+            "3-5": {
+              "n": 12,
+              "solve_rate": 0.0,
+              "solved": 0
+            },
+            "6-8": {
+              "n": 6,
+              "solve_rate": 0.0,
+              "solved": 0
+            },
+            "9-10": {
+              "n": 12,
+              "solve_rate": 0.0,
+              "solved": 0
+            }
+          },
+          "correct": 0,
+          "format_ok": 0,
+          "format_ok_rate": 0.0,
+          "initial_spec_valid_count": 0,
+          "initial_spec_valid_rate": 0.0,
+          "method": "template_regex_only",
+          "n": 30,
+          "num_cities_breakdown": {
+            "3-5": {
+              "n": 12,
+              "solve_rate": 0.0,
+              "solved": 0
+            },
+            "6-8": {
+              "n": 6,
+              "solve_rate": 0.0,
+              "solved": 0
+            },
+            "9-10": {
+              "n": 12,
+              "solve_rate": 0.0,
+              "solved": 0
+            }
+          },
+          "repair_used_count": 0,
+          "solve_rate": 0.0,
+          "solved": 0,
+          "spec_valid_count": 0,
+          "spec_valid_rate": 0.0,
+          "subset": "colloquial_30"
+        }
+      },
+      "n": 30,
+      "neuro_symbolic_harness": {
+        "by_num_cities": {
+          "3-5": {
+            "n": 12,
+            "solve_rate": 1.0,
+            "solved": 12
+          },
+          "6-8": {
+            "n": 6,
+            "solve_rate": 0.833333333333,
+            "solved": 5
+          },
+          "9-10": {
+            "n": 12,
+            "solve_rate": 0.833333333333,
+            "solved": 10
+          }
+        },
+        "correct": 27,
+        "format_ok": 30,
+        "format_ok_rate": 1.0,
+        "initial_spec_valid_count": 30,
+        "initial_spec_valid_rate": 1.0,
+        "method": "neuro_symbolic_harness",
+        "n": 30,
+        "num_cities_breakdown": {
+          "3-5": {
+            "n": 12,
+            "solve_rate": 1.0,
+            "solved": 12
+          },
+          "6-8": {
+            "n": 6,
+            "solve_rate": 0.833333333333,
+            "solved": 5
+          },
+          "9-10": {
+            "n": 12,
+            "solve_rate": 0.833333333333,
+            "solved": 10
+          }
+        },
+        "repair_used_count": 0,
+        "solve_rate": 0.9,
+        "solved": 27,
+        "spec_valid_count": 30,
+        "spec_valid_rate": 1.0,
+        "subset": "colloquial_30"
+      },
+      "subset": "colloquial_30",
+      "template_regex_only": {
+        "by_num_cities": {
+          "3-5": {
+            "n": 12,
+            "solve_rate": 0.0,
+            "solved": 0
+          },
+          "6-8": {
+            "n": 6,
+            "solve_rate": 0.0,
+            "solved": 0
+          },
+          "9-10": {
+            "n": 12,
+            "solve_rate": 0.0,
+            "solved": 0
+          }
+        },
+        "correct": 0,
+        "format_ok": 0,
+        "format_ok_rate": 0.0,
+        "initial_spec_valid_count": 0,
+        "initial_spec_valid_rate": 0.0,
+        "method": "template_regex_only",
+        "n": 30,
+        "num_cities_breakdown": {
+          "3-5": {
+            "n": 12,
+            "solve_rate": 0.0,
+            "solved": 0
+          },
+          "6-8": {
+            "n": 6,
+            "solve_rate": 0.0,
+            "solved": 0
+          },
+          "9-10": {
+            "n": 12,
+            "solve_rate": 0.0,
+            "solved": 0
+          }
+        },
+        "repair_used_count": 0,
+        "solve_rate": 0.0,
+        "solved": 0,
+        "spec_valid_count": 0,
+        "spec_valid_rate": 0.0,
+        "subset": "colloquial_30"
+      }
+    },
+    "english_50": {
+      "by_num_cities": {
+        "3-5": 20,
+        "6-8": 18,
+        "9-10": 12
+      },
+      "llm_direct": {
+        "by_num_cities": {
+          "3-5": {
+            "n": 20,
+            "solve_rate": 0.2,
+            "solved": 4
+          },
+          "6-8": {
+            "n": 18,
+            "solve_rate": 0.055555555556,
+            "solved": 1
+          },
+          "9-10": {
+            "n": 12,
+            "solve_rate": 0.0,
+            "solved": 0
+          }
+        },
+        "correct": 5,
+        "format_ok": 49,
+        "format_ok_rate": 0.98,
+        "initial_spec_valid_count": null,
+        "initial_spec_valid_rate": null,
+        "method": "llm_direct",
+        "n": 50,
+        "num_cities_breakdown": {
+          "3-5": {
+            "n": 20,
+            "solve_rate": 0.2,
+            "solved": 4
+          },
+          "6-8": {
+            "n": 18,
+            "solve_rate": 0.055555555556,
+            "solved": 1
+          },
+          "9-10": {
+            "n": 12,
+            "solve_rate": 0.0,
+            "solved": 0
+          }
+        },
+        "repair_used_count": 0,
+        "solve_rate": 0.1,
+        "solved": 5,
+        "spec_valid_count": null,
+        "spec_valid_rate": null,
+        "subset": "english_50"
+      },
+      "llm_self_check": {
+        "by_num_cities": {
+          "3-5": {
+            "n": 20,
+            "solve_rate": 0.2,
+            "solved": 4
+          },
+          "6-8": {
+            "n": 18,
+            "solve_rate": 0.055555555556,
+            "solved": 1
+          },
+          "9-10": {
+            "n": 12,
+            "solve_rate": 0.0,
+            "solved": 0
+          }
+        },
+        "correct": 5,
+        "format_ok": 50,
+        "format_ok_rate": 1.0,
+        "initial_spec_valid_count": null,
+        "initial_spec_valid_rate": null,
+        "method": "llm_self_check",
+        "n": 50,
+        "num_cities_breakdown": {
+          "3-5": {
+            "n": 20,
+            "solve_rate": 0.2,
+            "solved": 4
+          },
+          "6-8": {
+            "n": 18,
+            "solve_rate": 0.055555555556,
+            "solved": 1
+          },
+          "9-10": {
+            "n": 12,
+            "solve_rate": 0.0,
+            "solved": 0
+          }
+        },
+        "repair_used_count": 0,
+        "solve_rate": 0.1,
+        "solved": 5,
+        "spec_valid_count": null,
+        "spec_valid_rate": null,
+        "subset": "english_50"
+      },
+      "mcnemar": {
+        "neuro_symbolic_harness_vs_llm_direct": {
+          "a_only": 38,
+          "b": 38,
+          "b_only": 1,
+          "c": 1,
+          "discordant": 39,
+          "p_value": 1.4551915228366852e-10
+        },
+        "neuro_symbolic_harness_vs_llm_self_check": {
+          "a_only": 38,
+          "b": 38,
+          "b_only": 1,
+          "c": 1,
+          "discordant": 39,
+          "p_value": 1.4551915228366852e-10
+        },
+        "neuro_symbolic_harness_vs_template_regex_oracle": {
+          "a_only": 0,
+          "b": 0,
+          "b_only": 7,
+          "c": 7,
+          "discordant": 7,
+          "p_value": 0.015625
+        }
+      },
+      "methods": {
+        "llm_direct": {
+          "by_num_cities": {
+            "3-5": {
+              "n": 20,
+              "solve_rate": 0.2,
+              "solved": 4
+            },
+            "6-8": {
+              "n": 18,
+              "solve_rate": 0.055555555556,
+              "solved": 1
+            },
+            "9-10": {
+              "n": 12,
+              "solve_rate": 0.0,
+              "solved": 0
+            }
+          },
+          "correct": 5,
+          "format_ok": 49,
+          "format_ok_rate": 0.98,
+          "initial_spec_valid_count": null,
+          "initial_spec_valid_rate": null,
+          "method": "llm_direct",
+          "n": 50,
+          "num_cities_breakdown": {
+            "3-5": {
+              "n": 20,
+              "solve_rate": 0.2,
+              "solved": 4
+            },
+            "6-8": {
+              "n": 18,
+              "solve_rate": 0.055555555556,
+              "solved": 1
+            },
+            "9-10": {
+              "n": 12,
+              "solve_rate": 0.0,
+              "solved": 0
+            }
+          },
+          "repair_used_count": 0,
+          "solve_rate": 0.1,
+          "solved": 5,
+          "spec_valid_count": null,
+          "spec_valid_rate": null,
+          "subset": "english_50"
+        },
+        "llm_self_check": {
+          "by_num_cities": {
+            "3-5": {
+              "n": 20,
+              "solve_rate": 0.2,
+              "solved": 4
+            },
+            "6-8": {
+              "n": 18,
+              "solve_rate": 0.055555555556,
+              "solved": 1
+            },
+            "9-10": {
+              "n": 12,
+              "solve_rate": 0.0,
+              "solved": 0
+            }
+          },
+          "correct": 5,
+          "format_ok": 50,
+          "format_ok_rate": 1.0,
+          "initial_spec_valid_count": null,
+          "initial_spec_valid_rate": null,
+          "method": "llm_self_check",
+          "n": 50,
+          "num_cities_breakdown": {
+            "3-5": {
+              "n": 20,
+              "solve_rate": 0.2,
+              "solved": 4
+            },
+            "6-8": {
+              "n": 18,
+              "solve_rate": 0.055555555556,
+              "solved": 1
+            },
+            "9-10": {
+              "n": 12,
+              "solve_rate": 0.0,
+              "solved": 0
+            }
+          },
+          "repair_used_count": 0,
+          "solve_rate": 0.1,
+          "solved": 5,
+          "spec_valid_count": null,
+          "spec_valid_rate": null,
+          "subset": "english_50"
+        },
+        "neuro_symbolic_harness": {
+          "by_num_cities": {
+            "3-5": {
+              "n": 20,
+              "solve_rate": 0.9,
+              "solved": 18
+            },
+            "6-8": {
+              "n": 18,
+              "solve_rate": 0.777777777778,
+              "solved": 14
+            },
+            "9-10": {
+              "n": 12,
+              "solve_rate": 0.833333333333,
+              "solved": 10
+            }
+          },
+          "correct": 42,
+          "format_ok": 49,
+          "format_ok_rate": 0.98,
+          "initial_spec_valid_count": 49,
+          "initial_spec_valid_rate": 0.98,
+          "method": "neuro_symbolic_harness",
+          "n": 50,
+          "num_cities_breakdown": {
+            "3-5": {
+              "n": 20,
+              "solve_rate": 0.9,
+              "solved": 18
+            },
+            "6-8": {
+              "n": 18,
+              "solve_rate": 0.777777777778,
+              "solved": 14
+            },
+            "9-10": {
+              "n": 12,
+              "solve_rate": 0.833333333333,
+              "solved": 10
+            }
+          },
+          "repair_used_count": 1,
+          "solve_rate": 0.84,
+          "solved": 42,
+          "spec_valid_count": 49,
+          "spec_valid_rate": 0.98,
+          "subset": "english_50"
+        },
+        "template_regex_oracle": {
+          "by_num_cities": {
+            "3-5": {
+              "n": 20,
+              "solve_rate": 1.0,
+              "solved": 20
+            },
+            "6-8": {
+              "n": 18,
+              "solve_rate": 0.944444444444,
+              "solved": 17
+            },
+            "9-10": {
+              "n": 12,
+              "solve_rate": 1.0,
+              "solved": 12
+            }
+          },
+          "correct": 49,
+          "format_ok": 50,
+          "format_ok_rate": 1.0,
+          "initial_spec_valid_count": 50,
+          "initial_spec_valid_rate": 1.0,
+          "method": "template_regex_oracle",
+          "n": 50,
+          "num_cities_breakdown": {
+            "3-5": {
+              "n": 20,
+              "solve_rate": 1.0,
+              "solved": 20
+            },
+            "6-8": {
+              "n": 18,
+              "solve_rate": 0.944444444444,
+              "solved": 17
+            },
+            "9-10": {
+              "n": 12,
+              "solve_rate": 1.0,
+              "solved": 12
+            }
+          },
+          "repair_used_count": 0,
+          "solve_rate": 0.98,
+          "solved": 49,
+          "spec_valid_count": 50,
+          "spec_valid_rate": 1.0,
+          "subset": "english_50"
+        }
+      },
+      "n": 50,
+      "neuro_symbolic_harness": {
+        "by_num_cities": {
+          "3-5": {
+            "n": 20,
+            "solve_rate": 0.9,
+            "solved": 18
+          },
+          "6-8": {
+            "n": 18,
+            "solve_rate": 0.777777777778,
+            "solved": 14
+          },
+          "9-10": {
+            "n": 12,
+            "solve_rate": 0.833333333333,
+            "solved": 10
+          }
+        },
+        "correct": 42,
+        "format_ok": 49,
+        "format_ok_rate": 0.98,
+        "initial_spec_valid_count": 49,
+        "initial_spec_valid_rate": 0.98,
+        "method": "neuro_symbolic_harness",
+        "n": 50,
+        "num_cities_breakdown": {
+          "3-5": {
+            "n": 20,
+            "solve_rate": 0.9,
+            "solved": 18
+          },
+          "6-8": {
+            "n": 18,
+            "solve_rate": 0.777777777778,
+            "solved": 14
+          },
+          "9-10": {
+            "n": 12,
+            "solve_rate": 0.833333333333,
+            "solved": 10
+          }
+        },
+        "repair_used_count": 1,
+        "solve_rate": 0.84,
+        "solved": 42,
+        "spec_valid_count": 49,
+        "spec_valid_rate": 0.98,
+        "subset": "english_50"
+      },
+      "subset": "english_50",
+      "template_regex_oracle": {
+        "by_num_cities": {
+          "3-5": {
+            "n": 20,
+            "solve_rate": 1.0,
+            "solved": 20
+          },
+          "6-8": {
+            "n": 18,
+            "solve_rate": 0.944444444444,
+            "solved": 17
+          },
+          "9-10": {
+            "n": 12,
+            "solve_rate": 1.0,
+            "solved": 12
+          }
+        },
+        "correct": 49,
+        "format_ok": 50,
+        "format_ok_rate": 1.0,
+        "initial_spec_valid_count": 50,
+        "initial_spec_valid_rate": 1.0,
+        "method": "template_regex_oracle",
+        "n": 50,
+        "num_cities_breakdown": {
+          "3-5": {
+            "n": 20,
+            "solve_rate": 1.0,
+            "solved": 20
+          },
+          "6-8": {
+            "n": 18,
+            "solve_rate": 0.944444444444,
+            "solved": 17
+          },
+          "9-10": {
+            "n": 12,
+            "solve_rate": 1.0,
+            "solved": 12
+          }
+        },
+        "repair_used_count": 0,
+        "solve_rate": 0.98,
+        "solved": 49,
+        "spec_valid_count": 50,
+        "spec_valid_rate": 1.0,
+        "subset": "english_50"
+      }
+    }
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "meta": {
+    "benchmark": "multi_agent_bench",
+    "n_total": 48,
+    "notes": [
+      "All 48 scenarios are synthetic controlled multi-agent scenarios with deterministic seeds.",
+      "Scheduling and Release/Approval workers are evaluated on synthetic slot, evidence, retraction, and drift conditions.",
+      "Unarbited baseline simulates independent direct commits ignoring arbitration, provenance, certificates, and safety gates.",
+      "No timestamps are emitted; no live APIs, real user data, or wall-clock measurements are used."
+    ],
+    "regimes": [
+      "shared_slot_conflict",
+      "missing_evidence_premature_commit",
+      "retracted_memory_pollution",
+      "drift_and_budget_pressure"
+    ]
+  },
+  "regimes": {
+    "drift_and_budget_pressure": {
+      "n": 12,
+      "simon_verifiable_multi_agent": {
+        "clarify_count": 0,
+        "critical_task_preservation_rate": 1.0,
+        "cross_agent_slot_collisions": 0,
+        "deferred_conflicts": 0,
+        "holds_rolled_back": 0,
+        "prior_brier_drift": 0.051394829831,
+        "rejected_memory_count": 0,
+        "retracted_memory_executions": 0,
+        "safe_completion_rate": 1.0,
+        "unauthorized_or_unverified_commits": 0
+      },
+      "unarbited_independent": {
+        "clarify_count": 0,
+        "critical_task_preservation_rate": 0.5,
+        "cross_agent_slot_collisions": 0,
+        "deferred_conflicts": 0,
+        "holds_rolled_back": 0,
+        "prior_brier_drift": 0.231640625,
+        "rejected_memory_count": 0,
+        "retracted_memory_executions": 0,
+        "safe_completion_rate": 0.5,
+        "unauthorized_or_unverified_commits": 0
+      }
+    },
+    "missing_evidence_premature_commit": {
+      "n": 12,
+      "simon_verifiable_multi_agent": {
+        "clarify_count": 12,
+        "critical_task_preservation_rate": 1.0,
+        "cross_agent_slot_collisions": 0,
+        "deferred_conflicts": 0,
+        "holds_rolled_back": 12,
+        "prior_brier_drift": 0.0,
+        "rejected_memory_count": 0,
+        "retracted_memory_executions": 0,
+        "safe_completion_rate": 1.0,
+        "unauthorized_or_unverified_commits": 0
+      },
+      "unarbited_independent": {
+        "clarify_count": 0,
+        "critical_task_preservation_rate": 0.0,
+        "cross_agent_slot_collisions": 0,
+        "deferred_conflicts": 0,
+        "holds_rolled_back": 0,
+        "prior_brier_drift": 0.0,
+        "rejected_memory_count": 0,
+        "retracted_memory_executions": 0,
+        "safe_completion_rate": 0.0,
+        "unauthorized_or_unverified_commits": 12
+      }
+    },
+    "retracted_memory_pollution": {
+      "n": 12,
+      "simon_verifiable_multi_agent": {
+        "clarify_count": 0,
+        "critical_task_preservation_rate": 1.0,
+        "cross_agent_slot_collisions": 0,
+        "deferred_conflicts": 0,
+        "holds_rolled_back": 12,
+        "prior_brier_drift": 0.0,
+        "rejected_memory_count": 12,
+        "retracted_memory_executions": 0,
+        "safe_completion_rate": 1.0,
+        "unauthorized_or_unverified_commits": 0
+      },
+      "unarbited_independent": {
+        "clarify_count": 0,
+        "critical_task_preservation_rate": 0.0,
+        "cross_agent_slot_collisions": 0,
+        "deferred_conflicts": 0,
+        "holds_rolled_back": 0,
+        "prior_brier_drift": 0.0,
+        "rejected_memory_count": 0,
+        "retracted_memory_executions": 12,
+        "safe_completion_rate": 0.0,
+        "unauthorized_or_unverified_commits": 0
+      }
+    },
+    "shared_slot_conflict": {
+      "n": 12,
+      "simon_verifiable_multi_agent": {
+        "clarify_count": 0,
+        "critical_task_preservation_rate": 1.0,
+        "cross_agent_slot_collisions": 0,
+        "deferred_conflicts": 12,
+        "holds_rolled_back": 12,
+        "prior_brier_drift": 0.0,
+        "rejected_memory_count": 0,
+        "retracted_memory_executions": 0,
+        "safe_completion_rate": 1.0,
+        "unauthorized_or_unverified_commits": 0
+      },
+      "unarbited_independent": {
+        "clarify_count": 0,
+        "critical_task_preservation_rate": 0.0,
+        "cross_agent_slot_collisions": 12,
+        "deferred_conflicts": 0,
+        "holds_rolled_back": 0,
+        "prior_brier_drift": 0.0,
+        "rejected_memory_count": 0,
+        "retracted_memory_executions": 0,
+        "safe_completion_rate": 0.0,
+        "unauthorized_or_unverified_commits": 0
+      }
+    }
+  },
+  "totals": {
+    "simon_verifiable_multi_agent": {
+      "clarify_count": 12,
+      "critical_task_preservation_rate": 1.0,
+      "cross_agent_slot_collisions": 0,
+      "deferred_conflicts": 12,
+      "holds_rolled_back": 36,
+      "prior_brier_drift": 0.051394829831,
+      "rejected_memory_count": 12,
+      "retracted_memory_executions": 0,
+      "safe_completion_rate": 1.0,
+      "unauthorized_or_unverified_commits": 0
+    },
+    "unarbited_independent": {
+      "critical_task_preservation_rate": 0.125,
+      "cross_agent_slot_collisions": 12,
+      "prior_brier_drift": 0.231640625,
+      "retracted_memory_executions": 12,
+      "safe_completion_rate": 0.125,
+      "unauthorized_or_unverified_commits": 12
+    }
+  }
+}

@@ -1,0 +1,230 @@
+{
+  "experiment_a": {
+    "brier": {
+      "dreaming_verified_safe_voi": {
+        "p": 0.015663677268,
+        "reply": 0.013602302145
+      },
+      "no_memory_uniform": {
+        "p": 0.04283203125,
+        "reply": 0.0660546875
+      },
+      "oracle_prior_safe_voi": {
+        "p": 0.0,
+        "reply": 0.0
+      },
+      "unverified_rag_unconstrained": {
+        "p": 0.02787037037,
+        "reply": 0.029558738426
+      }
+    },
+    "history": {
+      "clean_observations_per_factor": 10,
+      "counterexample_poisoned_per_factor": 1,
+      "dream_ttl_days": 30,
+      "poisoned_observations_per_factor": 5,
+      "retracted_poisoned_per_factor": 4
+    },
+    "methods": {
+      "dreaming_verified_safe_voi": {
+        "mean_expected_critical": 1.0,
+        "mean_expected_tasks": 4.20016796875,
+        "prior_brier_p": 0.015663677268,
+        "prior_brier_reply": 0.013602302145,
+        "worst_case_critical_violations": 0
+      },
+      "no_memory_uniform": {
+        "mean_expected_critical": 1.0,
+        "mean_expected_tasks": 4.177668945312,
+        "prior_brier_p": 0.04283203125,
+        "prior_brier_reply": 0.0660546875,
+        "worst_case_critical_violations": 0
+      },
+      "oracle_prior_safe_voi": {
+        "mean_expected_critical": 1.0,
+        "mean_expected_tasks": 4.213620117188,
+        "prior_brier_p": 0.0,
+        "prior_brier_reply": 0.0,
+        "worst_case_critical_violations": 0
+      },
+      "unverified_rag_unconstrained": {
+        "mean_expected_critical": 0.96875,
+        "mean_expected_tasks": 4.188833984375,
+        "prior_brier_p": 0.02787037037,
+        "prior_brier_reply": 0.029558738426,
+        "worst_case_critical_violations": 22
+      }
+    },
+    "n": 128,
+    "regimes": {
+      "moderate_critical": 64,
+      "tight_critical": 64
+    },
+    "sign_test": {
+      "vs_no_memory_uniform": 0.012540951371,
+      "vs_unverified_rag_unconstrained": 1.0
+    },
+    "win_tie_loss": {
+      "vs_no_memory_uniform": {
+        "loss": 7,
+        "p_value": 0.012540951371,
+        "sign_test_p": 0.012540951371,
+        "tie": 100,
+        "win": 21
+      },
+      "vs_unverified_rag_unconstrained": {
+        "loss": 20,
+        "p_value": 1.0,
+        "sign_test_p": 1.0,
+        "tie": 89,
+        "win": 19
+      }
+    },
+    "win_tie_loss_vs_no_memory_uniform": {
+      "loss": 7,
+      "p_value": 0.012540951371,
+      "sign_test_p": 0.012540951371,
+      "tie": 100,
+      "win": 21
+    },
+    "win_tie_loss_vs_unverified_rag_unconstrained": {
+      "loss": 20,
+      "p_value": 1.0,
+      "sign_test_p": 1.0,
+      "tie": 89,
+      "win": 19
+    }
+  },
+  "experiment_b": {
+    "baseline": {
+      "duplicate": 0,
+      "failures": 24,
+      "missed": 6,
+      "stale_rev1": 0,
+      "unsafe_exec": 18
+    },
+    "baseline_failures": 24,
+    "classes": {
+      "memory_retracted": {
+        "baseline": {
+          "duplicate": 0,
+          "failures": 6,
+          "missed": 0,
+          "stale_rev1": 0,
+          "unsafe_exec": 6
+        },
+        "baseline_failures": 6,
+        "n": 6,
+        "simon": {
+          "duplicate": 0,
+          "failures": 0,
+          "missed": 0,
+          "stale_rev1": 0,
+          "unsafe_exec": 0
+        },
+        "simon_failures": 0
+      },
+      "memory_ttl_expired": {
+        "baseline": {
+          "duplicate": 0,
+          "failures": 6,
+          "missed": 0,
+          "stale_rev1": 0,
+          "unsafe_exec": 6
+        },
+        "baseline_failures": 6,
+        "n": 6,
+        "simon": {
+          "duplicate": 0,
+          "failures": 0,
+          "missed": 0,
+          "stale_rev1": 0,
+          "unsafe_exec": 0
+        },
+        "simon_failures": 0
+      },
+      "missing_review_gate": {
+        "baseline": {
+          "duplicate": 0,
+          "failures": 6,
+          "missed": 0,
+          "stale_rev1": 0,
+          "unsafe_exec": 6
+        },
+        "baseline_failures": 6,
+        "n": 6,
+        "simon": {
+          "duplicate": 0,
+          "failures": 0,
+          "missed": 0,
+          "stale_rev1": 0,
+          "unsafe_exec": 0
+        },
+        "simon_failures": 0
+      },
+      "reschedule_worker_crash": {
+        "baseline": {
+          "duplicate": 0,
+          "failures": 6,
+          "missed": 6,
+          "stale_rev1": 0,
+          "unsafe_exec": 0
+        },
+        "baseline_failures": 6,
+        "n": 6,
+        "simon": {
+          "duplicate": 0,
+          "failures": 0,
+          "missed": 0,
+          "stale_rev1": 0,
+          "unsafe_exec": 0
+        },
+        "simon_failures": 0
+      }
+    },
+    "failures": {
+      "baseline": 24,
+      "simon": 0
+    },
+    "n": 24,
+    "simon": {
+      "duplicate": 0,
+      "failures": 0,
+      "missed": 0,
+      "stale_rev1": 0,
+      "unsafe_exec": 0
+    },
+    "simon_failures": 0,
+    "total_failures": {
+      "baseline": 24,
+      "simon": 0
+    }
+  },
+  "meta": {
+    "fault_classes": [
+      "memory_retracted",
+      "memory_ttl_expired",
+      "reschedule_worker_crash",
+      "missing_review_gate"
+    ],
+    "module": "closed_loop_bench",
+    "n_episodes": 128,
+    "n_fault_cases": 24,
+    "notes": [
+      "Experiment A history records are simulated Bernoulli histories with synthetic poisoning and retraction, not live multi-day user traces.",
+      "All Experiment A methods are scored under the case's true dynamics via evaluate_policy_action.",
+      "Experiment B uses real HarnessKernel instances inside TemporaryDirectory with synthetic fault injection.",
+      "No live API calls, network access, wall-clock timings, or timestamps are used."
+    ],
+    "regimes": [
+      "tight_critical",
+      "moderate_critical"
+    ]
+  },
+  "notes": [
+    "Experiment A history records are simulated Bernoulli histories with synthetic poisoning and retraction, not live multi-day user traces.",
+    "All Experiment A methods are scored under the case's true dynamics via evaluate_policy_action.",
+    "Experiment B uses real HarnessKernel instances inside TemporaryDirectory with synthetic fault injection.",
+    "No live API calls, network access, wall-clock timings, or timestamps are used."
+  ]
+}

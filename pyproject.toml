@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "simon-agent-harness"
+version = "0.1.0"
+description = "Verifiable multi-agent execution harness for long-horizon, partially observable, and irreversible-risk environments."
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+eval = ["absl-py", "numpy", "scipy"]
+
+[project.scripts]
+simon = "simon_harness.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["simon_harness*"]
