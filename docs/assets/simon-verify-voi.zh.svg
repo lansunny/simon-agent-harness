@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="580" viewBox="0 0 1160 580" role="img" aria-labelledby="t d">
+  <title id="t">神经符号边界、证据证书与 Safe-VOI</title>
+  <desc id="d">左侧展示 LLM 抽取与符号校验/证据证书流程，右侧展示 Safe-VOI 安全门剪枝与 Guard 三路语义。</desc>
+  
+  <defs>
+    <linearGradient id="surface" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7fbff"/>
+      <stop offset="100%" stop-color="#dbe9f5"/>
+    </linearGradient>
+    <linearGradient id="navyGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#173852"/>
+      <stop offset="100%" stop-color="#214d6e"/>
+    </linearGradient>
+    <linearGradient id="blueCard" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eef6fd"/>
+      <stop offset="100%" stop-color="#deedf9"/>
+    </linearGradient>
+    <linearGradient id="tealCard" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eaf7f4"/>
+      <stop offset="100%" stop-color="#d8efe9"/>
+    </linearGradient>
+    <linearGradient id="violetCard" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f3effc"/>
+      <stop offset="100%" stop-color="#e7dff8"/>
+    </linearGradient>
+    <linearGradient id="amberCard" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff8ec"/>
+      <stop offset="100%" stop-color="#fcecd1"/>
+    </linearGradient>
+    <linearGradient id="roseCard" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fdf1f2"/>
+      <stop offset="100%" stop-color="#f8e1e3"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0v24" fill="none" stroke="#648ba8" stroke-opacity=".11" stroke-width="1"/>
+    </pattern>
+    <marker id="arrBlue" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto" viewBox="0 0 8 8">
+      <path d="M0 0l8 4-8 4z" fill="#1f5f94"/>
+    </marker>
+    <marker id="arrTeal" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto" viewBox="0 0 8 8">
+      <path d="M0 0l8 4-8 4z" fill="#147a70"/>
+    </marker>
+    <marker id="arrViolet" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto" viewBox="0 0 8 8">
+      <path d="M0 0l8 4-8 4z" fill="#644291"/>
+    </marker>
+    <marker id="arrAmber" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto" viewBox="0 0 8 8">
+      <path d="M0 0l8 4-8 4z" fill="#b45309"/>
+    </marker>
+    <marker id="arrRose" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto" viewBox="0 0 8 8">
+      <path d="M0 0l8 4-8 4z" fill="#b83a42"/>
+    </marker>
+    <marker id="arrNavy" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto" viewBox="0 0 8 8">
+      <path d="M0 0l8 4-8 4z" fill="#1d405b"/>
+    </marker>
+    <marker id="arrLight" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto" viewBox="0 0 8 8">
+      <path d="M0 0l8 4-8 4z" fill="#9fd5ec"/>
+    </marker>
+    <filter id="cardShadow" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#173852" flood-opacity="0.06"/>
+    </filter>
+    <style>
+      text{font-family:system-ui,-apple-system,'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif;fill:#132b42}
+      .kicker{font:700 13px ui-monospace,Consolas,'SFMono-Regular',monospace;letter-spacing:1.3px;fill:#1f5f94}
+      .title{font-size:32px;font-weight:780;letter-spacing:-.5px;fill:#122a41}
+      .subtitle{font-size:15px;fill:#47657d;font-weight:450}
+      .sec{font:700 12px ui-monospace,Consolas,monospace;letter-spacing:1.1px;fill:#1f5f94}
+      .secTeal{font:700 12px ui-monospace,Consolas,monospace;letter-spacing:1.1px;fill:#147a70}
+      .secViolet{font:700 12px ui-monospace,Consolas,monospace;letter-spacing:1.1px;fill:#644291}
+      .secAmber{font:700 12px ui-monospace,Consolas,monospace;letter-spacing:1.1px;fill:#b45309}
+      .secRose{font:700 12px ui-monospace,Consolas,monospace;letter-spacing:1.1px;fill:#b83a42}
+      .h3{font-size:18px;font-weight:740;fill:#122a41}
+      .h4{font-size:15px;font-weight:720;fill:#122a41}
+      .body{font-size:13.5px;fill:#3b5870}
+      .small{font-size:12px;fill:#4d6b83}
+      .tiny{font-size:11px;fill:#56738a}
+      .mono{font:600 12px ui-monospace,Consolas,monospace;fill:#1f5f94}
+      .monoTeal{font:600 12px ui-monospace,Consolas,monospace;fill:#147a70}
+      .monoDark{font:600 12px ui-monospace,Consolas,monospace;fill:#173852}
+      .on{font-size:14.5px;font-weight:700;fill:#f4f9ff}
+      .onSub{font-size:12.5px;fill:#c6e2f2}
+      .kpi{font-size:24px;font-weight:800;fill:#122a41}
+      .badgeTxt{font:700 11px ui-monospace,Consolas,monospace}
+      .num{font:700 12px ui-monospace,Consolas,monospace;fill:#132b42}
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1160" height="580" rx="24" fill="url(#surface)"/>
+  <rect x="16" y="102" width="1128" height="462" rx="12" fill="url(#grid)"/>
+  <text x="36" y="38" class="kicker">02   /   NEURO-SYMBOLIC &amp; SAFE-VOI</text>
+  <text x="36" y="76" class="title">证据证书与风险门控主动询问</text>
+  <text x="1124" y="74" class="subtitle" text-anchor="end">Prove completion before commit · Bound risk before waiting</text>
+  <line x1="36" y1="94" x2="1124" y2="94" stroke="#8fb0c7" stroke-width="1.4"/>
+  
+  <!-- Left Panel: Neuro-Symbolic & Evidence Certificate -->
+  <g filter="url(#cardShadow)">
+    <rect x="36" y="118" width="530" height="432" rx="14" fill="#ffffff" stroke="#a6c4da" stroke-width="1.4"/>
+  </g>
+  <rect x="36" y="118" width="530" height="38" rx="14" fill="url(#blueCard)"/>
+  <rect x="36" y="142" width="530" height="14" fill="url(#blueCard)"/>
+  <line x1="36" y1="156" x2="566" y2="156" stroke="#b6d0e3"/>
+  <text x="56" y="142" class="sec">A · 神经符号职责边界与完成证据证书 (verify/)</text>
+
+  <!-- 4 vertical steps -->
+  <rect x="58" y="176" width="486" height="52" rx="10" fill="#f3f8fd" stroke="#c3d7e6"/>
+  <circle cx="84.0" cy="202.0" r="11.0" fill="#1f5f94"/><text x="84.0" y="206.5" text-anchor="middle" style="font:700 12px ui-monospace,Consolas,monospace;fill:#ffffff">1</text>
+  <text x="106" y="198" class="h4">自然语言请求与隐藏约束</text>
+  <text x="106" y="216" class="small">英文官方模板 · 中文 / 中英夹杂口语 · 部分可观测日程</text>
+
+  <path d="M301 228v16" fill="none" stroke="#1f5f94" stroke-width="1.9" marker-end="url(#arrBlue)"/>
+
+  <rect x="58" y="246" width="486" height="52" rx="10" fill="#f3f8fd" stroke="#c3d7e6"/>
+  <circle cx="84.0" cy="272.0" r="11.0" fill="#1f5f94"/><text x="84.0" y="276.5" text-anchor="middle" style="font:700 12px ui-monospace,Consolas,monospace;fill:#ffffff">2</text>
+  <text x="106" y="268" class="h4">LLM 抽取结构化 JSON 规格</text>
+  <text x="106" y="286" class="small">模型不直接判定“已完成”，只产出候选规格与重试修复稿</text>
+
+  <path d="M301 298v16" fill="none" stroke="#1f5f94" stroke-width="1.9" marker-end="url(#arrBlue)"/>
+
+  <rect x="58" y="316" width="486" height="52" rx="10" fill="#eff9f6" stroke="#b3d6cc"/>
+  <circle cx="84.0" cy="342.0" r="11.0" fill="#147a70"/><text x="84.0" y="346.5" text-anchor="middle" style="font:700 12px ui-monospace,Consolas,monospace;fill:#ffffff">3</text>
+  <text x="106" y="338" class="h4">符号层校验与无泄露定向修复</text>
+  <text x="106" y="356" class="small">validate_spec / validate_trip_spec · 校验失败最多 1 轮精确反馈</text>
+
+  <path d="M301 368v16" fill="none" stroke="#147a70" stroke-width="1.9" marker-end="url(#arrTeal)"/>
+
+  <rect x="58" y="386" width="486" height="72" rx="10" fill="#eaf7f4" stroke="#8ec2b4" stroke-width="1.4"/>
+  <circle cx="84.0" cy="422.0" r="11.0" fill="#147a70"/><text x="84.0" y="426.5" text-anchor="middle" style="font:700 12px ui-monospace,Consolas,monospace;fill:#ffffff">4</text>
+  <text x="106" y="408" class="h4">确定性求解 + EvidenceState 最早时段证书</text>
+  <text x="106" y="428" class="monoTeal">∀ s' ∈ S_r, s' &lt; s*  ⇒  R(s')   (已知忙碌或显式 no)</text>
+  <text x="106" y="447" class="small">只有严格更早栅格均被排除，才签发最早可行时段证明</text>
+
+  <!-- Left bottom evidence chips -->
+  <rect x="58" y="476" width="154" height="54" rx="10" fill="#f3f8fd" stroke="#bfd5e6"/>
+  <text x="135" y="499" text-anchor="middle" style="font:800 16px ui-monospace,Consolas,monospace;fill:#1f5f94">24 → 78/96</text>
+  <text x="135" y="518" text-anchor="middle" class="tiny">Calendar 最早子集证明</text>
+
+  <rect x="224" y="476" width="154" height="54" rx="10" fill="#eff9f6" stroke="#b3d6cc"/>
+  <text x="301" y="499" text-anchor="middle" style="font:800 16px ui-monospace,Consolas,monospace;fill:#147a70">49/50 (98%)</text>
+  <text x="301" y="518" text-anchor="middle" class="tiny">Trip 英文约束可行</text>
+
+  <rect x="390" y="476" width="154" height="54" rx="10" fill="#f3effc" stroke="#cfc3e8"/>
+  <text x="467" y="499" text-anchor="middle" style="font:800 16px ui-monospace,Consolas,monospace;fill:#644291">40/40 (100%)</text>
+  <text x="467" y="518" text-anchor="middle" class="tiny">口语中文排期命中</text>
+
+  <!-- Right Panel: Safe-VOI & Guard -->
+  <g filter="url(#cardShadow)">
+    <rect x="594" y="118" width="530" height="432" rx="14" fill="#ffffff" stroke="#9ec9be" stroke-width="1.4"/>
+  </g>
+  <rect x="594" y="118" width="530" height="38" rx="14" fill="url(#tealCard)"/>
+  <rect x="594" y="142" width="530" height="14" fill="url(#tealCard)"/>
+  <line x1="594" y1="156" x2="1124" y2="156" stroke="#b3d6cc"/>
+  <text x="614" y="142" class="secTeal">B · Safe-VOI 风险门控主动询问与 Guard (planner/)</text>
+
+  <!-- Horizontal pipeline -->
+  <rect x="616" y="178" width="110" height="72" rx="10" fill="#f3f8fd" stroke="#bfd5e6"/>
+  <text x="671" y="206" text-anchor="middle" class="h4">候选查询</text>
+  <text x="671" y="226" text-anchor="middle" class="mono">Q (p, r, d)</text>
+  <text x="671" y="241" text-anchor="middle" class="tiny">+ skip 动作</text>
+  <path d="M726 214h16" fill="none" stroke="#b45309" stroke-width="1.9" marker-end="url(#arrAmber)"/>
+
+  <rect x="744" y="178" width="116" height="72" rx="10" fill="#fff8ec" stroke="#e4c28e"/>
+  <text x="802" y="204" text-anchor="middle" class="h4" fill="#92400e">安全门过滤</text>
+  <text x="802" y="224" text-anchor="middle" style="font:700 11.5px ui-monospace,Consolas,monospace;fill:#b45309">Q_safe</text>
+  <text x="802" y="241" text-anchor="middle" class="tiny">0 关键违约</text>
+  <path d="M860 214h16" fill="none" stroke="#147a70" stroke-width="1.9" marker-end="url(#arrTeal)"/>
+
+  <rect x="878" y="178" width="116" height="72" rx="10" fill="#eff9f6" stroke="#a6d1c6"/>
+  <text x="936" y="204" text-anchor="middle" class="h4">上界剪枝</text>
+  <text x="936" y="224" text-anchor="middle" class="monoTeal">U(q) 排序</text>
+  <text x="936" y="241" text-anchor="middle" class="tiny">-81.4% 评估</text>
+  <path d="M994 214h16" fill="none" stroke="#1f5f94" stroke-width="1.9" marker-end="url(#arrBlue)"/>
+
+  <rect x="1012" y="178" width="90" height="72" rx="10" fill="#1d405b"/>
+  <text x="1057" y="208" text-anchor="middle" class="on">最优</text>
+  <text x="1057" y="228" text-anchor="middle" class="onSub">询问 / skip</text>
+
+  <!-- Formula box -->
+  <rect x="616" y="266" width="486" height="74" rx="10" fill="#f7fbff" stroke="#bfd5e6"/>
+  <text x="634" y="289" class="sec">SAFE GATE &amp; EXACT UPPER BOUND</text>
+  <text x="634" y="310" style="font:600 11px ui-monospace,Consolas,monospace;fill:#173852">Q_safe = { q | prehold ∨ (d_q+1 ≤ τ_crit) ∨ (d_q ≤ τ_crit ∧ r_q=1) }</text>
+  <text x="634" y="329" style="font:600 11px ui-monospace,Consolas,monospace;fill:#147a70">U(q) = (1-r_q)·V∅(d_q+1) + r_q·[V∅(d_q) + p_q(1-p_q)·B(q, d_q)]</text>
+
+  <!-- Divider for Guard -->
+  <line x1="616" y1="360" x2="1102" y2="360" stroke="#c8dbe8" stroke-width="1.2"/>
+  <text x="616" y="384" class="secAmber">DUAL-RESOURCE GUARD · 有限预算“还能安全等多久”三路语义</text>
+
+  <!-- 3 Guard cards -->
+  <rect x="616" y="398" width="154" height="132" rx="11" fill="#eaf7f4" stroke="#8ec2b4" stroke-width="1.3"/>
+  <rect x="630.0" y="412.0" width="94.0" height="22.0" rx="11.0" fill="#147a70"/><text x="677.0" y="427.0" text-anchor="middle" class="badgeTxt" fill="#ffffff">protected</text>
+  <text x="630" y="454" class="h4">附可执行见证</text>
+  <text x="630" y="476" class="small">存在覆盖全部目标的</text>
+  <text x="630" y="494" class="small">witness 计划，才允许</text>
+  <text x="630" y="512" class="small">返回正等待时间 alert_at</text>
+
+  <rect x="782" y="398" width="154" height="132" rx="11" fill="#fdf1f2" stroke="#dfa7ac" stroke-width="1.3"/>
+  <rect x="796.0" y="412.0" width="118.0" height="22.0" rx="11.0" fill="#b83a42"/><text x="855.0" y="427.0" text-anchor="middle" class="badgeTxt" fill="#ffffff">conflict_proved</text>
+  <text x="796" y="454" class="h4">已证不可行</text>
+  <text x="796" y="476" class="small">明确给出 conflict_by</text>
+  <text x="796" y="494" class="small">冲突点；仅在此分支</text>
+  <text x="796" y="512" class="small">确认存在硬冲突</text>
+
+  <rect x="948" y="398" width="154" height="132" rx="11" fill="#fff8ec" stroke="#e4c28e" stroke-width="1.3"/>
+  <rect x="962.0" y="412.0" width="96.0" height="22.0" rx="11.0" fill="#b45309"/><text x="1010.0" y="427.0" text-anchor="middle" class="badgeTxt" fill="#ffffff">unresolved</text>
+  <text x="962" y="454" class="h4">保守不冒充</text>
+  <text x="962" y="476" class="small">预算耗尽绝不伪装成</text>
+  <text x="962" y="494" class="small">冲突证明；若当前未决</text>
+  <text x="962" y="512" class="small">立即请求人工关注</text>
+
+</svg>

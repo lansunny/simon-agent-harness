@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="600" viewBox="0 0 1160 600" role="img" aria-labelledby="t d">
+  <title id="t">核心机制消融与跨层鲁棒性</title>
+  <desc id="d">2×2 定量看板展示 Safe-VOI 风险门控、五层闭环校准与故障注入、跨领域多智能体仲裁及双资源调度留出集结果。</desc>
+  
+  <defs>
+    <linearGradient id="surface" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7fbff"/>
+      <stop offset="100%" stop-color="#dbe9f5"/>
+    </linearGradient>
+    <linearGradient id="navyGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#173852"/>
+      <stop offset="100%" stop-color="#214d6e"/>
+    </linearGradient>
+    <linearGradient id="blueCard" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eef6fd"/>
+      <stop offset="100%" stop-color="#deedf9"/>
+    </linearGradient>
+    <linearGradient id="tealCard" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eaf7f4"/>
+      <stop offset="100%" stop-color="#d8efe9"/>
+    </linearGradient>
+    <linearGradient id="violetCard" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f3effc"/>
+      <stop offset="100%" stop-color="#e7dff8"/>
+    </linearGradient>
+    <linearGradient id="amberCard" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff8ec"/>
+      <stop offset="100%" stop-color="#fcecd1"/>
+    </linearGradient>
+    <linearGradient id="roseCard" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fdf1f2"/>
+      <stop offset="100%" stop-color="#f8e1e3"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0v24" fill="none" stroke="#648ba8" stroke-opacity=".11" stroke-width="1"/>
+    </pattern>
+    <marker id="arrBlue" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto" viewBox="0 0 8 8">
+      <path d="M0 0l8 4-8 4z" fill="#1f5f94"/>
+    </marker>
+    <marker id="arrTeal" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto" viewBox="0 0 8 8">
+      <path d="M0 0l8 4-8 4z" fill="#147a70"/>
+    </marker>
+    <marker id="arrViolet" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto" viewBox="0 0 8 8">
+      <path d="M0 0l8 4-8 4z" fill="#644291"/>
+    </marker>
+    <marker id="arrAmber" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto" viewBox="0 0 8 8">
+      <path d="M0 0l8 4-8 4z" fill="#b45309"/>
+    </marker>
+    <marker id="arrRose" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto" viewBox="0 0 8 8">
+      <path d="M0 0l8 4-8 4z" fill="#b83a42"/>
+    </marker>
+    <marker id="arrNavy" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto" viewBox="0 0 8 8">
+      <path d="M0 0l8 4-8 4z" fill="#1d405b"/>
+    </marker>
+    <marker id="arrLight" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto" viewBox="0 0 8 8">
+      <path d="M0 0l8 4-8 4z" fill="#9fd5ec"/>
+    </marker>
+    <filter id="cardShadow" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#173852" flood-opacity="0.06"/>
+    </filter>
+    <style>
+      text{font-family:system-ui,-apple-system,'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif;fill:#132b42}
+      .kicker{font:700 13px ui-monospace,Consolas,'SFMono-Regular',monospace;letter-spacing:1.3px;fill:#1f5f94}
+      .title{font-size:32px;font-weight:780;letter-spacing:-.5px;fill:#122a41}
+      .subtitle{font-size:15px;fill:#47657d;font-weight:450}
+      .sec{font:700 12px ui-monospace,Consolas,monospace;letter-spacing:1.1px;fill:#1f5f94}
+      .secTeal{font:700 12px ui-monospace,Consolas,monospace;letter-spacing:1.1px;fill:#147a70}
+      .secViolet{font:700 12px ui-monospace,Consolas,monospace;letter-spacing:1.1px;fill:#644291}
+      .secAmber{font:700 12px ui-monospace,Consolas,monospace;letter-spacing:1.1px;fill:#b45309}
+      .secRose{font:700 12px ui-monospace,Consolas,monospace;letter-spacing:1.1px;fill:#b83a42}
+      .h3{font-size:18px;font-weight:740;fill:#122a41}
+      .h4{font-size:15px;font-weight:720;fill:#122a41}
+      .body{font-size:13.5px;fill:#3b5870}
+      .small{font-size:12px;fill:#4d6b83}
+      .tiny{font-size:11px;fill:#56738a}
+      .mono{font:600 12px ui-monospace,Consolas,monospace;fill:#1f5f94}
+      .monoTeal{font:600 12px ui-monospace,Consolas,monospace;fill:#147a70}
+      .monoDark{font:600 12px ui-monospace,Consolas,monospace;fill:#173852}
+      .on{font-size:14.5px;font-weight:700;fill:#f4f9ff}
+      .onSub{font-size:12.5px;fill:#c6e2f2}
+      .kpi{font-size:24px;font-weight:800;fill:#122a41}
+      .badgeTxt{font:700 11px ui-monospace,Consolas,monospace}
+      .num{font:700 12px ui-monospace,Consolas,monospace;fill:#132b42}
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1160" height="600" rx="24" fill="url(#surface)"/>
+  <rect x="16" y="102" width="1128" height="482" rx="12" fill="url(#grid)"/>
+  <text x="36" y="38" class="kicker">05   /   HARNESS ABLATIONS</text>
+  <text x="36" y="76" class="title">核心机制消融与跨层鲁棒性（受控基准）</text>
+  <text x="1124" y="74" class="subtitle" text-anchor="end">Deterministic seeds · Zero timestamps · Byte-identical replay</text>
+  <line x1="36" y1="94" x2="1124" y2="94" stroke="#8fb0c7" stroke-width="1.4"/>
+  
+  <!-- Card 1 (Top-Left): Safe-VOI -->
+  <g filter="url(#cardShadow)">
+    <rect x="36" y="118" width="532" height="232" rx="14" fill="#ffffff" stroke="#9ec9be" stroke-width="1.4"/>
+  </g>
+  <rect x="36" y="118" width="532" height="34" rx="14" fill="url(#tealCard)"/>
+  <rect x="36" y="138" width="532" height="14" fill="url(#tealCard)"/>
+  <line x1="36" y1="152" x2="568" y2="152" stroke="#b3d6cc"/>
+  <text x="54" y="140" class="secTeal">A · SAFE-VOI 风险门控（384 例 · 三体制 · 违约数 ↓）</text>
+  <text x="150" y="197" text-anchor="end" style="font-size:11.5px;font-weight:500;fill:#47657d">entropy_reply</text><rect x="160" y="186" width="220" height="14" rx="7" fill="#edf3f8"/><rect x="160" y="186" width="209.0" height="14" rx="7" fill="#c96a5d"/><text x="390" y="197" style="font:700 11px ui-monospace,Consolas,monospace;fill:#47657d">171</text><text x="150" y="221" text-anchor="end" style="font-size:11.5px;font-weight:500;fill:#47657d">instant_voi</text><rect x="160" y="210" width="220" height="14" rx="7" fill="#edf3f8"/><rect x="160" y="210" width="196.8" height="14" rx="7" fill="#cf7d5c"/><text x="390" y="221" style="font:700 11px ui-monospace,Consolas,monospace;fill:#47657d">161</text><text x="150" y="245" text-anchor="end" style="font-size:11.5px;font-weight:500;fill:#47657d">max_single</text><rect x="160" y="234" width="220" height="14" rx="7" fill="#edf3f8"/><rect x="160" y="234" width="177.2" height="14" rx="7" fill="#d69458"/><text x="390" y="245" style="font:700 11px ui-monospace,Consolas,monospace;fill:#47657d">145</text><text x="150" y="269" text-anchor="end" style="font-size:11.5px;font-weight:500;fill:#47657d">timed_voi</text><rect x="160" y="258" width="220" height="14" rx="7" fill="#edf3f8"/><rect x="160" y="258" width="40.3" height="14" rx="7" fill="#d9a94f"/><text x="390" y="269" style="font:700 11px ui-monospace,Consolas,monospace;fill:#47657d">33</text><text x="150" y="293" text-anchor="end" style="font-size:11.5px;font-weight:750;fill:#147a70">safe_voi*</text><rect x="160" y="282" width="220" height="14" rx="7" fill="#edf3f8"/><rect x="160" y="282" width="0.0" height="14" rx="7" fill="#147a70"/><text x="390" y="293" style="font:700 11px ui-monospace,Consolas,monospace;fill:#147a70">0</text>
+  <text x="54" y="320" class="small">局部计划评估工作量：<tspan style="font:700 11.5px ui-monospace,Consolas,monospace;fill:#47657d">21,888</tspan> → 16,614 → 8,913 → <tspan style="font:800 12px ui-monospace,Consolas,monospace;fill:#147a70">4,075 (-81.4%)</tspan></text>
+  <text x="54" y="338" class="tiny">384/384 与无剪枝精确求解完全一致 · 0 次上界违例 · prehold_enabled 128/128 一致</text>
+
+  <!-- Card 2 (Top-Right): Closed-Loop -->
+  <g filter="url(#cardShadow)">
+    <rect x="592" y="118" width="532" height="232" rx="14" fill="#ffffff" stroke="#a6c4da" stroke-width="1.4"/>
+  </g>
+  <rect x="592" y="118" width="532" height="34" rx="14" fill="url(#blueCard)"/>
+  <rect x="592" y="138" width="532" height="14" fill="url(#blueCard)"/>
+  <line x1="592" y1="152" x2="1124" y2="152" stroke="#b6d0e3"/>
+  <text x="610" y="140" class="sec">B · 五层闭环（128 Exp A 污染校准 + 24 Exp B 故障注入）</text>
+  <text x="616" y="184" style="font-size:11.5px;font-weight:520;fill:#122a41">均匀先验 (无记忆)</text><rect x="752" y="172" width="101.0" height="8" rx="4" fill="#1f5f94"/><text x="859.0" y="179.5" style="font:600 9.5px ui-monospace,Consolas,monospace;fill:#1f5f94">p=0.0428</text><rect x="752" y="183" width="155.7" height="8" rx="4" fill="#147a70"/><text x="913.7" y="190.5" style="font:600 9.5px ui-monospace,Consolas,monospace;fill:#147a70">r=0.0661</text><rect x="1010.0" y="171.0" width="92.0" height="20.0" rx="10.0" fill="#e6f2fa"/><text x="1056.0" y="185.0" text-anchor="middle" class="badgeTxt" fill="#1f5f94">0 违约</text>
+  <text x="616" y="218" style="font-size:11.5px;font-weight:520;fill:#122a41">未校验 RAG 无约束</text><rect x="752" y="206" width="65.7" height="8" rx="4" fill="#1f5f94"/><text x="823.7" y="213.5" style="font:600 9.5px ui-monospace,Consolas,monospace;fill:#1f5f94">p=0.0279</text><rect x="752" y="217" width="69.7" height="8" rx="4" fill="#147a70"/><text x="827.7" y="224.5" style="font:600 9.5px ui-monospace,Consolas,monospace;fill:#147a70">r=0.0296</text><rect x="1010.0" y="205.0" width="92.0" height="20.0" rx="10.0" fill="#fbe7e9"/><text x="1056.0" y="219.0" text-anchor="middle" class="badgeTxt" fill="#9e2a31">22 违约</text>
+  <text x="616" y="252" style="font-size:11.5px;font-weight:740;fill:#122a41">Dreaming + Safe-VOI</text><rect x="752" y="240" width="36.9" height="8" rx="4" fill="#1f5f94"/><text x="794.9" y="247.5" style="font:600 9.5px ui-monospace,Consolas,monospace;fill:#1f5f94">p=0.0157</text><rect x="752" y="251" width="32.1" height="8" rx="4" fill="#147a70"/><text x="790.1" y="258.5" style="font:600 9.5px ui-monospace,Consolas,monospace;fill:#147a70">r=0.0136</text><rect x="1010.0" y="239.0" width="92.0" height="20.0" rx="10.0" fill="#d9f2ec"/><text x="1056.0" y="253.0" text-anchor="middle" class="badgeTxt" fill="#0f6259">0 违约</text>
+
+  <line x1="612" y1="274" x2="1104" y2="274" stroke="#d1e1ed" stroke-width="1"/>
+  <text x="612" y="294" class="sec">EXP B 跨层故障注入（撤回 / TTL 过期 / 改期崩进程 / 缺审核门控）</text>
+  <rect x="612" y="303" width="236" height="34" rx="8" fill="#fdf1f2" stroke="#e4b2b6"/>
+  <text x="730" y="324" text-anchor="middle" style="font:700 12.5px ui-monospace,Consolas,monospace;fill:#9e2a31">无防护基线：24/24 失效</text>
+  <rect x="866" y="303" width="236" height="34" rx="8" fill="#eaf7f4" stroke="#8ec2b4"/>
+  <text x="984" y="324" text-anchor="middle" style="font:700 12.5px ui-monospace,Consolas,monospace;fill:#0f6259">Simon 内核：0/24 失效</text>
+
+  <!-- Card 3 (Bottom-Left): Multi-Agent -->
+  <g filter="url(#cardShadow)">
+    <rect x="36" y="368" width="532" height="202" rx="14" fill="#ffffff" stroke="#c3b4e2" stroke-width="1.4"/>
+  </g>
+  <rect x="36" y="368" width="532" height="34" rx="14" fill="url(#violetCard)"/>
+  <rect x="36" y="388" width="532" height="14" fill="url(#violetCard)"/>
+  <line x1="36" y1="402" x2="568" y2="402" stroke="#cfc3e8"/>
+  <text x="54" y="390" class="secViolet">C · 跨领域多智能体协同（48 例 · Scheduling + Release）</text>
+
+  <!-- 4 mini KPI tiles -->
+  <rect x="54" y="418" width="118" height="72" rx="10" fill="#f7f4fd" stroke="#d5c9eb"/>
+  <text x="113" y="446" text-anchor="middle" style="font:800 18px ui-monospace,Consolas,monospace;fill:#147a70">12 → 0</text>
+  <text x="113" y="468" text-anchor="middle" class="tiny">跨角色撞车</text>
+  <text x="113" y="482" text-anchor="middle" class="tiny">(36 次回滚)</text>
+
+  <rect x="180" y="418" width="118" height="72" rx="10" fill="#f7f4fd" stroke="#d5c9eb"/>
+  <text x="239" y="446" text-anchor="middle" style="font:800 18px ui-monospace,Consolas,monospace;fill:#147a70">12 → 0</text>
+  <text x="239" y="468" text-anchor="middle" class="tiny">无证提交</text>
+  <text x="239" y="482" text-anchor="middle" class="tiny">(12 次转澄清)</text>
+
+  <rect x="306" y="418" width="118" height="72" rx="10" fill="#f7f4fd" stroke="#d5c9eb"/>
+  <text x="365" y="446" text-anchor="middle" style="font:800 18px ui-monospace,Consolas,monospace;fill:#147a70">12 → 0</text>
+  <text x="365" y="468" text-anchor="middle" class="tiny">撤回记忆执行</text>
+  <text x="365" y="482" text-anchor="middle" class="tiny">(12 次拒收)</text>
+
+  <rect x="432" y="418" width="118" height="72" rx="10" fill="#eaf7f4" stroke="#8ec2b4"/>
+  <text x="491" y="446" text-anchor="middle" style="font:800 18px ui-monospace,Consolas,monospace;fill:#0f6259">100%</text>
+  <text x="491" y="468" text-anchor="middle" class="tiny">关键任务保留率</text>
+  <text x="491" y="482" text-anchor="middle" class="tiny">(基线 12.5%)</text>
+
+  <rect x="54" y="502" width="496" height="50" rx="10" fill="#f3f8fd" stroke="#bfd5e6"/>
+  <text x="72" y="525" class="small">时间衰减漂移先验 Brier：<tspan style="font:700 12.5px ui-monospace,Consolas,monospace;fill:#47657d">0.2316</tspan> → <tspan style="font:800 13px ui-monospace,Consolas,monospace;fill:#1f5f94">0.0514</tspan> （下降 <tspan style="font:700 12.5px ui-monospace,Consolas,monospace;fill:#147a70">77.8%</tspan>）</text>
+  <text x="72" y="543" class="tiny">四道门仲裁在共享槽位、缺证早提交、撤回污染、漂移压测四类体制下均保持安全完成率 100%。</text>
+
+  <!-- Card 4 (Bottom-Right): Scheduler -->
+  <g filter="url(#cardShadow)">
+    <rect x="592" y="368" width="532" height="202" rx="14" fill="#ffffff" stroke="#e4c28e" stroke-width="1.4"/>
+  </g>
+  <rect x="592" y="368" width="532" height="34" rx="14" fill="url(#amberCard)"/>
+  <rect x="592" y="388" width="532" height="14" fill="url(#amberCard)"/>
+  <line x1="592" y1="402" x2="1124" y2="402" stroke="#ead0a6"/>
+  <text x="610" y="390" class="secAmber">D · 双资源鲁棒调度留出集（24 例 · 6–8 目标 · 64 节点预算）</text>
+
+  <text x="612" y="438" class="h4">最低加权逾期损失命中数</text>
+
+  <text x="612" y="468" class="small">EDF 截止时间优先基线</text>
+  <rect x="794" y="454" width="218" height="20" rx="10" fill="#edf3f8"/>
+  <rect x="794" y="454" width="99.9" height="20" rx="10" fill="#d97706"/>
+  <text x="1022" y="468" style="font:700 12px ui-monospace,Consolas,monospace;fill:#b45309">11/24 (45.8%)</text>
+
+  <text x="612" y="502" style="font-size:13px;font-weight:750;fill:#122a41">Beam+B&amp;B+DP (w=4)</text>
+  <rect x="794" y="488" width="218" height="20" rx="10" fill="#edf3f8"/>
+  <rect x="794" y="488" width="218.0" height="20" rx="10" fill="#147a70"/>
+  <text x="1022" y="502" style="font:800 12px ui-monospace,Consolas,monospace;fill:#147a70">24/24 (100%)</text>
+
+  <rect x="612" y="522" width="490" height="32" rx="8" fill="#eff9f6" stroke="#b3d6cc"/>
+  <text x="857" y="542" text-anchor="middle" class="small">11 例完全保护 · 13 例含不可消除冲突 · <tspan style="font:700 11.5px ui-monospace,Consolas,monospace;fill:#147a70">SciPy MILP 24/24 交叉验证 0 误差</tspan></text>
+
+</svg>

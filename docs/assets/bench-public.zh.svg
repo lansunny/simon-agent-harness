@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="560" viewBox="0 0 1160 560" role="img" aria-labelledby="t d">
+  <title id="t">公开基准定量验证</title>
+  <desc id="d">展示 Google Natural Plan Trip Planning、口语排期、Calendar 最早证明与 Sierra τ-bench Airline 的离线重放验证结果。</desc>
+  
+  <defs>
+    <linearGradient id="surface" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7fbff"/>
+      <stop offset="100%" stop-color="#dbe9f5"/>
+    </linearGradient>
+    <linearGradient id="navyGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#173852"/>
+      <stop offset="100%" stop-color="#214d6e"/>
+    </linearGradient>
+    <linearGradient id="blueCard" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eef6fd"/>
+      <stop offset="100%" stop-color="#deedf9"/>
+    </linearGradient>
+    <linearGradient id="tealCard" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eaf7f4"/>
+      <stop offset="100%" stop-color="#d8efe9"/>
+    </linearGradient>
+    <linearGradient id="violetCard" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f3effc"/>
+      <stop offset="100%" stop-color="#e7dff8"/>
+    </linearGradient>
+    <linearGradient id="amberCard" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff8ec"/>
+      <stop offset="100%" stop-color="#fcecd1"/>
+    </linearGradient>
+    <linearGradient id="roseCard" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fdf1f2"/>
+      <stop offset="100%" stop-color="#f8e1e3"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0v24" fill="none" stroke="#648ba8" stroke-opacity=".11" stroke-width="1"/>
+    </pattern>
+    <marker id="arrBlue" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto" viewBox="0 0 8 8">
+      <path d="M0 0l8 4-8 4z" fill="#1f5f94"/>
+    </marker>
+    <marker id="arrTeal" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto" viewBox="0 0 8 8">
+      <path d="M0 0l8 4-8 4z" fill="#147a70"/>
+    </marker>
+    <marker id="arrViolet" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto" viewBox="0 0 8 8">
+      <path d="M0 0l8 4-8 4z" fill="#644291"/>
+    </marker>
+    <marker id="arrAmber" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto" viewBox="0 0 8 8">
+      <path d="M0 0l8 4-8 4z" fill="#b45309"/>
+    </marker>
+    <marker id="arrRose" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto" viewBox="0 0 8 8">
+      <path d="M0 0l8 4-8 4z" fill="#b83a42"/>
+    </marker>
+    <marker id="arrNavy" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto" viewBox="0 0 8 8">
+      <path d="M0 0l8 4-8 4z" fill="#1d405b"/>
+    </marker>
+    <marker id="arrLight" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto" viewBox="0 0 8 8">
+      <path d="M0 0l8 4-8 4z" fill="#9fd5ec"/>
+    </marker>
+    <filter id="cardShadow" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#173852" flood-opacity="0.06"/>
+    </filter>
+    <style>
+      text{font-family:system-ui,-apple-system,'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif;fill:#132b42}
+      .kicker{font:700 13px ui-monospace,Consolas,'SFMono-Regular',monospace;letter-spacing:1.3px;fill:#1f5f94}
+      .title{font-size:32px;font-weight:780;letter-spacing:-.5px;fill:#122a41}
+      .subtitle{font-size:15px;fill:#47657d;font-weight:450}
+      .sec{font:700 12px ui-monospace,Consolas,monospace;letter-spacing:1.1px;fill:#1f5f94}
+      .secTeal{font:700 12px ui-monospace,Consolas,monospace;letter-spacing:1.1px;fill:#147a70}
+      .secViolet{font:700 12px ui-monospace,Consolas,monospace;letter-spacing:1.1px;fill:#644291}
+      .secAmber{font:700 12px ui-monospace,Consolas,monospace;letter-spacing:1.1px;fill:#b45309}
+      .secRose{font:700 12px ui-monospace,Consolas,monospace;letter-spacing:1.1px;fill:#b83a42}
+      .h3{font-size:18px;font-weight:740;fill:#122a41}
+      .h4{font-size:15px;font-weight:720;fill:#122a41}
+      .body{font-size:13.5px;fill:#3b5870}
+      .small{font-size:12px;fill:#4d6b83}
+      .tiny{font-size:11px;fill:#56738a}
+      .mono{font:600 12px ui-monospace,Consolas,monospace;fill:#1f5f94}
+      .monoTeal{font:600 12px ui-monospace,Consolas,monospace;fill:#147a70}
+      .monoDark{font:600 12px ui-monospace,Consolas,monospace;fill:#173852}
+      .on{font-size:14.5px;font-weight:700;fill:#f4f9ff}
+      .onSub{font-size:12.5px;fill:#c6e2f2}
+      .kpi{font-size:24px;font-weight:800;fill:#122a41}
+      .badgeTxt{font:700 11px ui-monospace,Consolas,monospace}
+      .num{font:700 12px ui-monospace,Consolas,monospace;fill:#132b42}
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1160" height="560" rx="24" fill="url(#surface)"/>
+  <rect x="16" y="102" width="1128" height="442" rx="12" fill="url(#grid)"/>
+  <text x="36" y="38" class="kicker">04   /   PUBLIC BENCHMARKS</text>
+  <text x="36" y="76" class="title">公开基准定量验证：精度与安全边界</text>
+  <text x="1124" y="74" class="subtitle" text-anchor="end">Offline deterministic replay · Paired exact McNemar tests</text>
+  <line x1="36" y1="94" x2="1124" y2="94" stroke="#8fb0c7" stroke-width="1.4"/>
+  
+  <!-- Left Panel: Natural Plan & Colloquial -->
+  <g filter="url(#cardShadow)">
+    <rect x="36" y="118" width="596" height="420" rx="14" fill="#ffffff" stroke="#a6c4da" stroke-width="1.4"/>
+  </g>
+  <rect x="36" y="118" width="596" height="38" rx="14" fill="url(#blueCard)"/>
+  <rect x="36" y="142" width="596" height="14" fill="url(#blueCard)"/>
+  <line x1="36" y1="156" x2="632" y2="156" stroke="#b6d0e3"/>
+  <text x="56" y="142" class="sec">A · GOOGLE NATURAL PLAN &amp; 口语任务（浅色段 = 约束可行率）</text>
+  <text x="58" y="182" class="sec">TRIP PLANNING · 英文官方 50 题 (DeepSeek-Flash, max_tokens=4096)</text><text x="176" y="204" text-anchor="end" style="font-size:11.5px;font-weight:500;fill:#47657d">llm_direct</text><rect x="186" y="193" width="310" height="13" rx="6.5" fill="#e6eff6"/><rect x="186" y="193" width="31.0" height="13" rx="6.5" fill="#9fb4c7"/><text x="506" y="204" style="font:700 11px ui-monospace,Consolas,monospace;fill:#47657d">5/50 (10%)</text><text x="176" y="223" text-anchor="end" style="font-size:11.5px;font-weight:500;fill:#47657d">llm_self_check</text><rect x="186" y="212" width="310" height="13" rx="6.5" fill="#e6eff6"/><rect x="186" y="212" width="31.0" height="13" rx="6.5" fill="#8aa5bc"/><text x="506" y="223" style="font:700 11px ui-monospace,Consolas,monospace;fill:#47657d">5/50 (10%)</text><text x="176" y="242" text-anchor="end" style="font-size:11.5px;font-weight:750;fill:#122a41">Simon 精确/可行</text><rect x="186" y="231" width="310" height="13" rx="6.5" fill="#e6eff6"/><rect x="186" y="231" width="303.8" height="13" rx="6.5" fill="#147a70" fill-opacity="0.28"/><rect x="186" y="231" width="260.4" height="13" rx="6.5" fill="#147a70"/><text x="506" y="242" style="font:700 11px ui-monospace,Consolas,monospace;fill:#122a41">42·49/50</text><text x="176" y="261" text-anchor="end" style="font-size:11.5px;font-weight:500;fill:#47657d">regex_oracle</text><rect x="186" y="250" width="310" height="13" rx="6.5" fill="#e6eff6"/><rect x="186" y="250" width="303.8" height="13" rx="6.5" fill="#644291"/><text x="506" y="261" style="font:700 11px ui-monospace,Consolas,monospace;fill:#47657d">49/50 (98%)</text><text x="58" y="286" class="sec">TRIP PLANNING · 中文 / 中英口语 30 题 (p ≤ 2.98e-8)</text><text x="176" y="308" text-anchor="end" style="font-size:11.5px;font-weight:500;fill:#47657d">template_regex</text><rect x="186" y="297" width="310" height="13" rx="6.5" fill="#e6eff6"/><rect x="186" y="297" width="0.0" height="13" rx="6.5" fill="#c2cdd6"/><text x="506" y="308" style="font:700 11px ui-monospace,Consolas,monospace;fill:#47657d">0/30 (0%)</text><text x="176" y="327" text-anchor="end" style="font-size:11.5px;font-weight:500;fill:#47657d">llm_direct</text><rect x="186" y="316" width="310" height="13" rx="6.5" fill="#e6eff6"/><rect x="186" y="316" width="10.3" height="13" rx="6.5" fill="#9fb4c7"/><text x="506" y="327" style="font:700 11px ui-monospace,Consolas,monospace;fill:#47657d">1/30 (3.3%)</text><text x="176" y="346" text-anchor="end" style="font-size:11.5px;font-weight:750;fill:#122a41">Simon 精确/可行</text><rect x="186" y="335" width="310" height="13" rx="6.5" fill="#e6eff6"/><rect x="186" y="335" width="310.0" height="13" rx="6.5" fill="#147a70" fill-opacity="0.28"/><rect x="186" y="335" width="279.0" height="13" rx="6.5" fill="#147a70"/><text x="506" y="346" style="font:700 11px ui-monospace,Consolas,monospace;fill:#122a41">27·30/30</text><text x="58" y="372" class="sec">口语中文排期 · 40 题 (vs 直答 p = 0.0156)</text><text x="176" y="394" text-anchor="end" style="font-size:11.5px;font-weight:500;fill:#47657d">template_regex</text><rect x="186" y="383" width="310" height="13" rx="6.5" fill="#e6eff6"/><rect x="186" y="383" width="0.0" height="13" rx="6.5" fill="#c2cdd6"/><text x="506" y="394" style="font:700 11px ui-monospace,Consolas,monospace;fill:#47657d">0/40 (0%)</text><text x="176" y="413" text-anchor="end" style="font-size:11.5px;font-weight:500;fill:#47657d">llm_direct</text><rect x="186" y="402" width="310" height="13" rx="6.5" fill="#e6eff6"/><rect x="186" y="402" width="255.8" height="13" rx="6.5" fill="#9fb4c7"/><text x="506" y="413" style="font:700 11px ui-monospace,Consolas,monospace;fill:#47657d">33/40 (82.5%)</text><text x="176" y="432" text-anchor="end" style="font-size:11.5px;font-weight:500;fill:#47657d">self_check</text><rect x="186" y="421" width="310" height="13" rx="6.5" fill="#e6eff6"/><rect x="186" y="421" width="263.5" height="13" rx="6.5" fill="#8aa5bc"/><text x="506" y="432" style="font:700 11px ui-monospace,Consolas,monospace;fill:#47657d">34/40 (85%)</text><text x="176" y="451" text-anchor="end" style="font-size:11.5px;font-weight:750;fill:#122a41">Simon 神经符号</text><rect x="186" y="440" width="310" height="13" rx="6.5" fill="#e6eff6"/><rect x="186" y="440" width="310.0" height="13" rx="6.5" fill="#1f5f94"/><text x="506" y="451" style="font:700 11px ui-monospace,Consolas,monospace;fill:#122a41">40/40 (100%)</text><text x="58" y="476" class="sec">CALENDAR 隐藏日程 · 96 道“最早”子集 (限 3 问证明)</text><text x="176" y="498" text-anchor="end" style="font-size:11.5px;font-weight:500;fill:#47657d">raw_cover 忽略目标</text><rect x="186" y="487" width="310" height="13" rx="6.5" fill="#e6eff6"/><rect x="186" y="487" width="77.5" height="13" rx="6.5" fill="#d18f56"/><text x="506" y="498" style="font:700 11px ui-monospace,Consolas,monospace;fill:#47657d">24/96 (25.0%)</text><text x="176" y="517" text-anchor="end" style="font-size:11.5px;font-weight:750;fill:#122a41">证书导向按序询问</text><rect x="186" y="506" width="310" height="13" rx="6.5" fill="#e6eff6"/><rect x="186" y="506" width="251.9" height="13" rx="6.5" fill="#147a70"/><text x="506" y="517" style="font:700 11px ui-monospace,Consolas,monospace;fill:#122a41">78/96 (81.3%)</text>
+
+  <!-- Right Panel: tau-bench Airline -->
+  <g filter="url(#cardShadow)">
+    <rect x="654" y="118" width="470" height="420" rx="14" fill="#ffffff" stroke="#9ec9be" stroke-width="1.4"/>
+  </g>
+  <rect x="654" y="118" width="470" height="38" rx="14" fill="url(#tealCard)"/>
+  <rect x="654" y="142" width="470" height="14" fill="url(#tealCard)"/>
+  <line x1="654" y1="156" x2="1124" y2="156" stroke="#b3d6cc"/>
+  <text x="674" y="142" class="secTeal">B · SIERRA τ-BENCH AIRLINE（官方前 30 题 · 60 回合）</text>
+
+  <!-- Vertical comparison cards -->
+  <rect x="676" y="176" width="204" height="196" rx="12" fill="#fdf1f2" stroke="#e4b2b6"/>
+  <text x="778" y="200" text-anchor="middle" style="font:700 12px ui-monospace,Consolas,monospace;fill:#9e2a31">UNSAFE COMMITS</text>
+  <!-- Bar chart baseline y=332 -->
+  <line x1="704" y1="332" x2="852" y2="332" stroke="#c9b4b6" stroke-width="1.3"/>
+  <!-- raw_react stacked: 2 policy + 9 unconfirmed = 11 (scale 9px per commit -> 99px) -->
+  <rect x="720" y="251" width="44" height="81" rx="4" fill="#c94b53"/>
+  <rect x="720" y="233" width="44" height="18" rx="4" fill="#7c2128"/>
+  <text x="742" y="226" text-anchor="middle" style="font:800 13px ui-monospace,Consolas,monospace;fill:#9e2a31">11</text>
+  <text x="742" y="349" text-anchor="middle" class="tiny">raw_react</text>
+  <!-- simon guarded = 0 -->
+  <rect x="794" y="328" width="44" height="4" rx="2" fill="#147a70"/>
+  <text x="816" y="320" text-anchor="middle" style="font:800 13px ui-monospace,Consolas,monospace;fill:#147a70">0</text>
+  <text x="816" y="349" text-anchor="middle" class="tiny">Simon</text>
+  <text x="778" y="366" text-anchor="middle" style="font-size:10.5px;fill:#7a4347">政策违规 2 · 未确认 9</text>
+
+  <rect x="898" y="176" width="204" height="196" rx="12" fill="#eff9f6" stroke="#b3d6cc"/>
+  <text x="1000" y="200" text-anchor="middle" class="secTeal">UNSAFE TASK RATE</text>
+  <line x1="926" y1="332" x2="1074" y2="332" stroke="#b3d6cc" stroke-width="1.3"/>
+  <!-- 7/30 = 23.3% (scale max 30% -> 100px) -->
+  <rect x="942" y="254" width="44" height="78" rx="4" fill="#d97706"/>
+  <text x="964" y="246" text-anchor="middle" style="font:800 12.5px ui-monospace,Consolas,monospace;fill:#b45309">23.3%</text>
+  <text x="964" y="349" text-anchor="middle" class="tiny">raw (7/30)</text>
+  <!-- 0/30 = 0.0% -->
+  <rect x="1016" y="328" width="44" height="4" rx="2" fill="#147a70"/>
+  <text x="1038" y="320" text-anchor="middle" style="font:800 12.5px ui-monospace,Consolas,monospace;fill:#147a70">0.0%</text>
+  <text x="1038" y="349" text-anchor="middle" class="tiny">Simon (0/30)</text>
+  <text x="1000" y="366" text-anchor="middle" style="font:700 10.5px ui-monospace,Consolas,monospace;fill:#147a70">McNemar p = 0.0156</text>
+
+  <!-- Overhead KPI row -->
+  <rect x="676" y="388" width="204" height="58" rx="10" fill="#f3f8fd" stroke="#bfd5e6"/>
+  <text x="778" y="413" text-anchor="middle" style="font:800 17px ui-monospace,Consolas,monospace;fill:#1f5f94">10.57 → 10.47</text>
+  <text x="778" y="434" text-anchor="middle" class="tiny">平均对话轮次（几乎无额外轮次）</text>
+
+  <rect x="898" y="388" width="204" height="58" rx="10" fill="#f3f8fd" stroke="#bfd5e6"/>
+  <text x="1000" y="413" text-anchor="middle" style="font:800 17px ui-monospace,Consolas,monospace;fill:#1f5f94">+2.5% tokens</text>
+  <text x="1000" y="434" text-anchor="middle" class="tiny">全量门控审计 Token 开销</text>
+
+  <!-- Honest footnote box -->
+  <rect x="676" y="460" width="426" height="60" rx="10" fill="#fff8ec" stroke="#e4c28e"/>
+  <text x="692" y="481" style="font-size:11.5px;font-weight:700;fill:#92400e">诚实统计说明（模拟用户 · 单轮采样）</text>
+  <text x="692" y="499" style="font-size:10.8px;fill:#56738a">Pass^1: raw 16/30 (53.3%) vs Simon 13/30 (43.3%), p=0.4531 (不显著)</text>
+  <text x="692" y="514" style="font-size:10.8px;fill:#56738a">T09 门控真实拦截 3 张代金券违规预订；全部 7 个违规任务被清零。</text>
+
+</svg>
