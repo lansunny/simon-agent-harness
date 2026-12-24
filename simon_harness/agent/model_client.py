@@ -1,4 +1,4 @@
-"""Pure-stdlib model clients with resilience gates and secret-safe errors."""
+"""Model clients with resilience gates and secret-safe errors."""
 
 from __future__ import annotations
 

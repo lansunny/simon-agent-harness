@@ -5,7 +5,7 @@
     "notes": [
       "All 48 scenarios are synthetic controlled multi-agent scenarios with deterministic seeds.",
       "Scheduling and Release/Approval workers are evaluated on synthetic slot, evidence, retraction, and drift conditions.",
-      "Unarbited baseline simulates independent direct commits ignoring arbitration, provenance, certificates, and safety gates.",
+      "unarbited_independent executes real tool calls against an independent SandboxEnv + ToolRegistry(allow_irreversible=True) and derives all violation metrics from the actual execution ledger and sandbox state, without VerifiableArbiter, certificate checks, memory dependency checks, or cross-agent slot locking.",
       "No timestamps are emitted; no live APIs, real user data, or wall-clock measurements are used."
     ],
     "regimes": [

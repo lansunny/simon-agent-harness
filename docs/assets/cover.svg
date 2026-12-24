@@ -48,7 +48,7 @@
     <text x="68" y="64" fill="#10364c" font-size="13" font-weight="700" letter-spacing="3.2" class="mono">MEMORY · VERIFY · ARBITRATE · RECOVER</text>
     <text x="62" y="198" fill="#0f2f45" font-size="118" font-weight="800" letter-spacing="-6">simon<tspan fill="#ffffff">.</tspan></text>
     <text x="68" y="248" fill="#143b52" font-size="25" font-weight="650" letter-spacing="-.3">Verifiable Multi-Agent Harness</text>
-    <text x="68" y="280" fill="#1b465e" font-size="17" font-weight="450">可验证多智能体执行框架 · 零第三方依赖 Python 标准库核心</text>
+    <text x="68" y="280" fill="#1b465e" font-size="17" font-weight="450">面向长程不确定决策的自主规划与可验证 Agent Harness</text>
 
     <!-- 3 glass pills -->
     <g transform="translate(68 318)">

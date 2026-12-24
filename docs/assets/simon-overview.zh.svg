@@ -88,7 +88,7 @@
   <rect x="16" y="102" width="1128" height="562" rx="12" fill="url(#grid)"/>
   <text x="36" y="38" class="kicker">01   /   SYSTEM ARCHITECTURE</text>
   <text x="36" y="76" class="title">Simon 可验证多智能体执行架构</text>
-  <text x="1124" y="74" class="subtitle" text-anchor="end">Pure Python 3.12 stdlib · 9 core packages</text>
+  <text x="1124" y="74" class="subtitle" text-anchor="end">BOCPD · EDF Shield · Neural CRN-PUCT · 9 core packages</text>
   <line x1="36" y1="94" x2="1124" y2="94" stroke="#8fb0c7" stroke-width="1.4"/>
   
   <!-- Top input bar -->
@@ -135,7 +135,7 @@
   <text x="414" y="223" class="secTeal">VERIFY &amp; PLANNER · verify/ · planner/</text>
 
   <rect x="414" y="252" width="332" height="94" rx="10" fill="#eff9f6" stroke="#b7dcd2"/>
-  <text x="430" y="276" class="h4">神经符号边界 + EvidenceState</text>
+  <text x="430" y="276" class="h4">校验求解 + EvidenceState</text>
   <text x="730" y="276" text-anchor="end" class="monoTeal">verify/</text>
   <text x="430" y="298" class="small">LLM 抽取 JSON 规格，符号层校验与求解</text>
   <text x="430" y="317" class="small">显式 yes / no 回执签发 “最早可行时段” 证书</text>

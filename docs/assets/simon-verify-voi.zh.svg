@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1160" height="580" viewBox="0 0 1160 580" role="img" aria-labelledby="t d">
-  <title id="t">神经符号边界、证据证书与 Safe-VOI</title>
+  <title id="t">校验求解、证据证书与 Safe-VOI</title>
   <desc id="d">左侧展示 LLM 抽取与符号校验/证据证书流程，右侧展示 Safe-VOI 安全门剪枝与 Guard 三路语义。</desc>
   
   <defs>
@@ -86,19 +86,19 @@
 
   <rect x="0" y="0" width="1160" height="580" rx="24" fill="url(#surface)"/>
   <rect x="16" y="102" width="1128" height="462" rx="12" fill="url(#grid)"/>
-  <text x="36" y="38" class="kicker">02   /   NEURO-SYMBOLIC &amp; SAFE-VOI</text>
+  <text x="36" y="38" class="kicker">02   /   VERIFIED SOLVER &amp; SAFE-VOI</text>
   <text x="36" y="76" class="title">证据证书与风险门控主动询问</text>
   <text x="1124" y="74" class="subtitle" text-anchor="end">Prove completion before commit · Bound risk before waiting</text>
   <line x1="36" y1="94" x2="1124" y2="94" stroke="#8fb0c7" stroke-width="1.4"/>
   
-  <!-- Left Panel: Neuro-Symbolic & Evidence Certificate -->
+  <!-- Left Panel: Verified Solver & Evidence Certificate -->
   <g filter="url(#cardShadow)">
     <rect x="36" y="118" width="530" height="432" rx="14" fill="#ffffff" stroke="#a6c4da" stroke-width="1.4"/>
   </g>
   <rect x="36" y="118" width="530" height="38" rx="14" fill="url(#blueCard)"/>
   <rect x="36" y="142" width="530" height="14" fill="url(#blueCard)"/>
   <line x1="36" y1="156" x2="566" y2="156" stroke="#b6d0e3"/>
-  <text x="56" y="142" class="sec">A · 神经符号职责边界与完成证据证书 (verify/)</text>
+  <text x="56" y="142" class="sec">A · 结构化抽取、确定性求解与完成证据证书 (verify/)</text>
 
   <!-- 4 vertical steps -->
   <rect x="58" y="176" width="486" height="52" rx="10" fill="#f3f8fd" stroke="#c3d7e6"/>

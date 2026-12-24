@@ -33,6 +33,7 @@ POLICIES = (
     "max_single_voi",
     "instant_voi",
     "timed_voi_unconstrained",
+    "voi_plus_risk_filter",
     "safe_voi_pruned",
 )
 BASELINES = POLICIES[:-1]
@@ -602,6 +603,16 @@ def timed_voi_unconstrained(case: SafeVoiCase) -> tuple[int, float]:
     return best_action, best_score
 
 
+def voi_plus_risk_filter(
+    case: SafeVoiCase,
+) -> tuple[int, float]:
+    """Unconstrained VOI followed by the deterministic critical risk filter."""
+    action, score = timed_voi_unconstrained(case)
+    if worst_case_critical_action(case, action) == 0:
+        return 0, skip_score(case)
+    return action, score
+
+
 def entropy_reply(case: SafeVoiCase, est_p=None, est_reply=None) -> tuple[int, float]:
     priors, replies = _resolve_belief(case, est_p, est_reply)
     priors_arg = None if est_p is None else priors
@@ -720,6 +731,8 @@ def decide_policy(case: SafeVoiCase, policy: str) -> tuple[int, float]:
         return instant_voi(case)
     if policy == "timed_voi_unconstrained":
         return timed_voi_unconstrained(case)
+    if policy == "voi_plus_risk_filter":
+        return voi_plus_risk_filter(case)
     if policy == "safe_voi_pruned":
         result = safe_voi_pruned(case)
         return result["action"], result["score"]
@@ -1257,6 +1270,7 @@ __all__ = [
     "evaluate_policy_action",
     "choose_best",
     "timed_voi_unconstrained",
+    "voi_plus_risk_filter",
     "entropy_reply",
     "max_single_voi",
     "instant_voi",

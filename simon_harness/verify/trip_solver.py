@@ -2,7 +2,6 @@
 
 The formatting produced here is accepted by Google's official
 ``benchmarks/data/evaluate_trip_planning.py`` parser and exact-match scorer.
-Pure Python standard library only.
 """
 
 from __future__ import annotations
@@ -565,7 +564,7 @@ def parse_trip_template(prompt: str) -> dict | None:
 
 
 def _parse_response_equivalent(response: str):
-    """Exact pure-stdlib equivalent of Google's official parse_response."""
+    """Exact equivalent of Google's official parse_response."""
     pattern_visit = r"\d+-\d+"
     pattern_flight = r".*Day (\d+).*from (\w+) to (\w+)"
     pattern_days = r"European cities for (\d+) days"

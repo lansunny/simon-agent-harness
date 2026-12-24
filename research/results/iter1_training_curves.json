@@ -1,0 +1,3272 @@
+{
+  "masked_ppo": {
+    "name": "masked_ppo",
+    "device": "cuda",
+    "elapsed_sec": 13.31,
+    "num_updates": 120,
+    "episodes_per_update": 8,
+    "total_episodes": 960,
+    "history": [
+      {
+        "update": 1,
+        "mean_utility": -2.2163,
+        "critical_survival": 0.8333,
+        "policy_loss": -0.05638,
+        "value_loss": 0.48919,
+        "entropy": 1.828,
+        "n_transitions": 89
+      },
+      {
+        "update": 2,
+        "mean_utility": -8.6613,
+        "critical_survival": 0.625,
+        "policy_loss": -0.00867,
+        "value_loss": 1.52162,
+        "entropy": 1.7638,
+        "n_transitions": 100
+      },
+      {
+        "update": 3,
+        "mean_utility": -3.4238,
+        "critical_survival": 0.875,
+        "policy_loss": -0.03054,
+        "value_loss": 0.41345,
+        "entropy": 1.51209,
+        "n_transitions": 93
+      },
+      {
+        "update": 4,
+        "mean_utility": -5.4088,
+        "critical_survival": 0.6458,
+        "policy_loss": -0.01925,
+        "value_loss": 0.38305,
+        "entropy": 1.82445,
+        "n_transitions": 92
+      },
+      {
+        "update": 5,
+        "mean_utility": -1.2162,
+        "critical_survival": 0.8958,
+        "policy_loss": -0.03672,
+        "value_loss": 0.45634,
+        "entropy": 1.73758,
+        "n_transitions": 84
+      },
+      {
+        "update": 6,
+        "mean_utility": -3.1037,
+        "critical_survival": 0.8333,
+        "policy_loss": -0.05008,
+        "value_loss": 0.2286,
+        "entropy": 1.37466,
+        "n_transitions": 94
+      },
+      {
+        "update": 7,
+        "mean_utility": -1.6812,
+        "critical_survival": 0.9583,
+        "policy_loss": -0.00525,
+        "value_loss": 0.14447,
+        "entropy": 1.34645,
+        "n_transitions": 98
+      },
+      {
+        "update": 8,
+        "mean_utility": -1.925,
+        "critical_survival": 0.8958,
+        "policy_loss": -0.02782,
+        "value_loss": 0.17104,
+        "entropy": 1.25166,
+        "n_transitions": 100
+      },
+      {
+        "update": 9,
+        "mean_utility": 1.1863,
+        "critical_survival": 0.9583,
+        "policy_loss": 0.00201,
+        "value_loss": 0.31875,
+        "entropy": 1.62137,
+        "n_transitions": 90
+      },
+      {
+        "update": 10,
+        "mean_utility": 3.2975,
+        "critical_survival": 0.9375,
+        "policy_loss": 0.01561,
+        "value_loss": 0.37997,
+        "entropy": 1.46847,
+        "n_transitions": 85
+      },
+      {
+        "update": 11,
+        "mean_utility": 4.5762,
+        "critical_survival": 1.0,
+        "policy_loss": -0.01031,
+        "value_loss": 0.19998,
+        "entropy": 0.82188,
+        "n_transitions": 96
+      },
+      {
+        "update": 12,
+        "mean_utility": 6.83,
+        "critical_survival": 1.0,
+        "policy_loss": -0.0191,
+        "value_loss": 0.23561,
+        "entropy": 0.80254,
+        "n_transitions": 90
+      },
+      {
+        "update": 13,
+        "mean_utility": 6.4562,
+        "critical_survival": 1.0,
+        "policy_loss": -0.01556,
+        "value_loss": 0.16343,
+        "entropy": 0.7939,
+        "n_transitions": 91
+      },
+      {
+        "update": 14,
+        "mean_utility": 7.14,
+        "critical_survival": 1.0,
+        "policy_loss": 0.01976,
+        "value_loss": 0.09114,
+        "entropy": 1.27687,
+        "n_transitions": 86
+      },
+      {
+        "update": 15,
+        "mean_utility": 5.7038,
+        "critical_survival": 1.0,
+        "policy_loss": 0.01717,
+        "value_loss": 0.11762,
+        "entropy": 0.98787,
+        "n_transitions": 91
+      },
+      {
+        "update": 16,
+        "mean_utility": 5.7775,
+        "critical_survival": 1.0,
+        "policy_loss": 0.02644,
+        "value_loss": 0.13481,
+        "entropy": 0.59056,
+        "n_transitions": 98
+      },
+      {
+        "update": 17,
+        "mean_utility": 4.4088,
+        "critical_survival": 1.0,
+        "policy_loss": 0.02781,
+        "value_loss": 0.24461,
+        "entropy": 0.68812,
+        "n_transitions": 80
+      },
+      {
+        "update": 18,
+        "mean_utility": 3.0713,
+        "critical_survival": 1.0,
+        "policy_loss": 0.00371,
+        "value_loss": 0.10291,
+        "entropy": 0.68763,
+        "n_transitions": 91
+      },
+      {
+        "update": 19,
+        "mean_utility": 6.685,
+        "critical_survival": 1.0,
+        "policy_loss": -0.05286,
+        "value_loss": 0.27876,
+        "entropy": 0.6562,
+        "n_transitions": 91
+      },
+      {
+        "update": 20,
+        "mean_utility": 10.2013,
+        "critical_survival": 1.0,
+        "policy_loss": -0.03687,
+        "value_loss": 0.2986,
+        "entropy": 0.74045,
+        "n_transitions": 87
+      },
+      {
+        "update": 21,
+        "mean_utility": 11.1575,
+        "critical_survival": 1.0,
+        "policy_loss": -0.02536,
+        "value_loss": 0.30562,
+        "entropy": 0.76888,
+        "n_transitions": 97
+      },
+      {
+        "update": 22,
+        "mean_utility": 8.615,
+        "critical_survival": 1.0,
+        "policy_loss": -0.03392,
+        "value_loss": 0.11223,
+        "entropy": 0.72129,
+        "n_transitions": 94
+      },
+      {
+        "update": 23,
+        "mean_utility": 5.5488,
+        "critical_survival": 1.0,
+        "policy_loss": 0.02577,
+        "value_loss": 0.20749,
+        "entropy": 0.52673,
+        "n_transitions": 95
+      },
+      {
+        "update": 24,
+        "mean_utility": 6.67,
+        "critical_survival": 1.0,
+        "policy_loss": 0.01352,
+        "value_loss": 0.1374,
+        "entropy": 0.61798,
+        "n_transitions": 99
+      },
+      {
+        "update": 25,
+        "mean_utility": 3.6875,
+        "critical_survival": 1.0,
+        "policy_loss": -0.00319,
+        "value_loss": 0.09898,
+        "entropy": 0.63469,
+        "n_transitions": 87
+      },
+      {
+        "update": 26,
+        "mean_utility": 3.425,
+        "critical_survival": 1.0,
+        "policy_loss": 0.00339,
+        "value_loss": 0.05455,
+        "entropy": 0.55562,
+        "n_transitions": 90
+      },
+      {
+        "update": 27,
+        "mean_utility": 2.5713,
+        "critical_survival": 1.0,
+        "policy_loss": 0.00395,
+        "value_loss": 0.05108,
+        "entropy": 0.59729,
+        "n_transitions": 90
+      },
+      {
+        "update": 28,
+        "mean_utility": 5.4763,
+        "critical_survival": 1.0,
+        "policy_loss": -0.03422,
+        "value_loss": 0.20474,
+        "entropy": 0.72329,
+        "n_transitions": 89
+      },
+      {
+        "update": 29,
+        "mean_utility": 9.9225,
+        "critical_survival": 0.9583,
+        "policy_loss": 0.00648,
+        "value_loss": 0.34581,
+        "entropy": 0.82464,
+        "n_transitions": 93
+      },
+      {
+        "update": 30,
+        "mean_utility": 7.6475,
+        "critical_survival": 1.0,
+        "policy_loss": 0.00231,
+        "value_loss": 0.19097,
+        "entropy": 0.74941,
+        "n_transitions": 89
+      },
+      {
+        "update": 31,
+        "mean_utility": 6.4663,
+        "critical_survival": 1.0,
+        "policy_loss": -0.032,
+        "value_loss": 0.08738,
+        "entropy": 0.60473,
+        "n_transitions": 101
+      },
+      {
+        "update": 32,
+        "mean_utility": 7.705,
+        "critical_survival": 1.0,
+        "policy_loss": -0.01498,
+        "value_loss": 0.20738,
+        "entropy": 0.75839,
+        "n_transitions": 92
+      },
+      {
+        "update": 33,
+        "mean_utility": 9.0,
+        "critical_survival": 1.0,
+        "policy_loss": 0.00824,
+        "value_loss": 0.04859,
+        "entropy": 0.76275,
+        "n_transitions": 91
+      },
+      {
+        "update": 34,
+        "mean_utility": 6.0312,
+        "critical_survival": 1.0,
+        "policy_loss": -0.01397,
+        "value_loss": 0.18475,
+        "entropy": 0.9104,
+        "n_transitions": 80
+      },
+      {
+        "update": 35,
+        "mean_utility": 5.5638,
+        "critical_survival": 1.0,
+        "policy_loss": 0.04203,
+        "value_loss": 0.11215,
+        "entropy": 0.7972,
+        "n_transitions": 93
+      },
+      {
+        "update": 36,
+        "mean_utility": 3.6288,
+        "critical_survival": 1.0,
+        "policy_loss": -0.00671,
+        "value_loss": 0.14336,
+        "entropy": 0.73599,
+        "n_transitions": 82
+      },
+      {
+        "update": 37,
+        "mean_utility": 5.9875,
+        "critical_survival": 1.0,
+        "policy_loss": -0.02676,
+        "value_loss": 0.09635,
+        "entropy": 0.72164,
+        "n_transitions": 86
+      },
+      {
+        "update": 38,
+        "mean_utility": 6.2375,
+        "critical_survival": 1.0,
+        "policy_loss": 0.09837,
+        "value_loss": 0.06682,
+        "entropy": 0.61601,
+        "n_transitions": 87
+      },
+      {
+        "update": 39,
+        "mean_utility": 10.485,
+        "critical_survival": 1.0,
+        "policy_loss": 0.08139,
+        "value_loss": 0.24274,
+        "entropy": 0.99438,
+        "n_transitions": 82
+      },
+      {
+        "update": 40,
+        "mean_utility": 7.395,
+        "critical_survival": 1.0,
+        "policy_loss": -0.02154,
+        "value_loss": 0.14912,
+        "entropy": 0.96115,
+        "n_transitions": 88
+      },
+      {
+        "update": 41,
+        "mean_utility": 8.4187,
+        "critical_survival": 1.0,
+        "policy_loss": -0.02857,
+        "value_loss": 0.07341,
+        "entropy": 0.912,
+        "n_transitions": 83
+      },
+      {
+        "update": 42,
+        "mean_utility": 7.7888,
+        "critical_survival": 1.0,
+        "policy_loss": 0.03877,
+        "value_loss": 0.16182,
+        "entropy": 0.97017,
+        "n_transitions": 89
+      },
+      {
+        "update": 43,
+        "mean_utility": 4.745,
+        "critical_survival": 0.9375,
+        "policy_loss": -0.05123,
+        "value_loss": 0.2139,
+        "entropy": 0.66482,
+        "n_transitions": 90
+      },
+      {
+        "update": 44,
+        "mean_utility": 3.4375,
+        "critical_survival": 0.9583,
+        "policy_loss": 0.01081,
+        "value_loss": 0.27053,
+        "entropy": 0.81246,
+        "n_transitions": 95
+      },
+      {
+        "update": 45,
+        "mean_utility": 7.7163,
+        "critical_survival": 1.0,
+        "policy_loss": 0.01828,
+        "value_loss": 0.26571,
+        "entropy": 0.74831,
+        "n_transitions": 95
+      },
+      {
+        "update": 46,
+        "mean_utility": 9.83,
+        "critical_survival": 1.0,
+        "policy_loss": 0.04887,
+        "value_loss": 0.26095,
+        "entropy": 0.97838,
+        "n_transitions": 85
+      },
+      {
+        "update": 47,
+        "mean_utility": 10.6725,
+        "critical_survival": 1.0,
+        "policy_loss": 0.03714,
+        "value_loss": 0.15942,
+        "entropy": 0.81627,
+        "n_transitions": 87
+      },
+      {
+        "update": 48,
+        "mean_utility": 9.8625,
+        "critical_survival": 1.0,
+        "policy_loss": -0.03338,
+        "value_loss": 0.18023,
+        "entropy": 0.62261,
+        "n_transitions": 88
+      },
+      {
+        "update": 49,
+        "mean_utility": 8.6587,
+        "critical_survival": 1.0,
+        "policy_loss": 0.04714,
+        "value_loss": 0.12007,
+        "entropy": 0.69155,
+        "n_transitions": 86
+      },
+      {
+        "update": 50,
+        "mean_utility": 9.87,
+        "critical_survival": 1.0,
+        "policy_loss": 0.03756,
+        "value_loss": 0.11007,
+        "entropy": 0.7335,
+        "n_transitions": 90
+      },
+      {
+        "update": 51,
+        "mean_utility": 8.6262,
+        "critical_survival": 1.0,
+        "policy_loss": 0.01817,
+        "value_loss": 0.05041,
+        "entropy": 0.59889,
+        "n_transitions": 81
+      },
+      {
+        "update": 52,
+        "mean_utility": 4.92,
+        "critical_survival": 0.9375,
+        "policy_loss": 0.02659,
+        "value_loss": 0.25808,
+        "entropy": 0.53357,
+        "n_transitions": 81
+      },
+      {
+        "update": 53,
+        "mean_utility": 3.955,
+        "critical_survival": 0.9375,
+        "policy_loss": -0.08921,
+        "value_loss": 0.15801,
+        "entropy": 0.47295,
+        "n_transitions": 76
+      },
+      {
+        "update": 54,
+        "mean_utility": 5.205,
+        "critical_survival": 0.9583,
+        "policy_loss": -0.00198,
+        "value_loss": 0.09294,
+        "entropy": 0.60011,
+        "n_transitions": 96
+      },
+      {
+        "update": 55,
+        "mean_utility": 6.5625,
+        "critical_survival": 0.9583,
+        "policy_loss": -0.01223,
+        "value_loss": 0.20535,
+        "entropy": 0.56804,
+        "n_transitions": 98
+      },
+      {
+        "update": 56,
+        "mean_utility": 7.9325,
+        "critical_survival": 0.9583,
+        "policy_loss": -0.0299,
+        "value_loss": 0.24928,
+        "entropy": 0.65545,
+        "n_transitions": 72
+      },
+      {
+        "update": 57,
+        "mean_utility": 10.0175,
+        "critical_survival": 1.0,
+        "policy_loss": -0.01289,
+        "value_loss": 0.11911,
+        "entropy": 0.63025,
+        "n_transitions": 90
+      },
+      {
+        "update": 58,
+        "mean_utility": 8.7075,
+        "critical_survival": 1.0,
+        "policy_loss": 0.00604,
+        "value_loss": 0.11564,
+        "entropy": 0.70687,
+        "n_transitions": 90
+      },
+      {
+        "update": 59,
+        "mean_utility": 9.675,
+        "critical_survival": 1.0,
+        "policy_loss": -0.02234,
+        "value_loss": 0.08275,
+        "entropy": 0.72293,
+        "n_transitions": 85
+      },
+      {
+        "update": 60,
+        "mean_utility": 10.2975,
+        "critical_survival": 1.0,
+        "policy_loss": 0.02364,
+        "value_loss": 0.1285,
+        "entropy": 0.69898,
+        "n_transitions": 91
+      },
+      {
+        "update": 61,
+        "mean_utility": 2.985,
+        "critical_survival": 0.9375,
+        "policy_loss": -0.02855,
+        "value_loss": 0.44965,
+        "entropy": 0.56693,
+        "n_transitions": 93
+      },
+      {
+        "update": 62,
+        "mean_utility": 3.7463,
+        "critical_survival": 0.9167,
+        "policy_loss": -0.02142,
+        "value_loss": 0.23631,
+        "entropy": 0.58622,
+        "n_transitions": 93
+      },
+      {
+        "update": 63,
+        "mean_utility": 6.3975,
+        "critical_survival": 1.0,
+        "policy_loss": 0.00508,
+        "value_loss": 0.19139,
+        "entropy": 0.47669,
+        "n_transitions": 85
+      },
+      {
+        "update": 64,
+        "mean_utility": 4.4688,
+        "critical_survival": 0.8958,
+        "policy_loss": -0.01792,
+        "value_loss": 0.23663,
+        "entropy": 0.60096,
+        "n_transitions": 94
+      },
+      {
+        "update": 65,
+        "mean_utility": 5.5962,
+        "critical_survival": 0.9375,
+        "policy_loss": 0.0694,
+        "value_loss": 0.07909,
+        "entropy": 0.59759,
+        "n_transitions": 79
+      },
+      {
+        "update": 66,
+        "mean_utility": 5.8537,
+        "critical_survival": 1.0,
+        "policy_loss": -0.20747,
+        "value_loss": 0.2828,
+        "entropy": 0.70123,
+        "n_transitions": 65
+      },
+      {
+        "update": 67,
+        "mean_utility": 9.7575,
+        "critical_survival": 1.0,
+        "policy_loss": 0.10092,
+        "value_loss": 0.14855,
+        "entropy": 0.72577,
+        "n_transitions": 77
+      },
+      {
+        "update": 68,
+        "mean_utility": 9.485,
+        "critical_survival": 1.0,
+        "policy_loss": 0.02479,
+        "value_loss": 0.19026,
+        "entropy": 0.61842,
+        "n_transitions": 87
+      },
+      {
+        "update": 69,
+        "mean_utility": 8.9988,
+        "critical_survival": 1.0,
+        "policy_loss": -0.08742,
+        "value_loss": 0.0582,
+        "entropy": 0.68146,
+        "n_transitions": 78
+      },
+      {
+        "update": 70,
+        "mean_utility": 10.7338,
+        "critical_survival": 1.0,
+        "policy_loss": 0.02764,
+        "value_loss": 0.12267,
+        "entropy": 0.77505,
+        "n_transitions": 91
+      },
+      {
+        "update": 71,
+        "mean_utility": 6.64,
+        "critical_survival": 1.0,
+        "policy_loss": -0.04931,
+        "value_loss": 0.2326,
+        "entropy": 0.6034,
+        "n_transitions": 74
+      },
+      {
+        "update": 72,
+        "mean_utility": 4.245,
+        "critical_survival": 0.9583,
+        "policy_loss": -0.00121,
+        "value_loss": 0.21981,
+        "entropy": 0.6884,
+        "n_transitions": 91
+      },
+      {
+        "update": 73,
+        "mean_utility": 5.9038,
+        "critical_survival": 1.0,
+        "policy_loss": 0.00131,
+        "value_loss": 0.13024,
+        "entropy": 0.51915,
+        "n_transitions": 94
+      },
+      {
+        "update": 74,
+        "mean_utility": 3.425,
+        "critical_survival": 1.0,
+        "policy_loss": 0.00969,
+        "value_loss": 0.0954,
+        "entropy": 0.73787,
+        "n_transitions": 87
+      },
+      {
+        "update": 75,
+        "mean_utility": 5.08,
+        "critical_survival": 1.0,
+        "policy_loss": 0.00702,
+        "value_loss": 0.06882,
+        "entropy": 0.53451,
+        "n_transitions": 84
+      },
+      {
+        "update": 76,
+        "mean_utility": 7.8388,
+        "critical_survival": 1.0,
+        "policy_loss": -0.19163,
+        "value_loss": 0.26459,
+        "entropy": 0.5322,
+        "n_transitions": 68
+      },
+      {
+        "update": 77,
+        "mean_utility": 8.3912,
+        "critical_survival": 1.0,
+        "policy_loss": -0.02859,
+        "value_loss": 0.18504,
+        "entropy": 0.45652,
+        "n_transitions": 87
+      },
+      {
+        "update": 78,
+        "mean_utility": 9.6337,
+        "critical_survival": 1.0,
+        "policy_loss": 0.01605,
+        "value_loss": 0.06955,
+        "entropy": 0.53646,
+        "n_transitions": 95
+      },
+      {
+        "update": 79,
+        "mean_utility": 4.5813,
+        "critical_survival": 1.0,
+        "policy_loss": -0.00424,
+        "value_loss": 0.2392,
+        "entropy": 0.54879,
+        "n_transitions": 93
+      },
+      {
+        "update": 80,
+        "mean_utility": 2.1825,
+        "critical_survival": 0.9583,
+        "policy_loss": -0.01873,
+        "value_loss": 0.25503,
+        "entropy": 0.63821,
+        "n_transitions": 96
+      },
+      {
+        "update": 81,
+        "mean_utility": 4.8,
+        "critical_survival": 0.9583,
+        "policy_loss": -0.02905,
+        "value_loss": 0.11644,
+        "entropy": 0.64114,
+        "n_transitions": 89
+      },
+      {
+        "update": 82,
+        "mean_utility": 5.065,
+        "critical_survival": 1.0,
+        "policy_loss": 0.01985,
+        "value_loss": 0.0446,
+        "entropy": 0.60411,
+        "n_transitions": 89
+      },
+      {
+        "update": 83,
+        "mean_utility": 3.6275,
+        "critical_survival": 1.0,
+        "policy_loss": -0.02014,
+        "value_loss": 0.06376,
+        "entropy": 0.59464,
+        "n_transitions": 80
+      },
+      {
+        "update": 84,
+        "mean_utility": 4.2012,
+        "critical_survival": 0.9375,
+        "policy_loss": -0.01025,
+        "value_loss": 0.12269,
+        "entropy": 0.63826,
+        "n_transitions": 97
+      },
+      {
+        "update": 85,
+        "mean_utility": 4.2925,
+        "critical_survival": 1.0,
+        "policy_loss": 0.0014,
+        "value_loss": 0.02909,
+        "entropy": 0.66791,
+        "n_transitions": 85
+      },
+      {
+        "update": 86,
+        "mean_utility": 5.9325,
+        "critical_survival": 1.0,
+        "policy_loss": 0.01426,
+        "value_loss": 0.10474,
+        "entropy": 0.57321,
+        "n_transitions": 89
+      },
+      {
+        "update": 87,
+        "mean_utility": 6.1825,
+        "critical_survival": 1.0,
+        "policy_loss": -0.04279,
+        "value_loss": 0.08149,
+        "entropy": 0.551,
+        "n_transitions": 84
+      },
+      {
+        "update": 88,
+        "mean_utility": 7.5025,
+        "critical_survival": 1.0,
+        "policy_loss": 0.03445,
+        "value_loss": 0.13071,
+        "entropy": 0.47225,
+        "n_transitions": 94
+      },
+      {
+        "update": 89,
+        "mean_utility": 8.5825,
+        "critical_survival": 1.0,
+        "policy_loss": -0.00119,
+        "value_loss": 0.10283,
+        "entropy": 0.5927,
+        "n_transitions": 94
+      },
+      {
+        "update": 90,
+        "mean_utility": 8.6,
+        "critical_survival": 1.0,
+        "policy_loss": -0.03442,
+        "value_loss": 0.06363,
+        "entropy": 0.60329,
+        "n_transitions": 80
+      },
+      {
+        "update": 91,
+        "mean_utility": 9.8125,
+        "critical_survival": 1.0,
+        "policy_loss": 0.00051,
+        "value_loss": 0.0779,
+        "entropy": 0.58136,
+        "n_transitions": 96
+      },
+      {
+        "update": 92,
+        "mean_utility": 4.09,
+        "critical_survival": 1.0,
+        "policy_loss": 0.01403,
+        "value_loss": 0.25343,
+        "entropy": 0.48143,
+        "n_transitions": 84
+      },
+      {
+        "update": 93,
+        "mean_utility": 4.9,
+        "critical_survival": 1.0,
+        "policy_loss": -0.00453,
+        "value_loss": 0.09429,
+        "entropy": 0.61828,
+        "n_transitions": 89
+      },
+      {
+        "update": 94,
+        "mean_utility": 4.56,
+        "critical_survival": 1.0,
+        "policy_loss": -0.01587,
+        "value_loss": 0.09633,
+        "entropy": 0.55882,
+        "n_transitions": 90
+      },
+      {
+        "update": 95,
+        "mean_utility": 4.0213,
+        "critical_survival": 1.0,
+        "policy_loss": 0.01924,
+        "value_loss": 0.10236,
+        "entropy": 0.53404,
+        "n_transitions": 87
+      },
+      {
+        "update": 96,
+        "mean_utility": 5.6838,
+        "critical_survival": 1.0,
+        "policy_loss": -0.01272,
+        "value_loss": 0.06623,
+        "entropy": 0.57809,
+        "n_transitions": 90
+      },
+      {
+        "update": 97,
+        "mean_utility": 3.48,
+        "critical_survival": 1.0,
+        "policy_loss": -0.0044,
+        "value_loss": 0.06833,
+        "entropy": 0.51882,
+        "n_transitions": 93
+      },
+      {
+        "update": 98,
+        "mean_utility": 3.735,
+        "critical_survival": 1.0,
+        "policy_loss": -0.01345,
+        "value_loss": 0.03109,
+        "entropy": 0.56105,
+        "n_transitions": 86
+      },
+      {
+        "update": 99,
+        "mean_utility": 3.8313,
+        "critical_survival": 1.0,
+        "policy_loss": 0.00691,
+        "value_loss": 0.08429,
+        "entropy": 0.53389,
+        "n_transitions": 86
+      },
+      {
+        "update": 100,
+        "mean_utility": 4.7613,
+        "critical_survival": 1.0,
+        "policy_loss": -0.03691,
+        "value_loss": 0.18691,
+        "entropy": 0.5994,
+        "n_transitions": 91
+      },
+      {
+        "update": 101,
+        "mean_utility": 10.275,
+        "critical_survival": 1.0,
+        "policy_loss": -0.03372,
+        "value_loss": 0.42691,
+        "entropy": 0.55759,
+        "n_transitions": 85
+      },
+      {
+        "update": 102,
+        "mean_utility": 9.7812,
+        "critical_survival": 1.0,
+        "policy_loss": -0.02399,
+        "value_loss": 0.15635,
+        "entropy": 0.47991,
+        "n_transitions": 88
+      },
+      {
+        "update": 103,
+        "mean_utility": 7.5938,
+        "critical_survival": 1.0,
+        "policy_loss": 0.01763,
+        "value_loss": 0.19855,
+        "entropy": 0.50737,
+        "n_transitions": 92
+      },
+      {
+        "update": 104,
+        "mean_utility": 5.4913,
+        "critical_survival": 1.0,
+        "policy_loss": -0.0296,
+        "value_loss": 0.08578,
+        "entropy": 0.3706,
+        "n_transitions": 80
+      },
+      {
+        "update": 105,
+        "mean_utility": 5.9375,
+        "critical_survival": 1.0,
+        "policy_loss": -0.01622,
+        "value_loss": 0.06421,
+        "entropy": 0.43453,
+        "n_transitions": 91
+      },
+      {
+        "update": 106,
+        "mean_utility": 5.3725,
+        "critical_survival": 1.0,
+        "policy_loss": 0.03535,
+        "value_loss": 0.05253,
+        "entropy": 0.41688,
+        "n_transitions": 93
+      },
+      {
+        "update": 107,
+        "mean_utility": 3.1013,
+        "critical_survival": 0.9375,
+        "policy_loss": 0.03411,
+        "value_loss": 0.13139,
+        "entropy": 0.3483,
+        "n_transitions": 88
+      },
+      {
+        "update": 108,
+        "mean_utility": 5.5338,
+        "critical_survival": 1.0,
+        "policy_loss": 0.00453,
+        "value_loss": 0.09497,
+        "entropy": 0.40752,
+        "n_transitions": 80
+      },
+      {
+        "update": 109,
+        "mean_utility": 3.96,
+        "critical_survival": 1.0,
+        "policy_loss": 0.02341,
+        "value_loss": 0.10043,
+        "entropy": 0.47644,
+        "n_transitions": 89
+      },
+      {
+        "update": 110,
+        "mean_utility": 4.52,
+        "critical_survival": 1.0,
+        "policy_loss": 0.08773,
+        "value_loss": 0.07493,
+        "entropy": 0.41177,
+        "n_transitions": 84
+      },
+      {
+        "update": 111,
+        "mean_utility": 4.2637,
+        "critical_survival": 1.0,
+        "policy_loss": -0.00203,
+        "value_loss": 0.07697,
+        "entropy": 0.59696,
+        "n_transitions": 99
+      },
+      {
+        "update": 112,
+        "mean_utility": 4.5425,
+        "critical_survival": 1.0,
+        "policy_loss": -0.02074,
+        "value_loss": 0.02834,
+        "entropy": 0.51894,
+        "n_transitions": 88
+      },
+      {
+        "update": 113,
+        "mean_utility": 5.9337,
+        "critical_survival": 1.0,
+        "policy_loss": -0.01114,
+        "value_loss": 0.11006,
+        "entropy": 0.52145,
+        "n_transitions": 93
+      },
+      {
+        "update": 114,
+        "mean_utility": 9.395,
+        "critical_survival": 1.0,
+        "policy_loss": -0.01132,
+        "value_loss": 0.19484,
+        "entropy": 0.49289,
+        "n_transitions": 90
+      },
+      {
+        "update": 115,
+        "mean_utility": 9.2375,
+        "critical_survival": 1.0,
+        "policy_loss": 0.01089,
+        "value_loss": 0.15524,
+        "entropy": 0.49561,
+        "n_transitions": 90
+      },
+      {
+        "update": 116,
+        "mean_utility": 10.0437,
+        "critical_survival": 1.0,
+        "policy_loss": 0.00664,
+        "value_loss": 0.11439,
+        "entropy": 0.53988,
+        "n_transitions": 92
+      },
+      {
+        "update": 117,
+        "mean_utility": 6.6787,
+        "critical_survival": 1.0,
+        "policy_loss": -0.0239,
+        "value_loss": 0.08056,
+        "entropy": 0.41436,
+        "n_transitions": 79
+      },
+      {
+        "update": 118,
+        "mean_utility": 6.4613,
+        "critical_survival": 1.0,
+        "policy_loss": 0.00545,
+        "value_loss": 0.04827,
+        "entropy": 0.43011,
+        "n_transitions": 88
+      },
+      {
+        "update": 119,
+        "mean_utility": 3.0688,
+        "critical_survival": 1.0,
+        "policy_loss": -0.03421,
+        "value_loss": 0.08717,
+        "entropy": 0.41539,
+        "n_transitions": 87
+      },
+      {
+        "update": 120,
+        "mean_utility": 4.7413,
+        "critical_survival": 1.0,
+        "policy_loss": 0.02395,
+        "value_loss": 0.05726,
+        "entropy": 0.40749,
+        "n_transitions": 81
+      }
+    ]
+  },
+  "shielded_ppo": {
+    "name": "shielded_ppo",
+    "device": "cuda",
+    "elapsed_sec": 13.33,
+    "num_updates": 120,
+    "episodes_per_update": 8,
+    "total_episodes": 960,
+    "history": [
+      {
+        "update": 1,
+        "mean_utility": -2.405,
+        "critical_survival": 0.9583,
+        "policy_loss": 0.03756,
+        "value_loss": 0.3712,
+        "entropy": 1.55399,
+        "n_transitions": 81
+      },
+      {
+        "update": 2,
+        "mean_utility": -2.6613,
+        "critical_survival": 0.9375,
+        "policy_loss": 0.02276,
+        "value_loss": 0.35112,
+        "entropy": 1.71165,
+        "n_transitions": 96
+      },
+      {
+        "update": 3,
+        "mean_utility": -0.9612,
+        "critical_survival": 1.0,
+        "policy_loss": 0.01574,
+        "value_loss": 0.14756,
+        "entropy": 1.53701,
+        "n_transitions": 96
+      },
+      {
+        "update": 4,
+        "mean_utility": -1.29,
+        "critical_survival": 1.0,
+        "policy_loss": -0.00718,
+        "value_loss": 0.15592,
+        "entropy": 1.52808,
+        "n_transitions": 91
+      },
+      {
+        "update": 5,
+        "mean_utility": -2.8475,
+        "critical_survival": 0.9583,
+        "policy_loss": -0.07792,
+        "value_loss": 0.17585,
+        "entropy": 1.33561,
+        "n_transitions": 94
+      },
+      {
+        "update": 6,
+        "mean_utility": 1.5,
+        "critical_survival": 1.0,
+        "policy_loss": -0.02887,
+        "value_loss": 0.33466,
+        "entropy": 1.46968,
+        "n_transitions": 81
+      },
+      {
+        "update": 7,
+        "mean_utility": -1.035,
+        "critical_survival": 1.0,
+        "policy_loss": -0.00678,
+        "value_loss": 0.18205,
+        "entropy": 1.47404,
+        "n_transitions": 85
+      },
+      {
+        "update": 8,
+        "mean_utility": 2.825,
+        "critical_survival": 1.0,
+        "policy_loss": -0.01712,
+        "value_loss": 0.32995,
+        "entropy": 1.5436,
+        "n_transitions": 82
+      },
+      {
+        "update": 9,
+        "mean_utility": 1.835,
+        "critical_survival": 1.0,
+        "policy_loss": -0.05548,
+        "value_loss": 0.17166,
+        "entropy": 1.21391,
+        "n_transitions": 87
+      },
+      {
+        "update": 10,
+        "mean_utility": 3.685,
+        "critical_survival": 1.0,
+        "policy_loss": -0.01551,
+        "value_loss": 0.19825,
+        "entropy": 1.20411,
+        "n_transitions": 94
+      },
+      {
+        "update": 11,
+        "mean_utility": 1.8138,
+        "critical_survival": 1.0,
+        "policy_loss": -0.00972,
+        "value_loss": 0.1821,
+        "entropy": 1.25798,
+        "n_transitions": 86
+      },
+      {
+        "update": 12,
+        "mean_utility": 4.8262,
+        "critical_survival": 1.0,
+        "policy_loss": -0.00021,
+        "value_loss": 0.17419,
+        "entropy": 1.08454,
+        "n_transitions": 95
+      },
+      {
+        "update": 13,
+        "mean_utility": 2.915,
+        "critical_survival": 1.0,
+        "policy_loss": 0.01857,
+        "value_loss": 0.16251,
+        "entropy": 1.18448,
+        "n_transitions": 82
+      },
+      {
+        "update": 14,
+        "mean_utility": 4.7,
+        "critical_survival": 1.0,
+        "policy_loss": 0.00898,
+        "value_loss": 0.11482,
+        "entropy": 0.87506,
+        "n_transitions": 89
+      },
+      {
+        "update": 15,
+        "mean_utility": 2.9963,
+        "critical_survival": 1.0,
+        "policy_loss": -0.00092,
+        "value_loss": 0.09305,
+        "entropy": 0.76176,
+        "n_transitions": 80
+      },
+      {
+        "update": 16,
+        "mean_utility": 3.4388,
+        "critical_survival": 1.0,
+        "policy_loss": 0.00963,
+        "value_loss": 0.06415,
+        "entropy": 1.06499,
+        "n_transitions": 89
+      },
+      {
+        "update": 17,
+        "mean_utility": 4.6425,
+        "critical_survival": 1.0,
+        "policy_loss": 0.00947,
+        "value_loss": 0.05527,
+        "entropy": 0.8468,
+        "n_transitions": 73
+      },
+      {
+        "update": 18,
+        "mean_utility": 2.9413,
+        "critical_survival": 1.0,
+        "policy_loss": -0.01469,
+        "value_loss": 0.07757,
+        "entropy": 0.92485,
+        "n_transitions": 94
+      },
+      {
+        "update": 19,
+        "mean_utility": 4.8,
+        "critical_survival": 1.0,
+        "policy_loss": -0.03269,
+        "value_loss": 0.07407,
+        "entropy": 0.76607,
+        "n_transitions": 94
+      },
+      {
+        "update": 20,
+        "mean_utility": 3.895,
+        "critical_survival": 1.0,
+        "policy_loss": 0.00869,
+        "value_loss": 0.06457,
+        "entropy": 0.92296,
+        "n_transitions": 94
+      },
+      {
+        "update": 21,
+        "mean_utility": 5.7225,
+        "critical_survival": 1.0,
+        "policy_loss": 0.01004,
+        "value_loss": 0.1406,
+        "entropy": 0.76416,
+        "n_transitions": 89
+      },
+      {
+        "update": 22,
+        "mean_utility": 5.175,
+        "critical_survival": 1.0,
+        "policy_loss": 0.02818,
+        "value_loss": 0.09034,
+        "entropy": 0.85191,
+        "n_transitions": 86
+      },
+      {
+        "update": 23,
+        "mean_utility": 6.5462,
+        "critical_survival": 1.0,
+        "policy_loss": 0.00742,
+        "value_loss": 0.0988,
+        "entropy": 0.74411,
+        "n_transitions": 76
+      },
+      {
+        "update": 24,
+        "mean_utility": 7.8637,
+        "critical_survival": 1.0,
+        "policy_loss": -0.1145,
+        "value_loss": 0.13838,
+        "entropy": 0.81612,
+        "n_transitions": 81
+      },
+      {
+        "update": 25,
+        "mean_utility": 4.4313,
+        "critical_survival": 1.0,
+        "policy_loss": 0.00996,
+        "value_loss": 0.20246,
+        "entropy": 0.80918,
+        "n_transitions": 90
+      },
+      {
+        "update": 26,
+        "mean_utility": 4.8438,
+        "critical_survival": 1.0,
+        "policy_loss": 0.00151,
+        "value_loss": 0.09729,
+        "entropy": 0.6749,
+        "n_transitions": 89
+      },
+      {
+        "update": 27,
+        "mean_utility": 4.9488,
+        "critical_survival": 1.0,
+        "policy_loss": 0.00262,
+        "value_loss": 0.10222,
+        "entropy": 0.47797,
+        "n_transitions": 82
+      },
+      {
+        "update": 28,
+        "mean_utility": 5.2263,
+        "critical_survival": 1.0,
+        "policy_loss": 0.00485,
+        "value_loss": 0.08402,
+        "entropy": 0.57281,
+        "n_transitions": 96
+      },
+      {
+        "update": 29,
+        "mean_utility": 5.6638,
+        "critical_survival": 1.0,
+        "policy_loss": 0.02827,
+        "value_loss": 0.06643,
+        "entropy": 0.37171,
+        "n_transitions": 86
+      },
+      {
+        "update": 30,
+        "mean_utility": 3.6138,
+        "critical_survival": 1.0,
+        "policy_loss": -0.04181,
+        "value_loss": 0.08447,
+        "entropy": 0.6012,
+        "n_transitions": 95
+      },
+      {
+        "update": 31,
+        "mean_utility": 4.66,
+        "critical_survival": 1.0,
+        "policy_loss": -0.01397,
+        "value_loss": 0.05895,
+        "entropy": 0.57771,
+        "n_transitions": 88
+      },
+      {
+        "update": 32,
+        "mean_utility": 5.5113,
+        "critical_survival": 1.0,
+        "policy_loss": -0.00146,
+        "value_loss": 0.16025,
+        "entropy": 0.5137,
+        "n_transitions": 98
+      },
+      {
+        "update": 33,
+        "mean_utility": 5.5125,
+        "critical_survival": 1.0,
+        "policy_loss": 0.01771,
+        "value_loss": 0.10611,
+        "entropy": 0.52424,
+        "n_transitions": 87
+      },
+      {
+        "update": 34,
+        "mean_utility": 7.3988,
+        "critical_survival": 1.0,
+        "policy_loss": -0.01167,
+        "value_loss": 0.05075,
+        "entropy": 0.59816,
+        "n_transitions": 104
+      },
+      {
+        "update": 35,
+        "mean_utility": 5.9125,
+        "critical_survival": 1.0,
+        "policy_loss": -0.00158,
+        "value_loss": 0.09678,
+        "entropy": 0.57616,
+        "n_transitions": 100
+      },
+      {
+        "update": 36,
+        "mean_utility": 6.3475,
+        "critical_survival": 1.0,
+        "policy_loss": -0.00098,
+        "value_loss": 0.06174,
+        "entropy": 0.5976,
+        "n_transitions": 100
+      },
+      {
+        "update": 37,
+        "mean_utility": 4.865,
+        "critical_survival": 1.0,
+        "policy_loss": -0.00932,
+        "value_loss": 0.22431,
+        "entropy": 0.61296,
+        "n_transitions": 81
+      },
+      {
+        "update": 38,
+        "mean_utility": 7.7213,
+        "critical_survival": 1.0,
+        "policy_loss": 0.01589,
+        "value_loss": 0.14399,
+        "entropy": 0.64211,
+        "n_transitions": 74
+      },
+      {
+        "update": 39,
+        "mean_utility": 8.7625,
+        "critical_survival": 1.0,
+        "policy_loss": 0.01947,
+        "value_loss": 0.07768,
+        "entropy": 0.62434,
+        "n_transitions": 86
+      },
+      {
+        "update": 40,
+        "mean_utility": 10.9087,
+        "critical_survival": 1.0,
+        "policy_loss": 0.00975,
+        "value_loss": 0.10713,
+        "entropy": 0.73149,
+        "n_transitions": 93
+      },
+      {
+        "update": 41,
+        "mean_utility": 8.7237,
+        "critical_survival": 1.0,
+        "policy_loss": -0.04552,
+        "value_loss": 0.11287,
+        "entropy": 0.59052,
+        "n_transitions": 76
+      },
+      {
+        "update": 42,
+        "mean_utility": 9.7775,
+        "critical_survival": 1.0,
+        "policy_loss": 0.00983,
+        "value_loss": 0.21576,
+        "entropy": 0.66765,
+        "n_transitions": 98
+      },
+      {
+        "update": 43,
+        "mean_utility": 7.3688,
+        "critical_survival": 1.0,
+        "policy_loss": -0.04374,
+        "value_loss": 0.09695,
+        "entropy": 0.62576,
+        "n_transitions": 67
+      },
+      {
+        "update": 44,
+        "mean_utility": 7.7863,
+        "critical_survival": 1.0,
+        "policy_loss": -0.00861,
+        "value_loss": 0.14212,
+        "entropy": 1.00877,
+        "n_transitions": 92
+      },
+      {
+        "update": 45,
+        "mean_utility": 9.0738,
+        "critical_survival": 1.0,
+        "policy_loss": -0.03932,
+        "value_loss": 0.14756,
+        "entropy": 0.68862,
+        "n_transitions": 76
+      },
+      {
+        "update": 46,
+        "mean_utility": 9.3062,
+        "critical_survival": 1.0,
+        "policy_loss": 0.00843,
+        "value_loss": 0.13397,
+        "entropy": 0.67389,
+        "n_transitions": 73
+      },
+      {
+        "update": 47,
+        "mean_utility": 6.4075,
+        "critical_survival": 1.0,
+        "policy_loss": 0.16366,
+        "value_loss": 0.09792,
+        "entropy": 0.59443,
+        "n_transitions": 69
+      },
+      {
+        "update": 48,
+        "mean_utility": 5.4,
+        "critical_survival": 1.0,
+        "policy_loss": 0.00822,
+        "value_loss": 0.2254,
+        "entropy": 0.55058,
+        "n_transitions": 95
+      },
+      {
+        "update": 49,
+        "mean_utility": 3.8813,
+        "critical_survival": 1.0,
+        "policy_loss": 0.01793,
+        "value_loss": 0.10666,
+        "entropy": 0.50337,
+        "n_transitions": 89
+      },
+      {
+        "update": 50,
+        "mean_utility": 9.225,
+        "critical_survival": 1.0,
+        "policy_loss": -0.01637,
+        "value_loss": 0.3348,
+        "entropy": 0.69534,
+        "n_transitions": 83
+      },
+      {
+        "update": 51,
+        "mean_utility": 9.1663,
+        "critical_survival": 1.0,
+        "policy_loss": -0.03306,
+        "value_loss": 0.12415,
+        "entropy": 0.53599,
+        "n_transitions": 84
+      },
+      {
+        "update": 52,
+        "mean_utility": 7.13,
+        "critical_survival": 1.0,
+        "policy_loss": -0.01072,
+        "value_loss": 0.12899,
+        "entropy": 0.70544,
+        "n_transitions": 80
+      },
+      {
+        "update": 53,
+        "mean_utility": 4.8825,
+        "critical_survival": 1.0,
+        "policy_loss": -0.00288,
+        "value_loss": 0.06855,
+        "entropy": 0.66081,
+        "n_transitions": 81
+      },
+      {
+        "update": 54,
+        "mean_utility": 3.6775,
+        "critical_survival": 1.0,
+        "policy_loss": -0.00931,
+        "value_loss": 0.04827,
+        "entropy": 0.55426,
+        "n_transitions": 86
+      },
+      {
+        "update": 55,
+        "mean_utility": 5.1138,
+        "critical_survival": 1.0,
+        "policy_loss": 0.01335,
+        "value_loss": 0.1049,
+        "entropy": 0.49545,
+        "n_transitions": 87
+      },
+      {
+        "update": 56,
+        "mean_utility": 4.83,
+        "critical_survival": 1.0,
+        "policy_loss": 0.04177,
+        "value_loss": 0.06512,
+        "entropy": 0.56787,
+        "n_transitions": 72
+      },
+      {
+        "update": 57,
+        "mean_utility": 8.1188,
+        "critical_survival": 1.0,
+        "policy_loss": -0.00162,
+        "value_loss": 0.09801,
+        "entropy": 0.56851,
+        "n_transitions": 102
+      },
+      {
+        "update": 58,
+        "mean_utility": 4.7788,
+        "critical_survival": 1.0,
+        "policy_loss": -0.00436,
+        "value_loss": 0.11786,
+        "entropy": 0.57715,
+        "n_transitions": 95
+      },
+      {
+        "update": 59,
+        "mean_utility": 4.4025,
+        "critical_survival": 1.0,
+        "policy_loss": -0.00861,
+        "value_loss": 0.06457,
+        "entropy": 0.45831,
+        "n_transitions": 92
+      },
+      {
+        "update": 60,
+        "mean_utility": 5.945,
+        "critical_survival": 1.0,
+        "policy_loss": 0.01279,
+        "value_loss": 0.1177,
+        "entropy": 0.49926,
+        "n_transitions": 81
+      },
+      {
+        "update": 61,
+        "mean_utility": 5.6837,
+        "critical_survival": 1.0,
+        "policy_loss": -0.02445,
+        "value_loss": 0.0587,
+        "entropy": 0.71997,
+        "n_transitions": 93
+      },
+      {
+        "update": 62,
+        "mean_utility": 5.06,
+        "critical_survival": 1.0,
+        "policy_loss": 0.01852,
+        "value_loss": 0.08895,
+        "entropy": 0.62951,
+        "n_transitions": 88
+      },
+      {
+        "update": 63,
+        "mean_utility": 5.5475,
+        "critical_survival": 1.0,
+        "policy_loss": -0.09141,
+        "value_loss": 0.06999,
+        "entropy": 0.55752,
+        "n_transitions": 78
+      },
+      {
+        "update": 64,
+        "mean_utility": 4.7475,
+        "critical_survival": 1.0,
+        "policy_loss": -0.03231,
+        "value_loss": 0.0857,
+        "entropy": 0.70345,
+        "n_transitions": 95
+      },
+      {
+        "update": 65,
+        "mean_utility": 5.5013,
+        "critical_survival": 1.0,
+        "policy_loss": -0.06524,
+        "value_loss": 0.1301,
+        "entropy": 0.90881,
+        "n_transitions": 89
+      },
+      {
+        "update": 66,
+        "mean_utility": 4.995,
+        "critical_survival": 1.0,
+        "policy_loss": -0.00256,
+        "value_loss": 0.02871,
+        "entropy": 0.69895,
+        "n_transitions": 79
+      },
+      {
+        "update": 67,
+        "mean_utility": 4.95,
+        "critical_survival": 1.0,
+        "policy_loss": 0.03153,
+        "value_loss": 0.23944,
+        "entropy": 0.74125,
+        "n_transitions": 72
+      },
+      {
+        "update": 68,
+        "mean_utility": 6.145,
+        "critical_survival": 1.0,
+        "policy_loss": -0.01054,
+        "value_loss": 0.06061,
+        "entropy": 0.74596,
+        "n_transitions": 98
+      },
+      {
+        "update": 69,
+        "mean_utility": 5.245,
+        "critical_survival": 1.0,
+        "policy_loss": -0.00184,
+        "value_loss": 0.05902,
+        "entropy": 1.03735,
+        "n_transitions": 82
+      },
+      {
+        "update": 70,
+        "mean_utility": 6.8463,
+        "critical_survival": 1.0,
+        "policy_loss": -0.00895,
+        "value_loss": 0.06324,
+        "entropy": 0.74829,
+        "n_transitions": 91
+      },
+      {
+        "update": 71,
+        "mean_utility": 5.6363,
+        "critical_survival": 1.0,
+        "policy_loss": -0.05579,
+        "value_loss": 0.08521,
+        "entropy": 0.79043,
+        "n_transitions": 78
+      },
+      {
+        "update": 72,
+        "mean_utility": 4.4525,
+        "critical_survival": 1.0,
+        "policy_loss": 0.04632,
+        "value_loss": 0.06719,
+        "entropy": 0.65963,
+        "n_transitions": 82
+      },
+      {
+        "update": 73,
+        "mean_utility": 3.8975,
+        "critical_survival": 1.0,
+        "policy_loss": -0.01462,
+        "value_loss": 0.09125,
+        "entropy": 0.73449,
+        "n_transitions": 90
+      },
+      {
+        "update": 74,
+        "mean_utility": 6.0213,
+        "critical_survival": 1.0,
+        "policy_loss": -0.0129,
+        "value_loss": 0.11161,
+        "entropy": 0.9574,
+        "n_transitions": 95
+      },
+      {
+        "update": 75,
+        "mean_utility": 5.74,
+        "critical_survival": 1.0,
+        "policy_loss": -0.01237,
+        "value_loss": 0.12231,
+        "entropy": 0.86648,
+        "n_transitions": 107
+      },
+      {
+        "update": 76,
+        "mean_utility": 6.1313,
+        "critical_survival": 1.0,
+        "policy_loss": -0.01826,
+        "value_loss": 0.05758,
+        "entropy": 0.68693,
+        "n_transitions": 92
+      },
+      {
+        "update": 77,
+        "mean_utility": 5.9175,
+        "critical_survival": 1.0,
+        "policy_loss": -0.0301,
+        "value_loss": 0.04268,
+        "entropy": 0.51896,
+        "n_transitions": 83
+      },
+      {
+        "update": 78,
+        "mean_utility": 7.4425,
+        "critical_survival": 1.0,
+        "policy_loss": -0.05283,
+        "value_loss": 0.09923,
+        "entropy": 0.57505,
+        "n_transitions": 72
+      },
+      {
+        "update": 79,
+        "mean_utility": 8.2763,
+        "critical_survival": 1.0,
+        "policy_loss": 0.05714,
+        "value_loss": 0.09627,
+        "entropy": 0.63569,
+        "n_transitions": 81
+      },
+      {
+        "update": 80,
+        "mean_utility": 4.14,
+        "critical_survival": 1.0,
+        "policy_loss": -0.02351,
+        "value_loss": 0.14321,
+        "entropy": 0.58171,
+        "n_transitions": 88
+      },
+      {
+        "update": 81,
+        "mean_utility": 3.5863,
+        "critical_survival": 1.0,
+        "policy_loss": 0.02088,
+        "value_loss": 0.09019,
+        "entropy": 0.64137,
+        "n_transitions": 89
+      },
+      {
+        "update": 82,
+        "mean_utility": 10.1325,
+        "critical_survival": 1.0,
+        "policy_loss": 0.00102,
+        "value_loss": 0.49417,
+        "entropy": 0.64843,
+        "n_transitions": 83
+      },
+      {
+        "update": 83,
+        "mean_utility": 7.335,
+        "critical_survival": 1.0,
+        "policy_loss": 0.03514,
+        "value_loss": 0.12707,
+        "entropy": 0.61004,
+        "n_transitions": 90
+      },
+      {
+        "update": 84,
+        "mean_utility": 5.6325,
+        "critical_survival": 1.0,
+        "policy_loss": -0.05886,
+        "value_loss": 0.07905,
+        "entropy": 0.47319,
+        "n_transitions": 90
+      },
+      {
+        "update": 85,
+        "mean_utility": 4.885,
+        "critical_survival": 1.0,
+        "policy_loss": 0.02629,
+        "value_loss": 0.06949,
+        "entropy": 0.46253,
+        "n_transitions": 74
+      },
+      {
+        "update": 86,
+        "mean_utility": 1.5425,
+        "critical_survival": 1.0,
+        "policy_loss": 0.04833,
+        "value_loss": 0.16296,
+        "entropy": 0.71982,
+        "n_transitions": 92
+      },
+      {
+        "update": 87,
+        "mean_utility": 4.5413,
+        "critical_survival": 1.0,
+        "policy_loss": -0.0391,
+        "value_loss": 0.09454,
+        "entropy": 0.69745,
+        "n_transitions": 98
+      },
+      {
+        "update": 88,
+        "mean_utility": 5.3588,
+        "critical_survival": 1.0,
+        "policy_loss": -0.00449,
+        "value_loss": 0.06403,
+        "entropy": 0.62257,
+        "n_transitions": 104
+      },
+      {
+        "update": 89,
+        "mean_utility": 10.6037,
+        "critical_survival": 1.0,
+        "policy_loss": 0.04133,
+        "value_loss": 0.27529,
+        "entropy": 0.58979,
+        "n_transitions": 87
+      },
+      {
+        "update": 90,
+        "mean_utility": 9.5525,
+        "critical_survival": 1.0,
+        "policy_loss": -0.04544,
+        "value_loss": 0.22786,
+        "entropy": 0.50132,
+        "n_transitions": 78
+      },
+      {
+        "update": 91,
+        "mean_utility": 5.64,
+        "critical_survival": 1.0,
+        "policy_loss": -0.01513,
+        "value_loss": 0.25105,
+        "entropy": 0.46974,
+        "n_transitions": 90
+      },
+      {
+        "update": 92,
+        "mean_utility": 3.545,
+        "critical_survival": 1.0,
+        "policy_loss": 0.01306,
+        "value_loss": 0.1323,
+        "entropy": 0.46555,
+        "n_transitions": 74
+      },
+      {
+        "update": 93,
+        "mean_utility": 4.1113,
+        "critical_survival": 1.0,
+        "policy_loss": 0.00281,
+        "value_loss": 0.12492,
+        "entropy": 0.63536,
+        "n_transitions": 87
+      },
+      {
+        "update": 94,
+        "mean_utility": 10.0025,
+        "critical_survival": 1.0,
+        "policy_loss": 0.00474,
+        "value_loss": 0.36818,
+        "entropy": 0.58156,
+        "n_transitions": 91
+      },
+      {
+        "update": 95,
+        "mean_utility": 9.9713,
+        "critical_survival": 1.0,
+        "policy_loss": -0.0364,
+        "value_loss": 0.13164,
+        "entropy": 0.6082,
+        "n_transitions": 101
+      },
+      {
+        "update": 96,
+        "mean_utility": 10.575,
+        "critical_survival": 1.0,
+        "policy_loss": -0.00739,
+        "value_loss": 0.08731,
+        "entropy": 0.59234,
+        "n_transitions": 103
+      },
+      {
+        "update": 97,
+        "mean_utility": 9.465,
+        "critical_survival": 1.0,
+        "policy_loss": -0.01724,
+        "value_loss": 0.14048,
+        "entropy": 0.52376,
+        "n_transitions": 87
+      },
+      {
+        "update": 98,
+        "mean_utility": 6.705,
+        "critical_survival": 1.0,
+        "policy_loss": -0.03659,
+        "value_loss": 0.09521,
+        "entropy": 0.41209,
+        "n_transitions": 80
+      },
+      {
+        "update": 99,
+        "mean_utility": 6.3138,
+        "critical_survival": 1.0,
+        "policy_loss": -0.02408,
+        "value_loss": 0.11844,
+        "entropy": 0.45077,
+        "n_transitions": 95
+      },
+      {
+        "update": 100,
+        "mean_utility": 6.4625,
+        "critical_survival": 1.0,
+        "policy_loss": 0.06151,
+        "value_loss": 0.03274,
+        "entropy": 0.47568,
+        "n_transitions": 94
+      },
+      {
+        "update": 101,
+        "mean_utility": 5.6025,
+        "critical_survival": 1.0,
+        "policy_loss": -0.06544,
+        "value_loss": 0.07985,
+        "entropy": 0.46843,
+        "n_transitions": 88
+      },
+      {
+        "update": 102,
+        "mean_utility": 3.3638,
+        "critical_survival": 1.0,
+        "policy_loss": -0.00252,
+        "value_loss": 0.05259,
+        "entropy": 0.5401,
+        "n_transitions": 90
+      },
+      {
+        "update": 103,
+        "mean_utility": 4.85,
+        "critical_survival": 1.0,
+        "policy_loss": -0.02459,
+        "value_loss": 0.03574,
+        "entropy": 0.39793,
+        "n_transitions": 87
+      },
+      {
+        "update": 104,
+        "mean_utility": 4.935,
+        "critical_survival": 1.0,
+        "policy_loss": -0.00079,
+        "value_loss": 0.0469,
+        "entropy": 0.57591,
+        "n_transitions": 100
+      },
+      {
+        "update": 105,
+        "mean_utility": 3.1438,
+        "critical_survival": 1.0,
+        "policy_loss": -0.00409,
+        "value_loss": 0.05861,
+        "entropy": 0.56775,
+        "n_transitions": 98
+      },
+      {
+        "update": 106,
+        "mean_utility": 6.1875,
+        "critical_survival": 1.0,
+        "policy_loss": -0.02065,
+        "value_loss": 0.05541,
+        "entropy": 0.33822,
+        "n_transitions": 90
+      },
+      {
+        "update": 107,
+        "mean_utility": 5.9763,
+        "critical_survival": 1.0,
+        "policy_loss": -0.02818,
+        "value_loss": 0.05766,
+        "entropy": 0.44919,
+        "n_transitions": 91
+      },
+      {
+        "update": 108,
+        "mean_utility": 6.185,
+        "critical_survival": 1.0,
+        "policy_loss": -0.01127,
+        "value_loss": 0.09571,
+        "entropy": 0.48132,
+        "n_transitions": 87
+      },
+      {
+        "update": 109,
+        "mean_utility": 9.8138,
+        "critical_survival": 1.0,
+        "policy_loss": -0.02193,
+        "value_loss": 0.3568,
+        "entropy": 0.52906,
+        "n_transitions": 82
+      },
+      {
+        "update": 110,
+        "mean_utility": 5.7563,
+        "critical_survival": 1.0,
+        "policy_loss": -0.02763,
+        "value_loss": 0.13799,
+        "entropy": 0.36467,
+        "n_transitions": 84
+      },
+      {
+        "update": 111,
+        "mean_utility": 5.39,
+        "critical_survival": 1.0,
+        "policy_loss": -0.03305,
+        "value_loss": 0.1037,
+        "entropy": 0.48818,
+        "n_transitions": 78
+      },
+      {
+        "update": 112,
+        "mean_utility": 5.09,
+        "critical_survival": 1.0,
+        "policy_loss": -0.02117,
+        "value_loss": 0.05109,
+        "entropy": 0.52557,
+        "n_transitions": 89
+      },
+      {
+        "update": 113,
+        "mean_utility": 3.3875,
+        "critical_survival": 1.0,
+        "policy_loss": -0.01361,
+        "value_loss": 0.06657,
+        "entropy": 0.55738,
+        "n_transitions": 85
+      },
+      {
+        "update": 114,
+        "mean_utility": 5.4887,
+        "critical_survival": 1.0,
+        "policy_loss": -0.00181,
+        "value_loss": 0.08164,
+        "entropy": 0.55113,
+        "n_transitions": 92
+      },
+      {
+        "update": 115,
+        "mean_utility": 5.2088,
+        "critical_survival": 1.0,
+        "policy_loss": -0.02561,
+        "value_loss": 0.03408,
+        "entropy": 0.53784,
+        "n_transitions": 86
+      },
+      {
+        "update": 116,
+        "mean_utility": 5.5587,
+        "critical_survival": 1.0,
+        "policy_loss": 0.00201,
+        "value_loss": 0.02412,
+        "entropy": 0.50867,
+        "n_transitions": 86
+      },
+      {
+        "update": 117,
+        "mean_utility": 6.1913,
+        "critical_survival": 1.0,
+        "policy_loss": -0.00946,
+        "value_loss": 0.04026,
+        "entropy": 0.58275,
+        "n_transitions": 99
+      },
+      {
+        "update": 118,
+        "mean_utility": 6.2275,
+        "critical_survival": 1.0,
+        "policy_loss": 0.02445,
+        "value_loss": 0.04678,
+        "entropy": 0.47582,
+        "n_transitions": 97
+      },
+      {
+        "update": 119,
+        "mean_utility": 3.22,
+        "critical_survival": 1.0,
+        "policy_loss": 0.01634,
+        "value_loss": 0.09146,
+        "entropy": 0.60937,
+        "n_transitions": 93
+      },
+      {
+        "update": 120,
+        "mean_utility": 4.515,
+        "critical_survival": 1.0,
+        "policy_loss": 0.03378,
+        "value_loss": 0.02845,
+        "entropy": 0.4718,
+        "n_transitions": 87
+      }
+    ]
+  },
+  "posterior_shielded_ppo": {
+    "name": "posterior_shielded_ppo",
+    "device": "cuda",
+    "elapsed_sec": 13.18,
+    "num_updates": 120,
+    "episodes_per_update": 8,
+    "total_episodes": 960,
+    "history": [
+      {
+        "update": 1,
+        "mean_utility": -2.3513,
+        "critical_survival": 1.0,
+        "policy_loss": -0.0066,
+        "value_loss": 0.24518,
+        "entropy": 1.55288,
+        "n_transitions": 101
+      },
+      {
+        "update": 2,
+        "mean_utility": 0.2325,
+        "critical_survival": 1.0,
+        "policy_loss": 0.00318,
+        "value_loss": 0.34258,
+        "entropy": 1.42395,
+        "n_transitions": 86
+      },
+      {
+        "update": 3,
+        "mean_utility": -2.4387,
+        "critical_survival": 0.875,
+        "policy_loss": -0.01491,
+        "value_loss": 0.82944,
+        "entropy": 1.62132,
+        "n_transitions": 96
+      },
+      {
+        "update": 4,
+        "mean_utility": -2.485,
+        "critical_survival": 1.0,
+        "policy_loss": -0.04881,
+        "value_loss": 0.22467,
+        "entropy": 1.62426,
+        "n_transitions": 89
+      },
+      {
+        "update": 5,
+        "mean_utility": -0.7212,
+        "critical_survival": 1.0,
+        "policy_loss": 0.04591,
+        "value_loss": 0.23488,
+        "entropy": 1.33201,
+        "n_transitions": 83
+      },
+      {
+        "update": 6,
+        "mean_utility": -0.6887,
+        "critical_survival": 1.0,
+        "policy_loss": -0.0101,
+        "value_loss": 0.1395,
+        "entropy": 1.38459,
+        "n_transitions": 94
+      },
+      {
+        "update": 7,
+        "mean_utility": 1.0775,
+        "critical_survival": 0.9583,
+        "policy_loss": -0.00568,
+        "value_loss": 0.33918,
+        "entropy": 1.18986,
+        "n_transitions": 89
+      },
+      {
+        "update": 8,
+        "mean_utility": 2.9163,
+        "critical_survival": 1.0,
+        "policy_loss": -0.00724,
+        "value_loss": 0.17921,
+        "entropy": 1.02951,
+        "n_transitions": 84
+      },
+      {
+        "update": 9,
+        "mean_utility": 0.5163,
+        "critical_survival": 0.9583,
+        "policy_loss": -0.04336,
+        "value_loss": 0.2747,
+        "entropy": 1.01083,
+        "n_transitions": 87
+      },
+      {
+        "update": 10,
+        "mean_utility": 2.0338,
+        "critical_survival": 1.0,
+        "policy_loss": -0.00817,
+        "value_loss": 0.16668,
+        "entropy": 1.00443,
+        "n_transitions": 92
+      },
+      {
+        "update": 11,
+        "mean_utility": 3.3113,
+        "critical_survival": 1.0,
+        "policy_loss": -0.01242,
+        "value_loss": 0.17417,
+        "entropy": 0.84326,
+        "n_transitions": 95
+      },
+      {
+        "update": 12,
+        "mean_utility": 5.2037,
+        "critical_survival": 1.0,
+        "policy_loss": 0.01749,
+        "value_loss": 0.15917,
+        "entropy": 0.57078,
+        "n_transitions": 87
+      },
+      {
+        "update": 13,
+        "mean_utility": 4.0075,
+        "critical_survival": 1.0,
+        "policy_loss": 0.02426,
+        "value_loss": 0.10986,
+        "entropy": 0.63068,
+        "n_transitions": 89
+      },
+      {
+        "update": 14,
+        "mean_utility": 4.9825,
+        "critical_survival": 1.0,
+        "policy_loss": 0.02263,
+        "value_loss": 0.07608,
+        "entropy": 0.65308,
+        "n_transitions": 80
+      },
+      {
+        "update": 15,
+        "mean_utility": 3.9638,
+        "critical_survival": 1.0,
+        "policy_loss": 0.02086,
+        "value_loss": 0.06176,
+        "entropy": 0.71038,
+        "n_transitions": 89
+      },
+      {
+        "update": 16,
+        "mean_utility": 5.5375,
+        "critical_survival": 1.0,
+        "policy_loss": -0.00583,
+        "value_loss": 0.05043,
+        "entropy": 0.65775,
+        "n_transitions": 86
+      },
+      {
+        "update": 17,
+        "mean_utility": 4.4125,
+        "critical_survival": 1.0,
+        "policy_loss": 0.02514,
+        "value_loss": 0.09083,
+        "entropy": 0.8776,
+        "n_transitions": 94
+      },
+      {
+        "update": 18,
+        "mean_utility": 4.8887,
+        "critical_survival": 1.0,
+        "policy_loss": -0.02879,
+        "value_loss": 0.07235,
+        "entropy": 1.00088,
+        "n_transitions": 90
+      },
+      {
+        "update": 19,
+        "mean_utility": 5.5625,
+        "critical_survival": 1.0,
+        "policy_loss": -0.01619,
+        "value_loss": 0.1212,
+        "entropy": 1.03349,
+        "n_transitions": 80
+      },
+      {
+        "update": 20,
+        "mean_utility": 8.2338,
+        "critical_survival": 1.0,
+        "policy_loss": 0.06218,
+        "value_loss": 0.09858,
+        "entropy": 1.17512,
+        "n_transitions": 83
+      },
+      {
+        "update": 21,
+        "mean_utility": 5.5163,
+        "critical_survival": 1.0,
+        "policy_loss": 0.01875,
+        "value_loss": 0.13299,
+        "entropy": 0.87603,
+        "n_transitions": 94
+      },
+      {
+        "update": 22,
+        "mean_utility": 5.1363,
+        "critical_survival": 1.0,
+        "policy_loss": 0.00327,
+        "value_loss": 0.04796,
+        "entropy": 0.80821,
+        "n_transitions": 88
+      },
+      {
+        "update": 23,
+        "mean_utility": 5.2625,
+        "critical_survival": 1.0,
+        "policy_loss": 0.00867,
+        "value_loss": 0.05149,
+        "entropy": 0.82604,
+        "n_transitions": 88
+      },
+      {
+        "update": 24,
+        "mean_utility": 3.8,
+        "critical_survival": 1.0,
+        "policy_loss": 0.01146,
+        "value_loss": 0.04432,
+        "entropy": 0.76422,
+        "n_transitions": 91
+      },
+      {
+        "update": 25,
+        "mean_utility": 4.3375,
+        "critical_survival": 1.0,
+        "policy_loss": -0.03664,
+        "value_loss": 0.06481,
+        "entropy": 0.64446,
+        "n_transitions": 79
+      },
+      {
+        "update": 26,
+        "mean_utility": 5.4175,
+        "critical_survival": 1.0,
+        "policy_loss": 0.06758,
+        "value_loss": 0.12109,
+        "entropy": 1.14735,
+        "n_transitions": 75
+      },
+      {
+        "update": 27,
+        "mean_utility": 8.2288,
+        "critical_survival": 1.0,
+        "policy_loss": -0.0247,
+        "value_loss": 0.18638,
+        "entropy": 1.28732,
+        "n_transitions": 90
+      },
+      {
+        "update": 28,
+        "mean_utility": 8.8225,
+        "critical_survival": 1.0,
+        "policy_loss": -0.02301,
+        "value_loss": 0.1288,
+        "entropy": 1.05577,
+        "n_transitions": 100
+      },
+      {
+        "update": 29,
+        "mean_utility": 5.1725,
+        "critical_survival": 1.0,
+        "policy_loss": 0.02779,
+        "value_loss": 0.19906,
+        "entropy": 0.75755,
+        "n_transitions": 91
+      },
+      {
+        "update": 30,
+        "mean_utility": 6.7188,
+        "critical_survival": 1.0,
+        "policy_loss": 0.0036,
+        "value_loss": 0.07253,
+        "entropy": 0.68533,
+        "n_transitions": 97
+      },
+      {
+        "update": 31,
+        "mean_utility": 5.3662,
+        "critical_survival": 1.0,
+        "policy_loss": -0.01283,
+        "value_loss": 0.06182,
+        "entropy": 0.68985,
+        "n_transitions": 80
+      },
+      {
+        "update": 32,
+        "mean_utility": 4.4975,
+        "critical_survival": 1.0,
+        "policy_loss": -0.00345,
+        "value_loss": 0.11655,
+        "entropy": 0.71713,
+        "n_transitions": 96
+      },
+      {
+        "update": 33,
+        "mean_utility": 7.2888,
+        "critical_survival": 1.0,
+        "policy_loss": 0.01085,
+        "value_loss": 0.07455,
+        "entropy": 0.69682,
+        "n_transitions": 103
+      },
+      {
+        "update": 34,
+        "mean_utility": 4.4375,
+        "critical_survival": 1.0,
+        "policy_loss": 0.02119,
+        "value_loss": 0.12332,
+        "entropy": 0.65787,
+        "n_transitions": 85
+      },
+      {
+        "update": 35,
+        "mean_utility": 6.4438,
+        "critical_survival": 1.0,
+        "policy_loss": -0.03463,
+        "value_loss": 0.05042,
+        "entropy": 0.58159,
+        "n_transitions": 81
+      },
+      {
+        "update": 36,
+        "mean_utility": 9.9588,
+        "critical_survival": 1.0,
+        "policy_loss": 0.07141,
+        "value_loss": 0.21809,
+        "entropy": 0.73202,
+        "n_transitions": 82
+      },
+      {
+        "update": 37,
+        "mean_utility": 9.1925,
+        "critical_survival": 1.0,
+        "policy_loss": 0.02842,
+        "value_loss": 0.18382,
+        "entropy": 0.8785,
+        "n_transitions": 91
+      },
+      {
+        "update": 38,
+        "mean_utility": 9.5175,
+        "critical_survival": 1.0,
+        "policy_loss": -0.02108,
+        "value_loss": 0.12047,
+        "entropy": 0.66202,
+        "n_transitions": 92
+      },
+      {
+        "update": 39,
+        "mean_utility": 8.9088,
+        "critical_survival": 1.0,
+        "policy_loss": -0.07026,
+        "value_loss": 0.08818,
+        "entropy": 0.52248,
+        "n_transitions": 80
+      },
+      {
+        "update": 40,
+        "mean_utility": 5.07,
+        "critical_survival": 1.0,
+        "policy_loss": -0.01167,
+        "value_loss": 0.19902,
+        "entropy": 0.47262,
+        "n_transitions": 93
+      },
+      {
+        "update": 41,
+        "mean_utility": 5.52,
+        "critical_survival": 0.9583,
+        "policy_loss": 0.07717,
+        "value_loss": 0.37277,
+        "entropy": 0.59028,
+        "n_transitions": 83
+      },
+      {
+        "update": 42,
+        "mean_utility": 12.085,
+        "critical_survival": 1.0,
+        "policy_loss": -0.00571,
+        "value_loss": 0.35787,
+        "entropy": 0.65773,
+        "n_transitions": 96
+      },
+      {
+        "update": 43,
+        "mean_utility": 9.5375,
+        "critical_survival": 1.0,
+        "policy_loss": -0.01825,
+        "value_loss": 0.18193,
+        "entropy": 0.63377,
+        "n_transitions": 85
+      },
+      {
+        "update": 44,
+        "mean_utility": 9.7,
+        "critical_survival": 1.0,
+        "policy_loss": 0.05554,
+        "value_loss": 0.10748,
+        "entropy": 0.65572,
+        "n_transitions": 79
+      },
+      {
+        "update": 45,
+        "mean_utility": 7.76,
+        "critical_survival": 1.0,
+        "policy_loss": 0.00366,
+        "value_loss": 0.11953,
+        "entropy": 0.67612,
+        "n_transitions": 95
+      },
+      {
+        "update": 46,
+        "mean_utility": 5.2725,
+        "critical_survival": 1.0,
+        "policy_loss": 0.01721,
+        "value_loss": 0.09315,
+        "entropy": 0.55572,
+        "n_transitions": 83
+      },
+      {
+        "update": 47,
+        "mean_utility": 4.9725,
+        "critical_survival": 1.0,
+        "policy_loss": 0.02358,
+        "value_loss": 0.03303,
+        "entropy": 0.54933,
+        "n_transitions": 94
+      },
+      {
+        "update": 48,
+        "mean_utility": 6.7613,
+        "critical_survival": 1.0,
+        "policy_loss": 0.01238,
+        "value_loss": 0.19364,
+        "entropy": 0.59084,
+        "n_transitions": 84
+      },
+      {
+        "update": 49,
+        "mean_utility": 10.9375,
+        "critical_survival": 1.0,
+        "policy_loss": 0.01753,
+        "value_loss": 0.16627,
+        "entropy": 0.57102,
+        "n_transitions": 89
+      },
+      {
+        "update": 50,
+        "mean_utility": 8.5325,
+        "critical_survival": 1.0,
+        "policy_loss": 0.05945,
+        "value_loss": 0.13425,
+        "entropy": 0.44969,
+        "n_transitions": 82
+      },
+      {
+        "update": 51,
+        "mean_utility": 5.97,
+        "critical_survival": 1.0,
+        "policy_loss": -0.01026,
+        "value_loss": 0.10066,
+        "entropy": 0.59554,
+        "n_transitions": 82
+      },
+      {
+        "update": 52,
+        "mean_utility": 4.6775,
+        "critical_survival": 1.0,
+        "policy_loss": 0.01822,
+        "value_loss": 0.05631,
+        "entropy": 0.50581,
+        "n_transitions": 87
+      },
+      {
+        "update": 53,
+        "mean_utility": 4.2013,
+        "critical_survival": 1.0,
+        "policy_loss": 0.01452,
+        "value_loss": 0.0858,
+        "entropy": 0.53243,
+        "n_transitions": 90
+      },
+      {
+        "update": 54,
+        "mean_utility": 4.295,
+        "critical_survival": 1.0,
+        "policy_loss": -0.04555,
+        "value_loss": 0.0877,
+        "entropy": 0.69749,
+        "n_transitions": 86
+      },
+      {
+        "update": 55,
+        "mean_utility": 3.5175,
+        "critical_survival": 1.0,
+        "policy_loss": -0.00123,
+        "value_loss": 0.08819,
+        "entropy": 0.83009,
+        "n_transitions": 97
+      },
+      {
+        "update": 56,
+        "mean_utility": 5.69,
+        "critical_survival": 1.0,
+        "policy_loss": 0.01678,
+        "value_loss": 0.1056,
+        "entropy": 0.58202,
+        "n_transitions": 90
+      },
+      {
+        "update": 57,
+        "mean_utility": 5.3163,
+        "critical_survival": 1.0,
+        "policy_loss": -0.01673,
+        "value_loss": 0.07607,
+        "entropy": 0.69982,
+        "n_transitions": 97
+      },
+      {
+        "update": 58,
+        "mean_utility": 5.255,
+        "critical_survival": 1.0,
+        "policy_loss": -0.00954,
+        "value_loss": 0.04174,
+        "entropy": 0.63074,
+        "n_transitions": 96
+      },
+      {
+        "update": 59,
+        "mean_utility": 6.07,
+        "critical_survival": 1.0,
+        "policy_loss": 0.01067,
+        "value_loss": 0.02497,
+        "entropy": 0.57747,
+        "n_transitions": 90
+      },
+      {
+        "update": 60,
+        "mean_utility": 7.845,
+        "critical_survival": 1.0,
+        "policy_loss": 0.05394,
+        "value_loss": 0.12426,
+        "entropy": 0.63529,
+        "n_transitions": 82
+      },
+      {
+        "update": 61,
+        "mean_utility": 9.76,
+        "critical_survival": 1.0,
+        "policy_loss": -0.00589,
+        "value_loss": 0.25228,
+        "entropy": 0.67617,
+        "n_transitions": 76
+      },
+      {
+        "update": 62,
+        "mean_utility": 5.5137,
+        "critical_survival": 1.0,
+        "policy_loss": 0.00984,
+        "value_loss": 0.12357,
+        "entropy": 0.40817,
+        "n_transitions": 87
+      },
+      {
+        "update": 63,
+        "mean_utility": 5.9613,
+        "critical_survival": 1.0,
+        "policy_loss": -0.01266,
+        "value_loss": 0.13946,
+        "entropy": 0.54774,
+        "n_transitions": 90
+      },
+      {
+        "update": 64,
+        "mean_utility": 4.82,
+        "critical_survival": 1.0,
+        "policy_loss": -0.00958,
+        "value_loss": 0.06405,
+        "entropy": 0.45871,
+        "n_transitions": 97
+      },
+      {
+        "update": 65,
+        "mean_utility": 5.6775,
+        "critical_survival": 1.0,
+        "policy_loss": -0.01302,
+        "value_loss": 0.04375,
+        "entropy": 0.4192,
+        "n_transitions": 95
+      },
+      {
+        "update": 66,
+        "mean_utility": 4.7325,
+        "critical_survival": 1.0,
+        "policy_loss": -0.05416,
+        "value_loss": 0.05326,
+        "entropy": 0.5478,
+        "n_transitions": 83
+      },
+      {
+        "update": 67,
+        "mean_utility": 3.2863,
+        "critical_survival": 1.0,
+        "policy_loss": -0.02474,
+        "value_loss": 0.09411,
+        "entropy": 0.48843,
+        "n_transitions": 79
+      },
+      {
+        "update": 68,
+        "mean_utility": 5.2487,
+        "critical_survival": 1.0,
+        "policy_loss": -0.04375,
+        "value_loss": 0.10123,
+        "entropy": 0.55357,
+        "n_transitions": 95
+      },
+      {
+        "update": 69,
+        "mean_utility": 8.6425,
+        "critical_survival": 1.0,
+        "policy_loss": -0.0118,
+        "value_loss": 0.18653,
+        "entropy": 0.48299,
+        "n_transitions": 73
+      },
+      {
+        "update": 70,
+        "mean_utility": 8.2037,
+        "critical_survival": 1.0,
+        "policy_loss": 0.03428,
+        "value_loss": 0.1267,
+        "entropy": 0.48994,
+        "n_transitions": 80
+      },
+      {
+        "update": 71,
+        "mean_utility": 9.5087,
+        "critical_survival": 1.0,
+        "policy_loss": 0.06373,
+        "value_loss": 0.0968,
+        "entropy": 0.57934,
+        "n_transitions": 89
+      },
+      {
+        "update": 72,
+        "mean_utility": 6.4863,
+        "critical_survival": 1.0,
+        "policy_loss": -0.02862,
+        "value_loss": 0.13677,
+        "entropy": 0.48468,
+        "n_transitions": 94
+      },
+      {
+        "update": 73,
+        "mean_utility": 6.3362,
+        "critical_survival": 1.0,
+        "policy_loss": 0.00537,
+        "value_loss": 0.13844,
+        "entropy": 0.49232,
+        "n_transitions": 102
+      },
+      {
+        "update": 74,
+        "mean_utility": 6.3025,
+        "critical_survival": 1.0,
+        "policy_loss": -0.0316,
+        "value_loss": 0.0795,
+        "entropy": 0.47099,
+        "n_transitions": 92
+      },
+      {
+        "update": 75,
+        "mean_utility": 9.9425,
+        "critical_survival": 1.0,
+        "policy_loss": 0.02303,
+        "value_loss": 0.2223,
+        "entropy": 0.74258,
+        "n_transitions": 81
+      },
+      {
+        "update": 76,
+        "mean_utility": 7.9737,
+        "critical_survival": 1.0,
+        "policy_loss": -0.0124,
+        "value_loss": 0.15925,
+        "entropy": 0.70254,
+        "n_transitions": 84
+      },
+      {
+        "update": 77,
+        "mean_utility": 6.6113,
+        "critical_survival": 1.0,
+        "policy_loss": -0.00394,
+        "value_loss": 0.12095,
+        "entropy": 0.65225,
+        "n_transitions": 86
+      },
+      {
+        "update": 78,
+        "mean_utility": 4.5188,
+        "critical_survival": 1.0,
+        "policy_loss": 0.02492,
+        "value_loss": 0.06778,
+        "entropy": 0.66619,
+        "n_transitions": 97
+      },
+      {
+        "update": 79,
+        "mean_utility": 3.2775,
+        "critical_survival": 1.0,
+        "policy_loss": -0.00232,
+        "value_loss": 0.02329,
+        "entropy": 0.64291,
+        "n_transitions": 94
+      },
+      {
+        "update": 80,
+        "mean_utility": 5.1938,
+        "critical_survival": 1.0,
+        "policy_loss": 0.01998,
+        "value_loss": 0.10695,
+        "entropy": 0.92847,
+        "n_transitions": 84
+      },
+      {
+        "update": 81,
+        "mean_utility": 10.0375,
+        "critical_survival": 1.0,
+        "policy_loss": -0.02022,
+        "value_loss": 0.37238,
+        "entropy": 0.87044,
+        "n_transitions": 87
+      },
+      {
+        "update": 82,
+        "mean_utility": 9.7387,
+        "critical_survival": 1.0,
+        "policy_loss": 0.01961,
+        "value_loss": 0.10382,
+        "entropy": 0.73376,
+        "n_transitions": 98
+      },
+      {
+        "update": 83,
+        "mean_utility": 10.1262,
+        "critical_survival": 1.0,
+        "policy_loss": 0.03356,
+        "value_loss": 0.07815,
+        "entropy": 0.72234,
+        "n_transitions": 80
+      },
+      {
+        "update": 84,
+        "mean_utility": 8.69,
+        "critical_survival": 1.0,
+        "policy_loss": 0.01331,
+        "value_loss": 0.13921,
+        "entropy": 0.71839,
+        "n_transitions": 100
+      },
+      {
+        "update": 85,
+        "mean_utility": 6.3588,
+        "critical_survival": 1.0,
+        "policy_loss": 0.0418,
+        "value_loss": 0.07988,
+        "entropy": 0.54891,
+        "n_transitions": 90
+      },
+      {
+        "update": 86,
+        "mean_utility": 7.0962,
+        "critical_survival": 1.0,
+        "policy_loss": 0.00368,
+        "value_loss": 0.10311,
+        "entropy": 0.61835,
+        "n_transitions": 97
+      },
+      {
+        "update": 87,
+        "mean_utility": 3.6938,
+        "critical_survival": 1.0,
+        "policy_loss": 0.00225,
+        "value_loss": 0.07516,
+        "entropy": 0.58226,
+        "n_transitions": 88
+      },
+      {
+        "update": 88,
+        "mean_utility": 3.995,
+        "critical_survival": 1.0,
+        "policy_loss": 0.02153,
+        "value_loss": 0.05625,
+        "entropy": 0.68415,
+        "n_transitions": 93
+      },
+      {
+        "update": 89,
+        "mean_utility": 5.455,
+        "critical_survival": 1.0,
+        "policy_loss": 0.01531,
+        "value_loss": 0.07096,
+        "entropy": 0.76728,
+        "n_transitions": 83
+      },
+      {
+        "update": 90,
+        "mean_utility": 6.0463,
+        "critical_survival": 1.0,
+        "policy_loss": -0.05994,
+        "value_loss": 0.04753,
+        "entropy": 0.73394,
+        "n_transitions": 81
+      },
+      {
+        "update": 91,
+        "mean_utility": 6.29,
+        "critical_survival": 1.0,
+        "policy_loss": -0.01023,
+        "value_loss": 0.09807,
+        "entropy": 0.7025,
+        "n_transitions": 99
+      },
+      {
+        "update": 92,
+        "mean_utility": 5.4838,
+        "critical_survival": 1.0,
+        "policy_loss": -0.04303,
+        "value_loss": 0.04421,
+        "entropy": 0.59896,
+        "n_transitions": 85
+      },
+      {
+        "update": 93,
+        "mean_utility": 4.2038,
+        "critical_survival": 1.0,
+        "policy_loss": -0.01113,
+        "value_loss": 0.03901,
+        "entropy": 0.6505,
+        "n_transitions": 93
+      },
+      {
+        "update": 94,
+        "mean_utility": 5.575,
+        "critical_survival": 1.0,
+        "policy_loss": 0.00634,
+        "value_loss": 0.05745,
+        "entropy": 0.77805,
+        "n_transitions": 88
+      },
+      {
+        "update": 95,
+        "mean_utility": 3.9275,
+        "critical_survival": 1.0,
+        "policy_loss": -0.00968,
+        "value_loss": 0.04282,
+        "entropy": 0.68311,
+        "n_transitions": 82
+      },
+      {
+        "update": 96,
+        "mean_utility": 4.005,
+        "critical_survival": 1.0,
+        "policy_loss": -0.0281,
+        "value_loss": 0.03329,
+        "entropy": 0.70657,
+        "n_transitions": 88
+      },
+      {
+        "update": 97,
+        "mean_utility": 6.1775,
+        "critical_survival": 1.0,
+        "policy_loss": -0.01257,
+        "value_loss": 0.0883,
+        "entropy": 0.50599,
+        "n_transitions": 86
+      },
+      {
+        "update": 98,
+        "mean_utility": 3.5425,
+        "critical_survival": 1.0,
+        "policy_loss": -0.00065,
+        "value_loss": 0.07927,
+        "entropy": 0.60043,
+        "n_transitions": 91
+      },
+      {
+        "update": 99,
+        "mean_utility": 2.9525,
+        "critical_survival": 1.0,
+        "policy_loss": -0.01694,
+        "value_loss": 0.10834,
+        "entropy": 0.58715,
+        "n_transitions": 99
+      },
+      {
+        "update": 100,
+        "mean_utility": 5.1963,
+        "critical_survival": 1.0,
+        "policy_loss": -0.01897,
+        "value_loss": 0.10621,
+        "entropy": 0.5038,
+        "n_transitions": 93
+      },
+      {
+        "update": 101,
+        "mean_utility": 4.8513,
+        "critical_survival": 1.0,
+        "policy_loss": 0.01417,
+        "value_loss": 0.09759,
+        "entropy": 0.39631,
+        "n_transitions": 92
+      },
+      {
+        "update": 102,
+        "mean_utility": 6.4075,
+        "critical_survival": 1.0,
+        "policy_loss": -0.01029,
+        "value_loss": 0.07256,
+        "entropy": 0.39372,
+        "n_transitions": 84
+      },
+      {
+        "update": 103,
+        "mean_utility": 6.9287,
+        "critical_survival": 1.0,
+        "policy_loss": -0.02601,
+        "value_loss": 0.14187,
+        "entropy": 0.45066,
+        "n_transitions": 93
+      },
+      {
+        "update": 104,
+        "mean_utility": 5.8575,
+        "critical_survival": 1.0,
+        "policy_loss": -0.0055,
+        "value_loss": 0.08869,
+        "entropy": 0.40255,
+        "n_transitions": 78
+      },
+      {
+        "update": 105,
+        "mean_utility": 6.3137,
+        "critical_survival": 1.0,
+        "policy_loss": 0.01036,
+        "value_loss": 0.06217,
+        "entropy": 0.46851,
+        "n_transitions": 97
+      },
+      {
+        "update": 106,
+        "mean_utility": 4.7988,
+        "critical_survival": 1.0,
+        "policy_loss": -0.02412,
+        "value_loss": 0.07575,
+        "entropy": 0.52348,
+        "n_transitions": 101
+      },
+      {
+        "update": 107,
+        "mean_utility": 4.2287,
+        "critical_survival": 1.0,
+        "policy_loss": 0.02565,
+        "value_loss": 0.11542,
+        "entropy": 0.41718,
+        "n_transitions": 89
+      },
+      {
+        "update": 108,
+        "mean_utility": 3.94,
+        "critical_survival": 1.0,
+        "policy_loss": 0.00719,
+        "value_loss": 0.04247,
+        "entropy": 0.36342,
+        "n_transitions": 74
+      },
+      {
+        "update": 109,
+        "mean_utility": 6.1263,
+        "critical_survival": 1.0,
+        "policy_loss": -0.01836,
+        "value_loss": 0.08961,
+        "entropy": 0.35942,
+        "n_transitions": 95
+      },
+      {
+        "update": 110,
+        "mean_utility": 4.8312,
+        "critical_survival": 1.0,
+        "policy_loss": -0.08475,
+        "value_loss": 0.11559,
+        "entropy": 0.44013,
+        "n_transitions": 74
+      },
+      {
+        "update": 111,
+        "mean_utility": 3.495,
+        "critical_survival": 1.0,
+        "policy_loss": 0.00436,
+        "value_loss": 0.08486,
+        "entropy": 0.48243,
+        "n_transitions": 92
+      },
+      {
+        "update": 112,
+        "mean_utility": 4.49,
+        "critical_survival": 1.0,
+        "policy_loss": -0.01281,
+        "value_loss": 0.04087,
+        "entropy": 0.39377,
+        "n_transitions": 82
+      },
+      {
+        "update": 113,
+        "mean_utility": 6.4825,
+        "critical_survival": 1.0,
+        "policy_loss": -0.0256,
+        "value_loss": 0.14669,
+        "entropy": 0.37333,
+        "n_transitions": 83
+      },
+      {
+        "update": 114,
+        "mean_utility": 5.2975,
+        "critical_survival": 1.0,
+        "policy_loss": -0.00258,
+        "value_loss": 0.11061,
+        "entropy": 0.51293,
+        "n_transitions": 85
+      },
+      {
+        "update": 115,
+        "mean_utility": 5.3313,
+        "critical_survival": 1.0,
+        "policy_loss": 0.00439,
+        "value_loss": 0.04582,
+        "entropy": 0.38447,
+        "n_transitions": 91
+      },
+      {
+        "update": 116,
+        "mean_utility": 5.3175,
+        "critical_survival": 1.0,
+        "policy_loss": -0.02614,
+        "value_loss": 0.04992,
+        "entropy": 0.34798,
+        "n_transitions": 78
+      },
+      {
+        "update": 117,
+        "mean_utility": 4.395,
+        "critical_survival": 1.0,
+        "policy_loss": -0.01058,
+        "value_loss": 0.06582,
+        "entropy": 0.42232,
+        "n_transitions": 101
+      },
+      {
+        "update": 118,
+        "mean_utility": 2.905,
+        "critical_survival": 1.0,
+        "policy_loss": 0.00921,
+        "value_loss": 0.0686,
+        "entropy": 0.39796,
+        "n_transitions": 85
+      },
+      {
+        "update": 119,
+        "mean_utility": 4.235,
+        "critical_survival": 1.0,
+        "policy_loss": 0.02548,
+        "value_loss": 0.0511,
+        "entropy": 0.43046,
+        "n_transitions": 85
+      },
+      {
+        "update": 120,
+        "mean_utility": 4.2138,
+        "critical_survival": 1.0,
+        "policy_loss": 0.00477,
+        "value_loss": 0.03278,
+        "entropy": 0.5166,
+        "n_transitions": 91
+      }
+    ]
+  }
+}

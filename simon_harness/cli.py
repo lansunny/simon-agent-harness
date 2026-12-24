@@ -17,9 +17,12 @@ from .agents import (
 )
 from .memory import ContextBudgeter, ContextItem, ExperienceWiki
 from .planner import (
+    AdaptiveDecisionEngine,
     BASE_SEEDS,
+    BOCPDDynamicsEstimator,
     CORNER,
     Case,
+    DecisionState,
     Goal,
     SafeVoiCase,
     evaluate_policy_action,
@@ -27,6 +30,11 @@ from .planner import (
     safe_voi_exact,
     safe_voi_pruned,
     simulate,
+)
+from .planner.adaptive_policy import (
+    DecisionQuery,
+    DecisionSlot,
+    DecisionTask,
 )
 from .planner.safe_voi import select_safe_voi
 from .runtime import (
@@ -64,6 +72,15 @@ def _json_print(data) -> None:
             indent=2,
             default=str,
         )
+    )
+
+
+def _session_manager_from_args(args) -> SessionManager:
+    return SessionManager(
+        args.state_dir,
+        policy=getattr(args, "policy", "adaptive"),
+        checkpoint_path=getattr(args, "checkpoint", None),
+        fallback_to_local=bool(getattr(args, "fallback_local", False)),
     )
 
 
@@ -208,6 +225,7 @@ def run_demo() -> int:
             )
             reply = manager.reply_session(
                 "demo-session",
+                "09:00 不行，09:30 不行，10:00 不行，"
                 "10:30 可以，按最早时间安排",
                 now_min=5,
                 now_ts=NOW_TS,
@@ -218,11 +236,24 @@ def run_demo() -> int:
                 fail_worker="A",
                 now_ts=NOW_TS,
             )
+            decision = waiting.get("decision") or {}
+            dynamics = waiting.get("dynamics") or {}
+            bocpd_summary = dynamics.get("estimates") or {}
             print(
                 f"[3] 会话生命周期: {waiting['state']} → "
                 f"{reply['state']} → {committed['state']}; "
+                f"intent={reply.get('last_intent')}, "
+                f"certificate={((reply.get('evidence') or {}).get('reason'))}; "
+                f"last_reason={reply.get('last_reason')}, "
+                f"approval_granted={reply.get('approval_granted')}, "
+                f"evidence_missing={reply.get('evidence_missing')}, "
                 f"回执={committed['executed_count']} "
-                f"(owner={committed['receipts'][0]['owner'] if committed['receipts'] else '-'})"
+                f"(executed_count={committed.get('executed_count')}) "
+                f"(owner={committed['receipts'][0]['owner'] if committed['receipts'] else '-'}); "
+                f"policy_backend={decision.get('policy_backend')}, "
+                f"edf_margin={decision.get('edf_margin')}, "
+                f"action={decision.get('action')}, "
+                f"bocpd={bocpd_summary}"
             )
 
             second = manager.start_session(
@@ -341,6 +372,61 @@ def run_check() -> int:
     if guard(guard_case, 0, 64).alert_at < 0:
         raise RuntimeError("guard check failed")
 
+    # BOCPD estimator update + serialization round-trip.
+    estimator = BOCPDDynamicsEstimator()
+    estimator.observe_contention(1.0, 0.0)
+    estimator.observe_reply(1.0, 0.0)
+    estimator.observe_factor(1.0, 0.0)
+    estimator.observe_invalidation(1.0, 0.0)
+    estimates_before = estimator.point_estimates()
+    restored = BOCPDDynamicsEstimator.from_dict(estimator.to_dict())
+    estimates_after = restored.point_estimates()
+    if any(
+        abs(estimates_before[key] - estimates_after[key]) >= 1e-9
+        for key in estimates_before
+    ):
+        raise RuntimeError("bocpd check failed")
+
+    # Unified adaptive policy decision on a single waiting state.
+    waiting_state = DecisionState(
+        step=0,
+        horizon=5,
+        scale_tag="S",
+        tasks={
+            "waiting-task": DecisionTask(
+                task_id="waiting-task",
+                is_critical=True,
+                deadline=4,
+                escalation_lead_time=1,
+                candidate_slots=("slot-wait",),
+                preferred_slot="slot-wait",
+            )
+        },
+        slots={
+            "slot-wait": DecisionSlot(
+                slot_id="slot-wait",
+                factor_id="factor-wait",
+            )
+        },
+        queries={
+            "query-wait": DecisionQuery(
+                query_id="query-wait",
+                factor_id="factor-wait",
+            )
+        },
+        slot_status={"slot-wait": "free"},
+        max_holds=2,
+        max_pending_asks=2,
+        known_factors={},
+    )
+    policy_decision = AdaptiveDecisionEngine(
+        policy="bocpd_puct", seed=42
+    ).decide(waiting_state)
+    if not isinstance(policy_decision.edf_safe, bool):
+        raise RuntimeError("adaptive policy check failed")
+    if not policy_decision.action_kind:
+        raise RuntimeError("adaptive policy check failed")
+
     with tempfile.TemporaryDirectory(prefix="simon_check_") as tmp:
         root = Path(tmp)
         # Runtime failover.
@@ -430,7 +516,7 @@ def run_check() -> int:
                 raise RuntimeError("session start check failed")
             replied = manager.reply_session(
                 "check-session",
-                "ok",
+                "10:30 可以",
                 now_min=5,
                 now_ts=100.0,
             )
@@ -448,15 +534,85 @@ def run_check() -> int:
                 raise RuntimeError("session trace check failed")
         finally:
             manager.close()
+
+        # Live-mode parser pass-through with deterministic mock responses.
+        task_json = json.dumps(
+            {
+                "title": "live check",
+                "goals": [
+                    {
+                        "goal_id": "live-check",
+                        "deadline": 300,
+                        "review": 5,
+                        "remote": 60,
+                        "local": 70,
+                        "miss": 60,
+                        "quality": 5,
+                    }
+                ],
+                "duration_min": 60,
+                "deadline_min": 300,
+                "earliest_required": False,
+                "work_start": "09:00",
+                "work_end": "12:00",
+                "requires_review": False,
+                "evidence_missing": True,
+                "requested_slot": None,
+                "busy_intervals": [],
+            }
+        )
+        reply_json = json.dumps(
+            {
+                "intent": "provide_evidence",
+                "raw_text": "10:30 works",
+                "yes_slots": ["10:30"],
+                "no_slots": ["09:00", "09:30", "10:00"],
+                "new_slot": None,
+                "new_deadline_min": None,
+                "approved": False,
+                "earliest_required": True,
+                "reason": "slot provided",
+            }
+        )
+        live_manager = SessionManager(
+            root / "live_session",
+            policy="bocpd_puct",
+            model_client=MockModelClient([task_json, reply_json]),
+        )
+        try:
+            live_started = live_manager.start_session(
+                "live mode check",
+                session_id="live-session",
+                mode="live",
+                evidence_missing=True,
+                now_min=0,
+                now_ts=100.0,
+            )
+            if live_started.get("parse_mode") != "live":
+                raise RuntimeError("live mode start check failed")
+            live_replied = live_manager.reply_session(
+                "live-session",
+                "10:30 works",
+                now_min=5,
+                now_ts=100.0,
+            )
+            if (
+                live_replied.get("parse_mode") != "live"
+                or live_replied.get("state") != WAITING_TIMER
+            ):
+                raise RuntimeError("live mode check failed")
+        finally:
+            live_manager.close()
     print(
         f"check: OK (simon_harness {__version__}; memory, verify, planner, "
-        "runtime, tools, trace, agent, agents, session)"
+        "runtime, tools, trace, agent, agents, session, bocpd, "
+        "adaptive_policy, live_mode)"
     )
     return 0
 
 
 def _cmd_start(args) -> int:
-    manager = SessionManager(args.state_dir)
+    manager = _session_manager_from_args(args)
     try:
         result = manager.start_session(
             " ".join(args.prompt),
@@ -474,7 +630,7 @@ def _cmd_start(args) -> int:
 
 
 def _cmd_reply(args) -> int:
-    manager = SessionManager(args.state_dir)
+    manager = _session_manager_from_args(args)
     try:
         result = manager.reply_session(
             args.session_id,
@@ -489,7 +645,7 @@ def _cmd_reply(args) -> int:
 
 
 def _cmd_event(args) -> int:
-    manager = SessionManager(args.state_dir)
+    manager = _session_manager_from_args(args)
     try:
         event = {"kind": args.kind}
         if args.start is not None:
@@ -538,10 +694,34 @@ def _cmd_tick(args) -> int:
 
 
 def _cmd_trace(args) -> int:
-    manager = SessionManager(args.state_dir)
+    manager = _session_manager_from_args(args)
     try:
         events = manager.get_trace(args.session_id)
         print(format_trace(events))
+        session = manager.get_session(args.session_id)
+        _json_print(
+            {
+                "session_id": session.get("session_id"),
+                "state": session.get("state"),
+                "last_intent": session.get("last_intent"),
+                "last_reason": session.get("last_reason"),
+                "approval_granted": session.get(
+                    "approval_granted"
+                ),
+                "evidence_missing": session.get(
+                    "evidence_missing"
+                ),
+                "executed_count": session.get(
+                    "executed_count"
+                ),
+                "hold_token": session.get("hold_token"),
+                "evidence": session.get("evidence"),
+                "mode": session.get("mode"),
+                "parse_mode": session.get("parse_mode"),
+                "decision": session.get("decision"),
+                "dynamics": session.get("dynamics"),
+            }
+        )
     finally:
         manager.close()
     return 0
@@ -553,6 +733,20 @@ def _add_state_dir(parser) -> None:
         default=".simon_state",
         help="durable session state directory (default .simon_state)",
     )
+
+
+def _add_policy_args(
+    parser, *, checkpoint: bool = False, fallback_local: bool = False
+) -> None:
+    parser.add_argument(
+        "--policy",
+        choices=("adaptive", "neural_puct", "bocpd_puct", "legacy"),
+        default="adaptive",
+    )
+    if checkpoint:
+        parser.add_argument("--checkpoint", default=None)
+    if fallback_local:
+        parser.add_argument("--fallback-local", action="store_true")
 
 
 def main(argv=None) -> int:
@@ -589,6 +783,7 @@ def main(argv=None) -> int:
     parser_start.add_argument("--now-min", type=int, default=0)
     parser_start.add_argument("--now-ts", type=float, default=None)
     _add_state_dir(parser_start)
+    _add_policy_args(parser_start, checkpoint=True, fallback_local=True)
     parser_start.set_defaults(handler=_cmd_start)
 
     parser_reply = subparsers.add_parser("reply", help="reply to a session")
@@ -597,6 +792,7 @@ def main(argv=None) -> int:
     parser_reply.add_argument("--now-min", type=int, default=None)
     parser_reply.add_argument("--now-ts", type=float, default=None)
     _add_state_dir(parser_reply)
+    _add_policy_args(parser_reply, checkpoint=True, fallback_local=True)
     parser_reply.set_defaults(handler=_cmd_reply)
 
     parser_event = subparsers.add_parser(
@@ -609,6 +805,7 @@ def main(argv=None) -> int:
     parser_event.add_argument("--now-min", type=int, default=None)
     parser_event.add_argument("--now-ts", type=float, default=None)
     _add_state_dir(parser_event)
+    _add_policy_args(parser_event, checkpoint=True)
     parser_event.set_defaults(handler=_cmd_event)
 
     parser_retract = subparsers.add_parser(
@@ -633,6 +830,7 @@ def main(argv=None) -> int:
     )
     parser_trace.add_argument("session_id")
     _add_state_dir(parser_trace)
+    _add_policy_args(parser_trace)
     parser_trace.set_defaults(handler=_cmd_trace)
 
     args = parser.parse_args(argv)

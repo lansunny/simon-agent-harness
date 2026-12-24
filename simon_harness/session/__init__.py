@@ -1,5 +1,11 @@
 """Durable session lifecycle store built on top of HarnessKernel."""
 
+from .intent_parser import (
+    ParsedReply,
+    ParsedTask,
+    parse_task_prompt,
+    parse_user_reply,
+)
 from .store import (
     COMMITTED,
     CREATED,
@@ -17,6 +23,8 @@ __all__ = [
     "COMMITTED",
     "CREATED",
     "FAILED",
+    "ParsedReply",
+    "ParsedTask",
     "RESUMED",
     "REVOKED",
     "RUNNING",
@@ -24,4 +32,6 @@ __all__ = [
     "SessionState",
     "WAITING_TIMER",
     "WAITING_USER",
+    "parse_task_prompt",
+    "parse_user_reply",
 ]

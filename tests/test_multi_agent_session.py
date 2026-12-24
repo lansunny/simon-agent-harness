@@ -523,7 +523,7 @@ class DurableSessionTests(unittest.TestCase):
                     now_ts=NOW_TS,
                 )
                 replied = manager.reply_session(
-                    "s-trace", "可以", now_min=5, now_ts=NOW_TS
+                    "s-trace", "10:30 可以", now_min=5, now_ts=NOW_TS
                 )
                 manager.tick_session(
                     "s-trace",

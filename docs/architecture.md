@@ -1,8 +1,19 @@
 # Simon 架构与形式化不变量
 
-本文档是 `simon-agent-harness` 的技术参考：说明九个核心包的职责、关键 API、跨层不变量，以及当前真实边界与开放研究方向。核心运行时只依赖 Python 标准库；`benchmarks/` 中的评测脚本与脱敏缓存可离线重放。
+本文档是 `simon-agent-harness` 的技术参考：说明核心包（包括 `env/` 动态耦合环境、`bocpd.py` 在线变点检测、`adaptive_policy.py` 多任务 EDF 护盾与神经引导 CRN-PUCT、`option_planner.py` 多步前瞻规划器与 `intent_parser.py` 闭环意图解析）的职责、关键 API、跨层不变量，以及当前真实边界与开放研究方向。`benchmarks/` 中的评测脚本与脱敏缓存可离线重放；`research/` 目录包含 5 轮 GPU 实验代码、结果与图表。
 
-## 1. 九个核心包
+## 1. 核心包
+
+### 1.0 `simon_harness/env/`
+
+**职责**：确定性多步耦合资源动态环境，支撑 `{HOLD, RELEASE, ASK, EXECUTE, WAIT, ESCALATE}` 统一动作空间。
+
+**关键 API**（`dynamic_world.py`）
+
+- `REGIMES = ("hold_enables_ask", "shared_contention", "delayed_silence", "mid_horizon_invalidation")`
+- `ActionKind`：`HOLD`、`RELEASE`、`ASK`、`EXECUTE`、`WAIT`、`ESCALATE`；`BeliefState` 仅包含智能体可观测状态，不泄露隐藏真值。
+- `DynamicWorld(seed, regime)` 与 `generate_scenario(seed, regime)`：按种子预采样外生竞争、询问回复/沉默与中途事实失效时间表（共同随机数），在事实失效时自动回滚依赖该事实的 `hold`。
+- `EpisodeResult`：记录净效用、关键任务存活、普通任务完成数、非法提交、升级、占位次数与询问次数。
 
 ### 1.1 `simon_harness/memory/`
 
@@ -26,12 +37,12 @@
 
 ### 1.2 `simon_harness/verify/`
 
-**职责**：神经符号职责边界、严格规格校验、可行解求解、证据证书与 Natural Plan 适配。
+**职责**：结构化抽取与确定性求解职责边界、严格规格校验、可行解求解、证据证书与 Natural Plan 适配。
 
 **关键 API**
 
 - `certificate.py`：`EvidenceState`、`GRID_STEP=30`、`select_first`、`select_prior`、`select_scene_cover`。
-- `neuro_symbolic.py`：`parse_json_spec`、`validate_spec`、`solve_spec`、`check_slot_against_spec`、`verify(tool, initial, retry=None) -> Decision`、`format_slot`、`format_time`、`merge_intervals`、`parse_time`、`strip_code_fences`、`Tool`、`Decision`。
+- `neuro_symbolic.py`（历史文件名，职责为结构化抽取校验与确定性求解）：`parse_json_spec`、`validate_spec`、`solve_spec`、`check_slot_against_spec`、`verify(tool, initial, retry=None) -> Decision`、`format_slot`、`format_time`、`merge_intervals`、`parse_time`、`strip_code_fences`、`Tool`、`Decision`。
 - `template_adapter.py`：`parse_template`、`parse`、`Calendar`、`TemplateCalendarTool`。
 - `trip_solver.py`：`validate_trip_spec`、`solve_trip_spec`、`parse_trip_template`、`diagnose_trip_response`、`parse_json_spec`；Trip 规格满足 `sum(city.days) - (len(cities) - 1) == total_days`（航班日共享），固定窗口要求完整落在城市停留区间内，直接航班规范化为无向边并做可行性回溯求解。
 
@@ -51,7 +62,7 @@ $$
   $$\forall s' \in S_r,\ s' < s^\ast \implies R(s')$$
   即所有严格更早的合法栅格时段均已被已知忙碌约束或显式 `no` 排除，才证明 $s^\ast$ 为最早可行时段。
 
-**神经符号职责边界**：模型负责自然语言 → 结构化规格与候选动作/重试；符号层负责确定性验证、修复反馈与求解；`verify` 在初稿失败时最多使用一次无泄露的校验反馈修复。`check_slot_against_spec` 独立检查格式、合法性、可行性与严格目标匹配。
+**结构化抽取与确定性求解职责边界**：模型负责自然语言 → 结构化规格与候选动作/重试；确定性求解层负责合法性验证、修复反馈与求解；`verify` 在初稿失败时最多使用一次无泄露的校验反馈修复。`check_slot_against_spec` 独立检查格式、合法性、可行性与严格目标匹配。
 
 ### 1.3 `simon_harness/planner/`
 
@@ -62,7 +73,10 @@ $$
 - `portfolio.py`：`Goal`、`Case`、`Plan`、`World`、`Window`、`CORNER`、`RESERVE`、`STEP`、`VERIFY`、`evaluate`、`select`、`advise`、`bound`、`mean`、`cvar`、`dro`、`simulate`、`exact_schedule`、`exact_schedule_score`、`plans`、`window`、`describe`、`independent`。
 - `search.py`：`Config(width=4, defer=True)`、`Engine`、`Result`、`replay`；束搜索 + 分支定界 + DP 精确校验，用于双资源调度。
 - `guard.py`：`Advice(alert_at, status, witness, conflict_by, expanded, probes, unknown)` 与 `guard(case, now, budget, cfg, reserve=False)`。
-- `safe_voi.py`：`SafeVoiCase`、`select_safe_voi`、`safe_voi_pruned`、`safe_voi_exact`、`worst_case_critical`、`worst_case_critical_action`、`evaluate_policy_action`、`choose_best`、`timed_voi_unconstrained`、`run_benchmark`、`BASE_SEEDS`、`REGIMES`。
+- `safe_voi.py`：`SafeVoiCase`、`select_safe_voi`、`safe_voi_pruned`、`safe_voi_exact`、`voi_plus_risk_filter`（普通 VOI + 风险过滤基线）、`worst_case_critical`、`worst_case_critical_action`、`evaluate_policy_action`、`choose_best`、`timed_voi_unconstrained`、`run_benchmark`、`BASE_SEEDS`、`REGIMES`。
+- `option_planner.py`：`worst_case_survivable`、`action_preserves_survival`、`OptionPreservingPlanner`、`OptionAgentController`、`run_episode`，以及 4 个真实 belief-only 基线（`GreedyExecuteAgent`、`SingleStepVoiAgent`、`SingleStepVoiRiskFilterAgent`、`AlwaysHoldThenVoiAgent`）。
+- `bocpd.py`：`ConjugateBetaBOCPD` 与 `BOCPDDynamicsEstimator`（精确 Beta-Binomial 在线变点检测，独立追踪 `contention_prob`、`reply_prob`、`factor_prior`、`invalidation_prob`），支持 `shift_gated_estimates()`、`epistemic_uncertainty()` 与 `to_dict()` / `from_dict()` SQLite 持久化。
+- `adaptive_policy.py`：`DecisionState`、`min_edf_margin`、`worst_case_survivable_edf`、`safe_action_mask`、`NeuralPolicyScorer`（按需懒加载 `research/checkpoints/iter4_mlp_exit_r2_s101.pt`）、`AdaptiveDecisionEngine`（`adaptive` / `neural_puct` / `bocpd_puct` / `legacy` 四模式 + 选择性 CRN-PUCT 搜索）、`AdaptivePolicyAgent` 与 `sessions_to_decision_state`。
 
 **Safe-VOI 安全门与上界公式**
 
@@ -173,13 +187,14 @@ $$
 **关键 API**
 
 - 状态常量 `CREATED`、`RUNNING`、`WAITING_USER`、`WAITING_TIMER`、`RESUMED`、`COMMITTED`、`REVOKED`、`FAILED`（`SessionState`）。
-- `SessionManager(root_dir)`：复用 `HarnessKernel(root_dir / "kernel")`，会话表 `root_dir/sessions.sqlite`，每会话审计 `root_dir/traces/<session_id>.jsonl`。
-  - `start_session(prompt, session_id, mode, now_min, now_ts, requires_review, memory_deps, evidence_missing, resource_slot)`：按需进入 `WAITING_USER`（证据缺失或需审核）或发布安全定时器进入 `WAITING_TIMER`；
-  - `reply_session(session_id, reply_text, now_min, now_ts)`：用户澄清/批准后发布定时器；跨进程重启可恢复；
-  - `inject_event(session_id, event_dict, now_min, now_ts)`：重排/冲突事件触发重新 `guard` 并通过前驱 Alarm 原子发布 `rev + 1`；
-  - `retract_session_memory(session_id, episode_id, reason, now_ts)`：撤回记忆并级联使依赖会话进入 `REVOKED`；
-  - `tick_session(session_id, at_min, fail_worker, now_ts)`：触发到期提醒；Worker A 故障时由 Worker B 幂等投递；已撤回保持 `REVOKED` 且 0 次执行；
-  - `get_session / get_trace / close`。
+- `intent_parser.py`：将自然语言回复确定性解析为 `approve / cancel / defer / empty / revise / provide_time` 意图与结构化时间/证据更新，避免会话入口忽略用户回复内容。
+- `SessionManager(root_dir, *, model_client=None, fallback_to_local=False, policy="adaptive", checkpoint_path=None)`：复用 `HarnessKernel(root_dir / "kernel")`，会话表 `root_dir/sessions.sqlite`（含 `decision_json` 自动迁移），`meta.bocpd_state` 持久化在线变点后验，每会话审计 `root_dir/traces/<session_id>.jsonl`。
+  - `start_session(prompt, session_id, mode, now_min, now_ts, requires_review, memory_deps, evidence_missing, resource_slot, model_client=None, fallback_to_local=None)`：`mode="live"` 严格透传至 `parse_task_prompt(..., mode="live")`（缺密钥或畸形 JSON 直接报错，仅在显式 `fallback_to_local=True` 时回退）；进入 `WAITING_USER` 前调用 `AdaptiveDecisionEngine` 决定是否先执行 `HOLD`，避免低竞争或高失效环境下的冗余占位；
+  - `reply_session(session_id, reply_text, now_min, now_ts, model_client=None, fallback_to_local=None)`：依据持久化 `mode` 调用 `parse_user_reply`，更新 BOCPD 回复/因子后验并驱动约束更新、授权判断与状态转移（`approve` 且证据完备 → `WAITING_TIMER`；`cancel` → `REVOKED`；`defer / empty` → 保持 `WAITING_USER`）；跨进程重启可恢复；
+  - `inject_event(session_id, event_dict, now_min, now_ts)`：支持 `reschedule`（重排并原子发布 `rev + 1`）及 `slot_taken / contention / quiet_tick / slot_survived / reply_timeout / fact_invalidated` 等反馈事件实时更新 BOCPD 并重评占位决策（`fact_invalidated` 会释放当前脆弱占位）；
+  - `retract_session_memory(session_id, episode_id, reason, now_ts)`：撤回记忆、记录失效观测并级联使依赖会话进入 `REVOKED`；
+  - `tick_session(session_id, at_min, fail_worker, now_ts)`：触发到期提醒；Worker A 故障时由 Worker B 幂等投递；转入 `COMMITTED` 时记录成功存活观测；已撤回保持 `REVOKED` 且 0 次执行；
+  - `get_session / get_dynamics_state / get_trace / close`。
 - 所有 SQLite 连接以 `contextlib.closing` 管理，避免 Windows 文件句柄泄漏；CLI 子命令 `start/reply/event/retract/tick/trace` 提供多进程交互入口。
 
 ### 1.10 跨层记忆撤回级联不变量（Memory-Retraction Cascade Invariant）
@@ -194,7 +209,7 @@ $$
 
 ## 2. 离线验证面
 
-`benchmarks/run_all.py` 离线重放并逐字节验证 8 个基准、11 个规范产物：Closed-Loop、Multi-Agent、Safe-VOI Guard、口语排期、Natural Plan Calendar、Scheduler、Natural Plan Trip Planning、τ-bench Airline。Trip/Airline 仅读取 `benchmarks/data/caches/` 中的脱敏缓存；不发起 live API 调用、不输出时间戳或密钥。
+`benchmarks/run_all.py` 离线重放并逐字节验证 9 个基准、13 个规范产物：Dynamic Horizon、Closed-Loop、Multi-Agent（`UnarbitedMultiAgentRunner` 真实沙箱执行对比）、Safe-VOI Guard（含 `voi_plus_risk_filter` 基线）、口语排期、Natural Plan Calendar、Scheduler、Natural Plan Trip Planning、τ-bench Airline。Trip/Airline 仅读取 `benchmarks/data/caches/` 中的脱敏缓存；不发起 live API 调用、不输出时间戳或密钥。
 
 ## 3. 诚实边界与开放研究方向
 

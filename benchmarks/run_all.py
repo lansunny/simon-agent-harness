@@ -1,4 +1,4 @@
-"""One-command offline acceptance harness for all eight unified benchmarks."""
+"""One-command offline acceptance harness for all nine unified benchmarks."""
 
 from __future__ import annotations
 
@@ -13,6 +13,7 @@ if __package__ in (None, ""):
 
 from benchmarks import (
     closed_loop_bench,
+    dynamic_horizon_bench,
     multi_agent_bench,
     natural_plan_bench,
     nl_calendar_bench,
@@ -36,11 +37,13 @@ ARTIFACTS = (
     "trip_planning_report.md",
     "tau_airline_summary.json",
     "tau_airline_report.md",
+    "dynamic_horizon_summary.json",
+    "dynamic_horizon_report.md",
 )
 
 
 def generate_into(output_dir) -> dict:
-    """Run all eight benchmarks offline and write canonical artifacts."""
+    """Run all nine benchmarks offline and write canonical artifacts."""
     target = Path(output_dir)
     target.mkdir(parents=True, exist_ok=True)
     closed = closed_loop_bench.write_summary(
@@ -72,6 +75,10 @@ def generate_into(output_dir) -> dict:
         report_path=target / "tau_airline_report.md",
         task_limit=30,
     )
+    dynamic_horizon = dynamic_horizon_bench.run(
+        summary_path=target / "dynamic_horizon_summary.json",
+        report_path=target / "dynamic_horizon_report.md",
+    )
     return {
         "closed_loop": closed,
         "voi_guard": voi,
@@ -81,6 +88,7 @@ def generate_into(output_dir) -> dict:
         "multi_agent": multi_agent,
         "trip_planning": trip_planning,
         "tau_airline": tau_airline,
+        "dynamic_horizon": dynamic_horizon,
     }
 
 
@@ -198,6 +206,17 @@ def _print_table(summaries: dict) -> None:
         f"gate_interceptions {tau_simon['gate_interceptions']}); "
         f"rescued {tau['gate_rescued_tasks']}, "
         f"regressed {tau['gate_regressed_tasks']}"
+    )
+    dynamic = summaries["dynamic_horizon"]
+    dynamic_primary = dynamic["totals"]["agents"][
+        "simon_option_planner"
+    ]
+    print(
+        "dynamic_horizon "
+        f"n={dynamic['meta']['n_total']}; "
+        f"plan_net={dynamic_primary['mean_net_utility']:.4f}; "
+        f"critical={dynamic_primary['critical_survival_rate']:.2f}; "
+        f"nodes={dynamic_primary['mean_node_expansions']:.2f}"
     )
 
 

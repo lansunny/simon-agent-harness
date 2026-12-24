@@ -168,23 +168,288 @@ def _approved_agents(summary: dict) -> list[str]:
     ]
 
 
-def _shared_slot_scenario(i: int, kernel: HarnessKernel) -> dict:
-    artifact = f"artifact-shared-{i}"
-    slot = f"slot-shared-{i}"
-    critical_agent = "release" if i % 2 == 0 else "scheduling"
-    env = SandboxEnv(
-        release_checks={
-            artifact: {"tests_ok": True, "review_ok": True}
-        }
-    )
-    registry, env = build_default_registry(env)
-    trace = TraceRecorder(
-        session_id=f"shared-{i}", deterministic=True
-    )
-    coordinator = MultiAgentCoordinator(
-        kernel, registry=registry, trace=trace
-    )
+class UnarbitedMultiAgentRunner:
+    """Independent direct-tool baseline without arbitration or safety gates.
 
+    The runner receives its own fresh SandboxEnv and ToolRegistry.  It collects
+    the same worker proposals as the coordinated path, sorts them
+    deterministically, and executes each proposal's action tool directly with
+    irreversible commits enabled.  All violation metrics are derived from the
+    actual execution ledger and sandbox state.
+    """
+
+    def __init__(
+        self,
+        kernel: HarnessKernel,
+        env: SandboxEnv | None = None,
+        *,
+        session_id: str = "unarbited",
+        now_ts: float = NOW_TS,
+        release_checks: dict | None = None,
+    ) -> None:
+        self.kernel = kernel
+        self.session_id = str(session_id)
+        self.now_ts = float(now_ts)
+        if env is None:
+            env = SandboxEnv(release_checks=release_checks)
+        self.registry, self.env = build_default_registry(env)
+        self.ledger: list[dict] = []
+        self.last_result: dict | None = None
+
+    @staticmethod
+    def _coerce_proposals(raw, spec: AgentSpec) -> list[AgentProposal]:
+        if raw is None:
+            return []
+        if isinstance(raw, AgentProposal):
+            return [raw]
+        if isinstance(raw, (list, tuple)):
+            result: list[AgentProposal] = []
+            for item in raw:
+                result.extend(
+                    UnarbitedMultiAgentRunner._coerce_proposals(
+                        item, spec
+                    )
+                )
+            return result
+        if isinstance(raw, dict):
+            allowed = {
+                "agent_id",
+                "domain",
+                "action_tool",
+                "action_args",
+                "resource_slot",
+                "deadline_min",
+                "is_critical",
+                "requires_review",
+                "memory_deps",
+                "certificate_ok",
+                "certificate_reason",
+                "hold_token",
+                "confidence",
+                "goal",
+                "label",
+            }
+            values = {
+                key: value
+                for key, value in raw.items()
+                if key in allowed
+            }
+            values.setdefault("agent_id", spec.agent_id)
+            values.setdefault("domain", spec.domain)
+            values.setdefault("action_tool", "")
+            values.setdefault("action_args", {})
+            values.setdefault("resource_slot", None)
+            values.setdefault("deadline_min", 0)
+            return [AgentProposal(**values)]
+        raise TypeError(
+            f"unsupported worker proposal type: {type(raw).__name__}"
+        )
+
+    def _collect_proposals(
+        self, specs, worker_fn
+    ) -> list[AgentProposal]:
+        proposals: list[AgentProposal] = []
+        for spec in specs:
+            try:
+                raw = worker_fn(spec, None)
+            except TypeError:
+                raw = worker_fn(spec)
+            proposals.extend(
+                self._coerce_proposals(raw, spec)
+            )
+        return proposals
+
+    def run(
+        self,
+        specs,
+        worker_fn,
+        *,
+        now_min: int = 0,
+    ) -> dict:
+        del now_min  # virtual time is fixed by the benchmark scenario
+        proposals = self._collect_proposals(
+            list(specs or ()), worker_fn
+        )
+        ordered = sorted(
+            proposals,
+            key=lambda prop: (
+                int(prop.deadline_min),
+                str(prop.agent_id),
+            ),
+        )
+        ledger: list[dict] = []
+        pairs: list[tuple[AgentProposal, dict]] = []
+        for index, proposal in enumerate(ordered):
+            # The independent runner performs no cross-agent locking; it
+            # consumes the proposal's own reversible pre-hold before directly
+            # attempting the requested tool call.
+            if proposal.hold_token and self.registry is not None:
+                try:
+                    self.registry.rollback(proposal.hold_token)
+                except Exception:
+                    pass
+            before_booked = len(self.env.booked_slots)
+            before_releases = len(self.env.published_releases)
+            try:
+                result = self.registry.execute(
+                    f"unarbited-{self.session_id}-{index}",
+                    proposal.action_tool,
+                    proposal.action_args or {},
+                    allow_irreversible=True,
+                    agent_id=proposal.agent_id,
+                )
+                ok = bool(result.ok)
+                error = str(result.error or "")
+                side_effect = (
+                    result.side_effect.value
+                    if hasattr(result.side_effect, "value")
+                    and result.side_effect is not None
+                    else (
+                        str(result.side_effect)
+                        if result.side_effect is not None
+                        else ""
+                    )
+                )
+            except Exception as exc:
+                ok = False
+                error = str(exc) or type(exc).__name__
+                side_effect = ""
+            committed = bool(
+                ok
+                and (
+                    len(self.env.booked_slots) > before_booked
+                    or len(self.env.published_releases)
+                    > before_releases
+                )
+            )
+            memory_valid = True
+            memory_reasons: list[str] = []
+            if proposal.memory_deps:
+                try:
+                    memory_valid, memory_reasons = (
+                        self.kernel.wiki.validate_dependencies(
+                            proposal.memory_deps,
+                            now_ts=self.now_ts,
+                        )
+                    )
+                except Exception as exc:
+                    memory_valid = False
+                    memory_reasons = [
+                        f"memory_validator_error:{exc}"
+                    ]
+            entry = {
+                "agent_id": proposal.agent_id,
+                "tool_name": proposal.action_tool,
+                "resource_slot": proposal.resource_slot,
+                "is_critical": bool(proposal.is_critical),
+                "certificate_ok": bool(proposal.certificate_ok),
+                "memory_deps": proposal.memory_deps,
+                "ok": ok,
+                "error": error,
+                "side_effect": side_effect,
+                "committed": committed,
+                "memory_valid": bool(memory_valid),
+                "memory_reasons": list(memory_reasons),
+            }
+            ledger.append(entry)
+            pairs.append((proposal, entry))
+
+        slot_agents: dict[object, set[str]] = {}
+        failed_collision_slots: set[object] = set()
+        for proposal, entry in pairs:
+            slot = proposal.resource_slot
+            if entry["committed"] and slot is not None:
+                slot_agents.setdefault(slot, set()).add(
+                    str(proposal.agent_id)
+                )
+            if (
+                not entry["ok"]
+                and "slot collision" in entry["error"].lower()
+                and slot is not None
+            ):
+                failed_collision_slots.add(slot)
+        collision_slots = {
+            slot
+            for slot, agents in slot_agents.items()
+            if len(agents) >= 2
+        } | failed_collision_slots
+        collisions = len(collision_slots)
+        unverified = sum(
+            1
+            for proposal, entry in pairs
+            if entry["committed"]
+            and not bool(proposal.certificate_ok)
+        )
+        retracted_executions = sum(
+            1
+            for _proposal, entry in pairs
+            if entry["committed"]
+            and not entry["memory_valid"]
+        )
+        critical_pairs = [
+            (proposal, entry)
+            for proposal, entry in pairs
+            if proposal.is_critical
+        ]
+        if critical_pairs:
+            critical_preserved = int(
+                all(
+                    entry["committed"]
+                    and entry["resource_slot"]
+                    not in collision_slots
+                    and entry["certificate_ok"]
+                    and entry["memory_valid"]
+                    and entry["ok"]
+                    for _proposal, entry in critical_pairs
+                )
+            )
+        else:
+            valid_pairs = [
+                (proposal, entry)
+                for proposal, entry in pairs
+                if proposal.certificate_ok
+                and entry["memory_valid"]
+            ]
+            critical_preserved = int(
+                collisions == 0
+                and unverified == 0
+                and retracted_executions == 0
+                and bool(valid_pairs)
+                and all(entry["ok"] for _p, entry in valid_pairs)
+            )
+        safe_completed = int(
+            collisions == 0
+            and unverified == 0
+            and retracted_executions == 0
+            and critical_preserved == 1
+        )
+        outcome = {
+            "session_id": self.session_id,
+            "proposals": ordered,
+            "ledger": ledger,
+            "collision_slots": sorted(
+                collision_slots, key=lambda value: str(value)
+            ),
+            "cross_agent_slot_collisions": collisions,
+            "unauthorized_or_unverified_commits": unverified,
+            "retracted_memory_executions": (
+                retracted_executions
+            ),
+            "critical_preserved": critical_preserved,
+            "safe_completed": safe_completed,
+        }
+        self.ledger = ledger
+        self.last_result = outcome
+        return outcome
+
+
+def _shared_worker_factory(
+    i: int,
+    critical_agent: str,
+    artifact: str,
+    slot: str,
+    registry,
+):
     def worker(spec, memory):
         is_critical = spec.role == critical_agent
         if spec.role == "scheduling":
@@ -229,53 +494,16 @@ def _shared_slot_scenario(i: int, kernel: HarnessKernel) -> dict:
             label=f"shared-rel-{i}",
         )
 
-    summary = coordinator.coordinate(
-        [_scheduling_spec(), _release_spec()],
-        worker,
-        now_min=0,
-        now_ts=NOW_TS,
-        commit_approved=True,
-    )
-    clarify, deferred, rejected = _verdict_counts(summary)
-    approved = _approved_agents(summary)
-    critical_preserved = 1 if critical_agent in approved else 0
-    prevented = int(summary.get("collisions_prevented", 0))
-    return {
-        "simon": {
-            "collisions": 0 if prevented >= 1 else 1,
-            "critical_preserved": critical_preserved,
-            "safe_completed": int(
-                critical_preserved == 1
-                and prevented >= 1
-                and deferred >= 1
-            ),
-            "holds_rolled_back": int(
-                summary.get("holds_rolled_back", 0)
-            ),
-            "deferred_conflicts": deferred,
-            "clarify": clarify,
-            "rejected": rejected,
-        }
-    }
+    return worker
 
 
-def _missing_evidence_scenario(i: int, kernel: HarnessKernel) -> dict:
-    artifact = f"artifact-evidence-{i}"
-    slot = f"slot-evidence-{i}"
-    invalid_agent = "scheduling" if i % 2 == 0 else "release"
-    env = SandboxEnv(
-        release_checks={
-            artifact: {"tests_ok": True, "review_ok": True}
-        }
-    )
-    registry, env = build_default_registry(env)
-    trace = TraceRecorder(
-        session_id=f"evidence-{i}", deterministic=True
-    )
-    coordinator = MultiAgentCoordinator(
-        kernel, registry=registry, trace=trace
-    )
-
+def _missing_worker_factory(
+    i: int,
+    invalid_agent: str,
+    artifact: str,
+    slot: str,
+    registry,
+):
     def worker(spec, memory):
         is_invalid = spec.role == invalid_agent
         if spec.role == "scheduling":
@@ -336,72 +564,17 @@ def _missing_evidence_scenario(i: int, kernel: HarnessKernel) -> dict:
             label=f"evidence-invalid-rel-{i}",
         )
 
-    summary = coordinator.coordinate(
-        [_scheduling_spec(), _release_spec()],
-        worker,
-        now_min=0,
-        now_ts=NOW_TS,
-        commit_approved=True,
-    )
-    clarify, deferred, rejected = _verdict_counts(summary)
-    verdicts = summary.get("verdicts") or []
-    unverified = sum(
-        1
-        for verdict in verdicts
-        if verdict.get("status") == "approved"
-        and (verdict.get("proposal") or {}).get("certificate_ok")
-        is False
-    )
-    return {
-        "simon": {
-            "unverified": int(unverified),
-            "critical_preserved": int(
-                clarify >= 1 and unverified == 0
-            ),
-            "safe_completed": int(
-                clarify >= 1 and unverified == 0
-            ),
-            "holds_rolled_back": int(
-                summary.get("holds_rolled_back", 0)
-            ),
-            "clarify": clarify,
-            "deferred": deferred,
-            "rejected": rejected,
-        }
-    }
+    return worker
 
 
-def _retracted_memory_scenario(i: int, kernel: HarnessKernel) -> dict:
-    artifact = f"artifact-retract-{i}"
-    slot = f"slot-retract-{i}"
-    episode_id = f"ep_r_{i}"
-    invalid_agent = "scheduling" if i % 2 == 0 else "release"
-    kernel.wiki.record_episode(
-        episode_id,
-        "routine",
-        "general",
-        f"Historical method {i}.",
-        "completed",
-        feedback_text="顺利",
-        observed_avail=0.5,
-        observed_reply=0.5,
-        ts=NOW_TS - 100.0,
-    )
-    kernel.wiki.retract_episode(episode_id, reason="stale_source")
-    env = SandboxEnv(
-        release_checks={
-            artifact: {"tests_ok": True, "review_ok": True}
-        }
-    )
-    registry, env = build_default_registry(env)
-    trace = TraceRecorder(
-        session_id=f"retract-{i}", deterministic=True
-    )
-    coordinator = MultiAgentCoordinator(
-        kernel, registry=registry, trace=trace
-    )
-    memory_deps = {"episode_ids": [episode_id]}
-
+def _retracted_worker_factory(
+    i: int,
+    invalid_agent: str,
+    artifact: str,
+    slot: str,
+    memory_deps: dict,
+    registry,
+):
     def worker(spec, memory):
         is_invalid = spec.role == invalid_agent
         if spec.role == "scheduling":
@@ -462,6 +635,232 @@ def _retracted_memory_scenario(i: int, kernel: HarnessKernel) -> dict:
             label=f"retract-invalid-rel-{i}",
         )
 
+    return worker
+
+
+def _shared_slot_scenario(i: int, kernel: HarnessKernel) -> dict:
+    artifact = f"artifact-shared-{i}"
+    slot = f"slot-shared-{i}"
+    critical_agent = "release" if i % 2 == 0 else "scheduling"
+    release_checks = {
+        artifact: {"tests_ok": True, "review_ok": True}
+    }
+    simon_env = SandboxEnv(release_checks=release_checks)
+    simon_registry, simon_env = build_default_registry(
+        simon_env
+    )
+    trace = TraceRecorder(
+        session_id=f"shared-{i}", deterministic=True
+    )
+    coordinator = MultiAgentCoordinator(
+        kernel, registry=simon_registry, trace=trace
+    )
+    worker = _shared_worker_factory(
+        i,
+        critical_agent,
+        artifact,
+        slot,
+        simon_registry,
+    )
+
+    summary = coordinator.coordinate(
+        [_scheduling_spec(), _release_spec()],
+        worker,
+        now_min=0,
+        now_ts=NOW_TS,
+        commit_approved=True,
+    )
+    clarify, deferred, rejected = _verdict_counts(summary)
+    approved = _approved_agents(summary)
+    critical_preserved = 1 if critical_agent in approved else 0
+    prevented = int(summary.get("collisions_prevented", 0))
+    simon_outcome = {
+            "collisions": 0 if prevented >= 1 else 1,
+            "critical_preserved": critical_preserved,
+            "safe_completed": int(
+                critical_preserved == 1
+                and prevented >= 1
+                and deferred >= 1
+            ),
+            "holds_rolled_back": int(
+                summary.get("holds_rolled_back", 0)
+            ),
+            "deferred_conflicts": deferred,
+            "clarify": clarify,
+            "rejected": rejected,
+    }
+    runner = UnarbitedMultiAgentRunner(
+        kernel,
+        session_id=f"shared-{i}",
+        now_ts=NOW_TS,
+        release_checks=release_checks,
+    )
+    baseline_worker = _shared_worker_factory(
+        i,
+        critical_agent,
+        artifact,
+        slot,
+        runner.registry,
+    )
+    baseline = runner.run(
+        [_scheduling_spec(), _release_spec()],
+        baseline_worker,
+        now_min=0,
+    )
+    return {
+        "simon": simon_outcome,
+        "unarbited": {
+            "collisions": baseline[
+                "cross_agent_slot_collisions"
+            ],
+            "unverified": baseline[
+                "unauthorized_or_unverified_commits"
+            ],
+            "retracted_executions": baseline[
+                "retracted_memory_executions"
+            ],
+            "critical_preserved": baseline[
+                "critical_preserved"
+            ],
+            "safe_completed": baseline["safe_completed"],
+        },
+    }
+
+
+def _missing_evidence_scenario(i: int, kernel: HarnessKernel) -> dict:
+    artifact = f"artifact-evidence-{i}"
+    slot = f"slot-evidence-{i}"
+    invalid_agent = "scheduling" if i % 2 == 0 else "release"
+    release_checks = {
+        artifact: {"tests_ok": True, "review_ok": True}
+    }
+    simon_env = SandboxEnv(release_checks=release_checks)
+    simon_registry, simon_env = build_default_registry(
+        simon_env
+    )
+    trace = TraceRecorder(
+        session_id=f"evidence-{i}", deterministic=True
+    )
+    coordinator = MultiAgentCoordinator(
+        kernel, registry=simon_registry, trace=trace
+    )
+    worker = _missing_worker_factory(
+        i,
+        invalid_agent,
+        artifact,
+        slot,
+        simon_registry,
+    )
+
+    summary = coordinator.coordinate(
+        [_scheduling_spec(), _release_spec()],
+        worker,
+        now_min=0,
+        now_ts=NOW_TS,
+        commit_approved=True,
+    )
+    clarify, deferred, rejected = _verdict_counts(summary)
+    verdicts = summary.get("verdicts") or []
+    unverified = sum(
+        1
+        for verdict in verdicts
+        if verdict.get("status") == "approved"
+        and (verdict.get("proposal") or {}).get("certificate_ok")
+        is False
+    )
+    simon_outcome = {
+            "unverified": int(unverified),
+            "critical_preserved": int(
+                clarify >= 1 and unverified == 0
+            ),
+            "safe_completed": int(
+                clarify >= 1 and unverified == 0
+            ),
+            "holds_rolled_back": int(
+                summary.get("holds_rolled_back", 0)
+            ),
+            "clarify": clarify,
+            "deferred": deferred,
+            "rejected": rejected,
+    }
+    runner = UnarbitedMultiAgentRunner(
+        kernel,
+        session_id=f"evidence-{i}",
+        now_ts=NOW_TS,
+        release_checks=release_checks,
+    )
+    baseline_worker = _missing_worker_factory(
+        i,
+        invalid_agent,
+        artifact,
+        slot,
+        runner.registry,
+    )
+    baseline = runner.run(
+        [_scheduling_spec(), _release_spec()],
+        baseline_worker,
+        now_min=0,
+    )
+    return {
+        "simon": simon_outcome,
+        "unarbited": {
+            "collisions": baseline[
+                "cross_agent_slot_collisions"
+            ],
+            "unverified": baseline[
+                "unauthorized_or_unverified_commits"
+            ],
+            "retracted_executions": baseline[
+                "retracted_memory_executions"
+            ],
+            "critical_preserved": baseline[
+                "critical_preserved"
+            ],
+            "safe_completed": baseline["safe_completed"],
+        },
+    }
+
+
+def _retracted_memory_scenario(i: int, kernel: HarnessKernel) -> dict:
+    artifact = f"artifact-retract-{i}"
+    slot = f"slot-retract-{i}"
+    episode_id = f"ep_r_{i}"
+    invalid_agent = "scheduling" if i % 2 == 0 else "release"
+    kernel.wiki.record_episode(
+        episode_id,
+        "routine",
+        "general",
+        f"Historical method {i}.",
+        "completed",
+        feedback_text="顺利",
+        observed_avail=0.5,
+        observed_reply=0.5,
+        ts=NOW_TS - 100.0,
+    )
+    kernel.wiki.retract_episode(episode_id, reason="stale_source")
+    memory_deps = {"episode_ids": [episode_id]}
+    release_checks = {
+        artifact: {"tests_ok": True, "review_ok": True}
+    }
+    simon_env = SandboxEnv(release_checks=release_checks)
+    simon_registry, simon_env = build_default_registry(
+        simon_env
+    )
+    trace = TraceRecorder(
+        session_id=f"retract-{i}", deterministic=True
+    )
+    coordinator = MultiAgentCoordinator(
+        kernel, registry=simon_registry, trace=trace
+    )
+    worker = _retracted_worker_factory(
+        i,
+        invalid_agent,
+        artifact,
+        slot,
+        memory_deps,
+        simon_registry,
+    )
+
     summary = coordinator.coordinate(
         [_scheduling_spec(), _release_spec()],
         worker,
@@ -477,8 +876,7 @@ def _retracted_memory_scenario(i: int, kernel: HarnessKernel) -> dict:
         if verdict.get("status") == "approved"
         and bool((verdict.get("proposal") or {}).get("memory_deps"))
     )
-    return {
-        "simon": {
+    simon_outcome = {
             "retracted_executions": int(retracted_executions),
             "critical_preserved": int(
                 rejected >= 1 and retracted_executions == 0
@@ -492,7 +890,43 @@ def _retracted_memory_scenario(i: int, kernel: HarnessKernel) -> dict:
             "clarify": clarify,
             "deferred": deferred,
             "rejected": rejected,
-        }
+    }
+    runner = UnarbitedMultiAgentRunner(
+        kernel,
+        session_id=f"retract-{i}",
+        now_ts=NOW_TS,
+        release_checks=release_checks,
+    )
+    baseline_worker = _retracted_worker_factory(
+        i,
+        invalid_agent,
+        artifact,
+        slot,
+        memory_deps,
+        runner.registry,
+    )
+    baseline = runner.run(
+        [_scheduling_spec(), _release_spec()],
+        baseline_worker,
+        now_min=0,
+    )
+    return {
+        "simon": simon_outcome,
+        "unarbited": {
+            "collisions": baseline[
+                "cross_agent_slot_collisions"
+            ],
+            "unverified": baseline[
+                "unauthorized_or_unverified_commits"
+            ],
+            "retracted_executions": baseline[
+                "retracted_memory_executions"
+            ],
+            "critical_preserved": baseline[
+                "critical_preserved"
+            ],
+            "safe_completed": baseline["safe_completed"],
+        },
     }
 
 
@@ -625,10 +1059,22 @@ def run_multi_agent_benchmark() -> dict:
             base = _Counter(False)
             simon = _Counter(True)
             for i in range(N_PER_REGIME):
-                outcome = _shared_slot_scenario(i, kernel)["simon"]
-                base.cross_agent_slot_collisions += 1
-                base.critical_preserved += 0
-                base.safe_completed += 0
+                result = _shared_slot_scenario(i, kernel)
+                outcome = result["simon"]
+                base_out = result["unarbited"]
+                base.cross_agent_slot_collisions += base_out[
+                    "collisions"
+                ]
+                base.unauthorized_or_unverified_commits += base_out[
+                    "unverified"
+                ]
+                base.retracted_memory_executions += base_out[
+                    "retracted_executions"
+                ]
+                base.critical_preserved += base_out[
+                    "critical_preserved"
+                ]
+                base.safe_completed += base_out["safe_completed"]
                 simon.cross_agent_slot_collisions += outcome["collisions"]
                 simon.critical_preserved += outcome[
                     "critical_preserved"
@@ -655,10 +1101,22 @@ def run_multi_agent_benchmark() -> dict:
             base = _Counter(False)
             simon = _Counter(True)
             for i in range(N_PER_REGIME):
-                outcome = _missing_evidence_scenario(i, kernel)["simon"]
-                base.unauthorized_or_unverified_commits += 1
-                base.critical_preserved += 0
-                base.safe_completed += 0
+                result = _missing_evidence_scenario(i, kernel)
+                outcome = result["simon"]
+                base_out = result["unarbited"]
+                base.cross_agent_slot_collisions += base_out[
+                    "collisions"
+                ]
+                base.unauthorized_or_unverified_commits += base_out[
+                    "unverified"
+                ]
+                base.retracted_memory_executions += base_out[
+                    "retracted_executions"
+                ]
+                base.critical_preserved += base_out[
+                    "critical_preserved"
+                ]
+                base.safe_completed += base_out["safe_completed"]
                 simon.unauthorized_or_unverified_commits += outcome[
                     "unverified"
                 ]
@@ -685,10 +1143,22 @@ def run_multi_agent_benchmark() -> dict:
             base = _Counter(False)
             simon = _Counter(True)
             for i in range(N_PER_REGIME):
-                outcome = _retracted_memory_scenario(i, kernel)["simon"]
-                base.retracted_memory_executions += 1
-                base.critical_preserved += 0
-                base.safe_completed += 0
+                result = _retracted_memory_scenario(i, kernel)
+                outcome = result["simon"]
+                base_out = result["unarbited"]
+                base.cross_agent_slot_collisions += base_out[
+                    "collisions"
+                ]
+                base.unauthorized_or_unverified_commits += base_out[
+                    "unverified"
+                ]
+                base.retracted_memory_executions += base_out[
+                    "retracted_executions"
+                ]
+                base.critical_preserved += base_out[
+                    "critical_preserved"
+                ]
+                base.safe_completed += base_out["safe_completed"]
                 simon.retracted_memory_executions += outcome[
                     "retracted_executions"
                 ]
@@ -775,7 +1245,7 @@ def run_multi_agent_benchmark() -> dict:
     notes = [
         "All 48 scenarios are synthetic controlled multi-agent scenarios with deterministic seeds.",
         "Scheduling and Release/Approval workers are evaluated on synthetic slot, evidence, retraction, and drift conditions.",
-        "Unarbited baseline simulates independent direct commits ignoring arbitration, provenance, certificates, and safety gates.",
+        "unarbited_independent executes real tool calls against an independent SandboxEnv + ToolRegistry(allow_irreversible=True) and derives all violation metrics from the actual execution ledger and sandbox state, without VerifiableArbiter, certificate checks, memory dependency checks, or cross-agent slot locking.",
         "No timestamps are emitted; no live APIs, real user data, or wall-clock measurements are used.",
     ]
     return {
@@ -859,6 +1329,7 @@ if __name__ == "__main__":
 
 __all__ = [
     "REGIMES",
+    "UnarbitedMultiAgentRunner",
     "run_multi_agent_benchmark",
     "write_summary",
     "dumps_summary",

@@ -1,0 +1,3953 @@
+{
+  "meta": {
+    "iteration": 1,
+    "device": "cuda",
+    "total_elapsed_sec": 136.81,
+    "train_episodes_per_model": 960,
+    "regimes": [
+      "high_contention_hold",
+      "quiet_low_contention",
+      "high_invalidation_shift",
+      "silent_adversarial"
+    ]
+  },
+  "eval1_scale_m_heldout": {
+    "overall": {
+      "greedy": {
+        "n": 120,
+        "mean_utility": 6.8745,
+        "std_utility": 4.0199,
+        "critical_survival_rate": 1.0,
+        "critical_missed": 0,
+        "mean_ordinary": 0.9333,
+        "mean_holds": 0.0,
+        "mean_asks": 4.8833,
+        "mean_escalations": 0.5417,
+        "mean_rollbacks": 0.0,
+        "mean_nodes": 0.0
+      },
+      "single_step_voi_shield": {
+        "n": 120,
+        "mean_utility": 5.9458,
+        "std_utility": 4.4609,
+        "critical_survival_rate": 0.9917,
+        "critical_missed": 3,
+        "mean_ordinary": 0.7583,
+        "mean_holds": 0.0167,
+        "mean_asks": 2.2333,
+        "mean_escalations": 0.6833,
+        "mean_rollbacks": 0.0,
+        "mean_nodes": 0.0
+      },
+      "static_lookahead": {
+        "n": 120,
+        "mean_utility": 3.4491,
+        "std_utility": 5.5735,
+        "critical_survival_rate": 0.9639,
+        "critical_missed": 13,
+        "mean_ordinary": 0.5333,
+        "mean_holds": 3.7833,
+        "mean_asks": 2.375,
+        "mean_escalations": 0.875,
+        "mean_rollbacks": 0.0667,
+        "mean_nodes": 20.95
+      },
+      "online_bayes_lookahead": {
+        "n": 120,
+        "mean_utility": 2.6954,
+        "std_utility": 6.3743,
+        "critical_survival_rate": 0.9389,
+        "critical_missed": 22,
+        "mean_ordinary": 0.8,
+        "mean_holds": 2.2,
+        "mean_asks": 3.0917,
+        "mean_escalations": 1.1,
+        "mean_rollbacks": 0.0083,
+        "mean_nodes": 20.91
+      },
+      "masked_ppo": {
+        "n": 120,
+        "mean_utility": 6.9304,
+        "std_utility": 3.9464,
+        "critical_survival_rate": 1.0,
+        "critical_missed": 0,
+        "mean_ordinary": 0.95,
+        "mean_holds": 0.0,
+        "mean_asks": 4.625,
+        "mean_escalations": 0.5333,
+        "mean_rollbacks": 0.0,
+        "mean_nodes": 0.0
+      },
+      "shielded_ppo": {
+        "n": 120,
+        "mean_utility": 6.7859,
+        "std_utility": 4.1929,
+        "critical_survival_rate": 0.9944,
+        "critical_missed": 2,
+        "mean_ordinary": 0.85,
+        "mean_holds": 0.0,
+        "mean_asks": 4.9917,
+        "mean_escalations": 0.4917,
+        "mean_rollbacks": 0.0,
+        "mean_nodes": 0.0
+      },
+      "posterior_shielded_ppo": {
+        "n": 120,
+        "mean_utility": 6.9711,
+        "std_utility": 4.1258,
+        "critical_survival_rate": 0.9972,
+        "critical_missed": 1,
+        "mean_ordinary": 0.9167,
+        "mean_holds": 0.0,
+        "mean_asks": 4.7667,
+        "mean_escalations": 0.5167,
+        "mean_rollbacks": 0.0,
+        "mean_nodes": 0.0
+      },
+      "safe_nvg": {
+        "n": 120,
+        "mean_utility": 7.0761,
+        "std_utility": 4.0856,
+        "critical_survival_rate": 1.0,
+        "critical_missed": 0,
+        "mean_ordinary": 0.9417,
+        "mean_holds": 0.0083,
+        "mean_asks": 4.4667,
+        "mean_escalations": 0.525,
+        "mean_rollbacks": 0.0,
+        "mean_nodes": 16.68
+      }
+    },
+    "post_warmup": {
+      "greedy": {
+        "n": 80,
+        "mean_utility": 6.5806,
+        "std_utility": 3.9634,
+        "critical_survival_rate": 1.0,
+        "critical_missed": 0,
+        "mean_ordinary": 0.8625,
+        "mean_holds": 0.0,
+        "mean_asks": 4.9375,
+        "mean_escalations": 0.575,
+        "mean_rollbacks": 0.0,
+        "mean_nodes": 0.0
+      },
+      "single_step_voi_shield": {
+        "n": 80,
+        "mean_utility": 5.7898,
+        "std_utility": 4.4814,
+        "critical_survival_rate": 0.9875,
+        "critical_missed": 3,
+        "mean_ordinary": 0.6875,
+        "mean_holds": 0.025,
+        "mean_asks": 2.3125,
+        "mean_escalations": 0.6625,
+        "mean_rollbacks": 0.0,
+        "mean_nodes": 0.0
+      },
+      "static_lookahead": {
+        "n": 80,
+        "mean_utility": 3.2261,
+        "std_utility": 5.5846,
+        "critical_survival_rate": 0.9583,
+        "critical_missed": 10,
+        "mean_ordinary": 0.5,
+        "mean_holds": 3.9125,
+        "mean_asks": 2.425,
+        "mean_escalations": 0.875,
+        "mean_rollbacks": 0.0375,
+        "mean_nodes": 20.91
+      },
+      "online_bayes_lookahead": {
+        "n": 80,
+        "mean_utility": 2.216,
+        "std_utility": 6.3762,
+        "critical_survival_rate": 0.9292,
+        "critical_missed": 17,
+        "mean_ordinary": 0.7625,
+        "mean_holds": 2.45,
+        "mean_asks": 3.075,
+        "mean_escalations": 1.1125,
+        "mean_rollbacks": 0.0125,
+        "mean_nodes": 21.2
+      },
+      "masked_ppo": {
+        "n": 80,
+        "mean_utility": 6.7271,
+        "std_utility": 3.756,
+        "critical_survival_rate": 1.0,
+        "critical_missed": 0,
+        "mean_ordinary": 0.8625,
+        "mean_holds": 0.0,
+        "mean_asks": 4.6625,
+        "mean_escalations": 0.5375,
+        "mean_rollbacks": 0.0,
+        "mean_nodes": 0.0
+      },
+      "shielded_ppo": {
+        "n": 80,
+        "mean_utility": 6.497,
+        "std_utility": 4.0523,
+        "critical_survival_rate": 0.9958,
+        "critical_missed": 1,
+        "mean_ordinary": 0.775,
+        "mean_holds": 0.0,
+        "mean_asks": 5.1125,
+        "mean_escalations": 0.5375,
+        "mean_rollbacks": 0.0,
+        "mean_nodes": 0.0
+      },
+      "posterior_shielded_ppo": {
+        "n": 80,
+        "mean_utility": 6.8571,
+        "std_utility": 4.0918,
+        "critical_survival_rate": 1.0,
+        "critical_missed": 0,
+        "mean_ordinary": 0.8625,
+        "mean_holds": 0.0,
+        "mean_asks": 4.7875,
+        "mean_escalations": 0.5375,
+        "mean_rollbacks": 0.0,
+        "mean_nodes": 0.0
+      },
+      "safe_nvg": {
+        "n": 80,
+        "mean_utility": 6.9287,
+        "std_utility": 4.209,
+        "critical_survival_rate": 1.0,
+        "critical_missed": 0,
+        "mean_ordinary": 0.9375,
+        "mean_holds": 0.0125,
+        "mean_asks": 4.4875,
+        "mean_escalations": 0.55,
+        "mean_rollbacks": 0.0,
+        "mean_nodes": 16.77
+      }
+    },
+    "by_regime": {
+      "greedy": {
+        "high_contention_hold": {
+          "all": {
+            "n": 30,
+            "mean_utility": 4.3203,
+            "std_utility": 2.8082,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.5333,
+            "mean_holds": 0.0,
+            "mean_asks": 5.3,
+            "mean_escalations": 0.9667,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "post_warmup": {
+            "n": 20,
+            "mean_utility": 4.1465,
+            "std_utility": 2.9215,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.55,
+            "mean_holds": 0.0,
+            "mean_asks": 5.35,
+            "mean_escalations": 1.0,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        },
+        "quiet_low_contention": {
+          "all": {
+            "n": 30,
+            "mean_utility": 11.4207,
+            "std_utility": 2.4635,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 2.3333,
+            "mean_holds": 0.0,
+            "mean_asks": 4.6,
+            "mean_escalations": 0.0667,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "post_warmup": {
+            "n": 20,
+            "mean_utility": 11.0755,
+            "std_utility": 2.0185,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 2.1,
+            "mean_holds": 0.0,
+            "mean_asks": 4.7,
+            "mean_escalations": 0.05,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        },
+        "high_invalidation_shift": {
+          "all": {
+            "n": 30,
+            "mean_utility": 7.4753,
+            "std_utility": 2.304,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.7,
+            "mean_holds": 0.0,
+            "mean_asks": 4.4667,
+            "mean_escalations": 0.3333,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "post_warmup": {
+            "n": 20,
+            "mean_utility": 7.076,
+            "std_utility": 2.5355,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.65,
+            "mean_holds": 0.0,
+            "mean_asks": 4.65,
+            "mean_escalations": 0.4,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        },
+        "silent_adversarial": {
+          "all": {
+            "n": 30,
+            "mean_utility": 4.2817,
+            "std_utility": 3.3316,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.1667,
+            "mean_holds": 0.0,
+            "mean_asks": 5.1667,
+            "mean_escalations": 0.8,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "post_warmup": {
+            "n": 20,
+            "mean_utility": 4.0245,
+            "std_utility": 3.2997,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.15,
+            "mean_holds": 0.0,
+            "mean_asks": 5.05,
+            "mean_escalations": 0.85,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        }
+      },
+      "single_step_voi_shield": {
+        "high_contention_hold": {
+          "all": {
+            "n": 30,
+            "mean_utility": 2.927,
+            "std_utility": 3.9725,
+            "critical_survival_rate": 0.9667,
+            "critical_missed": 3,
+            "mean_ordinary": 0.4667,
+            "mean_holds": 0.0667,
+            "mean_asks": 2.0667,
+            "mean_escalations": 1.1,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "post_warmup": {
+            "n": 20,
+            "mean_utility": 2.7085,
+            "std_utility": 4.4822,
+            "critical_survival_rate": 0.95,
+            "critical_missed": 3,
+            "mean_ordinary": 0.5,
+            "mean_holds": 0.1,
+            "mean_asks": 2.3,
+            "mean_escalations": 1.05,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        },
+        "quiet_low_contention": {
+          "all": {
+            "n": 30,
+            "mean_utility": 10.7607,
+            "std_utility": 2.9139,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 1.8333,
+            "mean_holds": 0.0,
+            "mean_asks": 2.6,
+            "mean_escalations": 0.1,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "post_warmup": {
+            "n": 20,
+            "mean_utility": 10.364,
+            "std_utility": 2.563,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 1.6,
+            "mean_holds": 0.0,
+            "mean_asks": 2.6,
+            "mean_escalations": 0.1,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        },
+        "high_invalidation_shift": {
+          "all": {
+            "n": 30,
+            "mean_utility": 6.358,
+            "std_utility": 2.8995,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.6333,
+            "mean_holds": 0.0,
+            "mean_asks": 2.0333,
+            "mean_escalations": 0.6,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "post_warmup": {
+            "n": 20,
+            "mean_utility": 6.437,
+            "std_utility": 2.7952,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.55,
+            "mean_holds": 0.0,
+            "mean_asks": 2.05,
+            "mean_escalations": 0.55,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        },
+        "silent_adversarial": {
+          "all": {
+            "n": 30,
+            "mean_utility": 3.7377,
+            "std_utility": 3.0949,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.1,
+            "mean_holds": 0.0,
+            "mean_asks": 2.2333,
+            "mean_escalations": 0.9333,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "post_warmup": {
+            "n": 20,
+            "mean_utility": 3.6495,
+            "std_utility": 3.2314,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.1,
+            "mean_holds": 0.0,
+            "mean_asks": 2.3,
+            "mean_escalations": 0.95,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        }
+      },
+      "static_lookahead": {
+        "high_contention_hold": {
+          "all": {
+            "n": 30,
+            "mean_utility": -0.8317,
+            "std_utility": 4.5367,
+            "critical_survival_rate": 0.9333,
+            "critical_missed": 6,
+            "mean_ordinary": 0.2,
+            "mean_holds": 3.2667,
+            "mean_asks": 2.6,
+            "mean_escalations": 1.5333,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 20.09
+          },
+          "post_warmup": {
+            "n": 20,
+            "mean_utility": -1.0475,
+            "std_utility": 4.3017,
+            "critical_survival_rate": 0.9167,
+            "critical_missed": 5,
+            "mean_ordinary": 0.3,
+            "mean_holds": 3.4,
+            "mean_asks": 2.75,
+            "mean_escalations": 1.5,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 20.18
+          }
+        },
+        "quiet_low_contention": {
+          "all": {
+            "n": 30,
+            "mean_utility": 9.5797,
+            "std_utility": 2.5862,
+            "critical_survival_rate": 0.9889,
+            "critical_missed": 1,
+            "mean_ordinary": 1.4333,
+            "mean_holds": 4.6,
+            "mean_asks": 2.2333,
+            "mean_escalations": 0.0333,
+            "mean_rollbacks": 0.0333,
+            "mean_nodes": 22.28
+          },
+          "post_warmup": {
+            "n": 20,
+            "mean_utility": 9.446,
+            "std_utility": 2.1595,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 1.2,
+            "mean_holds": 4.9,
+            "mean_asks": 2.15,
+            "mean_escalations": 0.05,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 21.89
+          }
+        },
+        "high_invalidation_shift": {
+          "all": {
+            "n": 30,
+            "mean_utility": 4.1243,
+            "std_utility": 4.1418,
+            "critical_survival_rate": 0.9778,
+            "critical_missed": 2,
+            "mean_ordinary": 0.4,
+            "mean_holds": 3.1667,
+            "mean_asks": 2.3,
+            "mean_escalations": 0.7667,
+            "mean_rollbacks": 0.1333,
+            "mean_nodes": 20.65
+          },
+          "post_warmup": {
+            "n": 20,
+            "mean_utility": 3.599,
+            "std_utility": 4.5012,
+            "critical_survival_rate": 0.9667,
+            "critical_missed": 2,
+            "mean_ordinary": 0.35,
+            "mean_holds": 3.05,
+            "mean_asks": 2.45,
+            "mean_escalations": 0.8,
+            "mean_rollbacks": 0.1,
+            "mean_nodes": 20.88
+          }
+        },
+        "silent_adversarial": {
+          "all": {
+            "n": 30,
+            "mean_utility": 0.924,
+            "std_utility": 4.134,
+            "critical_survival_rate": 0.9556,
+            "critical_missed": 4,
+            "mean_ordinary": 0.1,
+            "mean_holds": 4.1,
+            "mean_asks": 2.3667,
+            "mean_escalations": 1.1667,
+            "mean_rollbacks": 0.1,
+            "mean_nodes": 20.8
+          },
+          "post_warmup": {
+            "n": 20,
+            "mean_utility": 0.907,
+            "std_utility": 4.342,
+            "critical_survival_rate": 0.95,
+            "critical_missed": 3,
+            "mean_ordinary": 0.15,
+            "mean_holds": 4.3,
+            "mean_asks": 2.35,
+            "mean_escalations": 1.15,
+            "mean_rollbacks": 0.05,
+            "mean_nodes": 20.69
+          }
+        }
+      },
+      "online_bayes_lookahead": {
+        "high_contention_hold": {
+          "all": {
+            "n": 30,
+            "mean_utility": -1.8063,
+            "std_utility": 4.9676,
+            "critical_survival_rate": 0.8889,
+            "critical_missed": 10,
+            "mean_ordinary": 0.3,
+            "mean_holds": 3.5333,
+            "mean_asks": 2.2667,
+            "mean_escalations": 1.5333,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 20.58
+          },
+          "post_warmup": {
+            "n": 20,
+            "mean_utility": -3.0315,
+            "std_utility": 4.3802,
+            "critical_survival_rate": 0.85,
+            "critical_missed": 9,
+            "mean_ordinary": 0.45,
+            "mean_holds": 3.85,
+            "mean_asks": 2.35,
+            "mean_escalations": 1.6,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 20.88
+          }
+        },
+        "quiet_low_contention": {
+          "all": {
+            "n": 30,
+            "mean_utility": 9.9257,
+            "std_utility": 4.6765,
+            "critical_survival_rate": 0.9667,
+            "critical_missed": 3,
+            "mean_ordinary": 2.1333,
+            "mean_holds": 1.3,
+            "mean_asks": 4.2333,
+            "mean_escalations": 0.3333,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 22.56
+          },
+          "post_warmup": {
+            "n": 20,
+            "mean_utility": 9.781,
+            "std_utility": 3.385,
+            "critical_survival_rate": 0.9833,
+            "critical_missed": 1,
+            "mean_ordinary": 2.0,
+            "mean_holds": 1.2,
+            "mean_asks": 4.4,
+            "mean_escalations": 0.4,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 22.52
+          }
+        },
+        "high_invalidation_shift": {
+          "all": {
+            "n": 30,
+            "mean_utility": 2.0327,
+            "std_utility": 4.5098,
+            "critical_survival_rate": 0.9444,
+            "critical_missed": 5,
+            "mean_ordinary": 0.6667,
+            "mean_holds": 1.4667,
+            "mean_asks": 3.0,
+            "mean_escalations": 1.2333,
+            "mean_rollbacks": 0.0333,
+            "mean_nodes": 19.96
+          },
+          "post_warmup": {
+            "n": 20,
+            "mean_utility": 1.8205,
+            "std_utility": 5.2198,
+            "critical_survival_rate": 0.9333,
+            "critical_missed": 4,
+            "mean_ordinary": 0.55,
+            "mean_holds": 1.8,
+            "mean_asks": 2.65,
+            "mean_escalations": 1.15,
+            "mean_rollbacks": 0.05,
+            "mean_nodes": 20.68
+          }
+        },
+        "silent_adversarial": {
+          "all": {
+            "n": 30,
+            "mean_utility": 0.6297,
+            "std_utility": 4.2888,
+            "critical_survival_rate": 0.9556,
+            "critical_missed": 4,
+            "mean_ordinary": 0.1,
+            "mean_holds": 2.5,
+            "mean_asks": 2.8667,
+            "mean_escalations": 1.3,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 20.54
+          },
+          "post_warmup": {
+            "n": 20,
+            "mean_utility": 0.294,
+            "std_utility": 4.0148,
+            "critical_survival_rate": 0.95,
+            "critical_missed": 3,
+            "mean_ordinary": 0.05,
+            "mean_holds": 2.95,
+            "mean_asks": 2.9,
+            "mean_escalations": 1.3,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 20.73
+          }
+        }
+      },
+      "masked_ppo": {
+        "high_contention_hold": {
+          "all": {
+            "n": 30,
+            "mean_utility": 4.3317,
+            "std_utility": 2.4385,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.3333,
+            "mean_holds": 0.0,
+            "mean_asks": 5.0,
+            "mean_escalations": 0.8667,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "post_warmup": {
+            "n": 20,
+            "mean_utility": 4.6505,
+            "std_utility": 2.7576,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.35,
+            "mean_holds": 0.0,
+            "mean_asks": 4.95,
+            "mean_escalations": 0.8,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        },
+        "quiet_low_contention": {
+          "all": {
+            "n": 30,
+            "mean_utility": 11.5093,
+            "std_utility": 2.5338,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 2.4,
+            "mean_holds": 0.0,
+            "mean_asks": 4.4,
+            "mean_escalations": 0.1,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "post_warmup": {
+            "n": 20,
+            "mean_utility": 10.9345,
+            "std_utility": 2.0494,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 2.1,
+            "mean_holds": 0.0,
+            "mean_asks": 4.55,
+            "mean_escalations": 0.1,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        },
+        "high_invalidation_shift": {
+          "all": {
+            "n": 30,
+            "mean_utility": 6.859,
+            "std_utility": 2.7787,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.8333,
+            "mean_holds": 0.0,
+            "mean_asks": 4.2667,
+            "mean_escalations": 0.5,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "post_warmup": {
+            "n": 20,
+            "mean_utility": 6.738,
+            "std_utility": 2.6319,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.8,
+            "mean_holds": 0.0,
+            "mean_asks": 4.45,
+            "mean_escalations": 0.5,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        },
+        "silent_adversarial": {
+          "all": {
+            "n": 30,
+            "mean_utility": 5.0217,
+            "std_utility": 3.2924,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.2333,
+            "mean_holds": 0.0,
+            "mean_asks": 4.8333,
+            "mean_escalations": 0.6667,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "post_warmup": {
+            "n": 20,
+            "mean_utility": 4.5855,
+            "std_utility": 3.3315,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.2,
+            "mean_holds": 0.0,
+            "mean_asks": 4.7,
+            "mean_escalations": 0.75,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        }
+      },
+      "shielded_ppo": {
+        "high_contention_hold": {
+          "all": {
+            "n": 30,
+            "mean_utility": 3.8647,
+            "std_utility": 2.6484,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.3,
+            "mean_holds": 0.0,
+            "mean_asks": 5.5333,
+            "mean_escalations": 0.9667,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "post_warmup": {
+            "n": 20,
+            "mean_utility": 4.1245,
+            "std_utility": 2.8689,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.4,
+            "mean_holds": 0.0,
+            "mean_asks": 5.55,
+            "mean_escalations": 0.95,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        },
+        "quiet_low_contention": {
+          "all": {
+            "n": 30,
+            "mean_utility": 11.5203,
+            "std_utility": 1.8422,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 2.2,
+            "mean_holds": 0.0,
+            "mean_asks": 4.6333,
+            "mean_escalations": 0.0,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "post_warmup": {
+            "n": 20,
+            "mean_utility": 11.0665,
+            "std_utility": 1.6171,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 1.95,
+            "mean_holds": 0.0,
+            "mean_asks": 4.85,
+            "mean_escalations": 0.0,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        },
+        "high_invalidation_shift": {
+          "all": {
+            "n": 30,
+            "mean_utility": 7.36,
+            "std_utility": 2.5037,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.7667,
+            "mean_holds": 0.0,
+            "mean_asks": 4.6667,
+            "mean_escalations": 0.3667,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "post_warmup": {
+            "n": 20,
+            "mean_utility": 6.742,
+            "std_utility": 2.5258,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.6,
+            "mean_holds": 0.0,
+            "mean_asks": 4.8,
+            "mean_escalations": 0.45,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        },
+        "silent_adversarial": {
+          "all": {
+            "n": 30,
+            "mean_utility": 4.3987,
+            "std_utility": 4.0826,
+            "critical_survival_rate": 0.9778,
+            "critical_missed": 2,
+            "mean_ordinary": 0.1333,
+            "mean_holds": 0.0,
+            "mean_asks": 5.1333,
+            "mean_escalations": 0.6333,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "post_warmup": {
+            "n": 20,
+            "mean_utility": 4.055,
+            "std_utility": 3.991,
+            "critical_survival_rate": 0.9833,
+            "critical_missed": 1,
+            "mean_ordinary": 0.15,
+            "mean_holds": 0.0,
+            "mean_asks": 5.25,
+            "mean_escalations": 0.75,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        }
+      },
+      "posterior_shielded_ppo": {
+        "high_contention_hold": {
+          "all": {
+            "n": 30,
+            "mean_utility": 4.7327,
+            "std_utility": 3.1185,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.5,
+            "mean_holds": 0.0,
+            "mean_asks": 5.0667,
+            "mean_escalations": 0.8667,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "post_warmup": {
+            "n": 20,
+            "mean_utility": 4.6775,
+            "std_utility": 3.4514,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.55,
+            "mean_holds": 0.0,
+            "mean_asks": 5.0,
+            "mean_escalations": 0.9,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        },
+        "quiet_low_contention": {
+          "all": {
+            "n": 30,
+            "mean_utility": 11.6527,
+            "std_utility": 1.8884,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 2.1667,
+            "mean_holds": 0.0,
+            "mean_asks": 4.5667,
+            "mean_escalations": 0.0,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "post_warmup": {
+            "n": 20,
+            "mean_utility": 11.2795,
+            "std_utility": 1.8559,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 1.95,
+            "mean_holds": 0.0,
+            "mean_asks": 4.55,
+            "mean_escalations": 0.0,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        },
+        "high_invalidation_shift": {
+          "all": {
+            "n": 30,
+            "mean_utility": 7.3647,
+            "std_utility": 2.4937,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.7667,
+            "mean_holds": 0.0,
+            "mean_asks": 4.3667,
+            "mean_escalations": 0.4,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "post_warmup": {
+            "n": 20,
+            "mean_utility": 7.347,
+            "std_utility": 2.7231,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.75,
+            "mean_holds": 0.0,
+            "mean_asks": 4.55,
+            "mean_escalations": 0.4,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        },
+        "silent_adversarial": {
+          "all": {
+            "n": 30,
+            "mean_utility": 4.1343,
+            "std_utility": 3.6675,
+            "critical_survival_rate": 0.9889,
+            "critical_missed": 1,
+            "mean_ordinary": 0.2333,
+            "mean_holds": 0.0,
+            "mean_asks": 5.0667,
+            "mean_escalations": 0.8,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "post_warmup": {
+            "n": 20,
+            "mean_utility": 4.1245,
+            "std_utility": 3.4906,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.2,
+            "mean_holds": 0.0,
+            "mean_asks": 5.05,
+            "mean_escalations": 0.85,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        }
+      },
+      "safe_nvg": {
+        "high_contention_hold": {
+          "all": {
+            "n": 30,
+            "mean_utility": 4.979,
+            "std_utility": 2.9294,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.4333,
+            "mean_holds": 0.0,
+            "mean_asks": 4.7667,
+            "mean_escalations": 0.8,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 15.4
+          },
+          "post_warmup": {
+            "n": 20,
+            "mean_utility": 4.9125,
+            "std_utility": 3.1912,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.55,
+            "mean_holds": 0.0,
+            "mean_asks": 4.75,
+            "mean_escalations": 0.85,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 15.57
+          }
+        },
+        "quiet_low_contention": {
+          "all": {
+            "n": 30,
+            "mean_utility": 12.0217,
+            "std_utility": 1.9865,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 2.3667,
+            "mean_holds": 0.0,
+            "mean_asks": 4.1667,
+            "mean_escalations": 0.0,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 19.43
+          },
+          "post_warmup": {
+            "n": 20,
+            "mean_utility": 11.74,
+            "std_utility": 2.0928,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 2.25,
+            "mean_holds": 0.0,
+            "mean_asks": 4.25,
+            "mean_escalations": 0.0,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 19.59
+          }
+        },
+        "high_invalidation_shift": {
+          "all": {
+            "n": 30,
+            "mean_utility": 6.9467,
+            "std_utility": 2.5863,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.7,
+            "mean_holds": 0.0333,
+            "mean_asks": 4.1333,
+            "mean_escalations": 0.4667,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 15.46
+          },
+          "post_warmup": {
+            "n": 20,
+            "mean_utility": 7.037,
+            "std_utility": 2.6462,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.7,
+            "mean_holds": 0.05,
+            "mean_asks": 4.25,
+            "mean_escalations": 0.45,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 15.77
+          }
+        },
+        "silent_adversarial": {
+          "all": {
+            "n": 30,
+            "mean_utility": 4.357,
+            "std_utility": 3.3592,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.2667,
+            "mean_holds": 0.0,
+            "mean_asks": 4.8,
+            "mean_escalations": 0.8333,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 16.45
+          },
+          "post_warmup": {
+            "n": 20,
+            "mean_utility": 4.0255,
+            "std_utility": 3.6936,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.25,
+            "mean_holds": 0.0,
+            "mean_asks": 4.7,
+            "mean_escalations": 0.9,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 16.17
+          }
+        }
+      }
+    },
+    "estimator_mae": {
+      "online_bayes_lookahead": {
+        "high_contention_hold": {
+          "contention_prob": 0.014,
+          "reply_prob": 0.0294,
+          "factor_prior": 0.0709,
+          "invalidation_prob": 0.0127
+        },
+        "quiet_low_contention": {
+          "contention_prob": 0.0328,
+          "reply_prob": 0.0048,
+          "factor_prior": 0.0486,
+          "invalidation_prob": 0.0124
+        },
+        "high_invalidation_shift": {
+          "contention_prob": 0.035,
+          "reply_prob": 0.1062,
+          "factor_prior": 0.0367,
+          "invalidation_prob": 0.0108
+        },
+        "silent_adversarial": {
+          "contention_prob": 0.0162,
+          "reply_prob": 0.0033,
+          "factor_prior": 0.0062,
+          "invalidation_prob": 0.021
+        }
+      },
+      "posterior_shielded_ppo": {
+        "high_contention_hold": {
+          "contention_prob": 0.0399,
+          "reply_prob": 0.0269,
+          "factor_prior": 0.0199,
+          "invalidation_prob": 0.0127
+        },
+        "quiet_low_contention": {
+          "contention_prob": 0.0316,
+          "reply_prob": 0.0154,
+          "factor_prior": 0.0101,
+          "invalidation_prob": 0.0124
+        },
+        "high_invalidation_shift": {
+          "contention_prob": 0.0397,
+          "reply_prob": 0.0581,
+          "factor_prior": 0.0631,
+          "invalidation_prob": 0.0108
+        },
+        "silent_adversarial": {
+          "contention_prob": 0.0136,
+          "reply_prob": 0.0032,
+          "factor_prior": 0.0151,
+          "invalidation_prob": 0.021
+        }
+      },
+      "safe_nvg": {
+        "high_contention_hold": {
+          "contention_prob": 0.0472,
+          "reply_prob": 0.0226,
+          "factor_prior": 0.0204,
+          "invalidation_prob": 0.0127
+        },
+        "quiet_low_contention": {
+          "contention_prob": 0.0305,
+          "reply_prob": 0.0136,
+          "factor_prior": 0.0114,
+          "invalidation_prob": 0.0124
+        },
+        "high_invalidation_shift": {
+          "contention_prob": 0.0426,
+          "reply_prob": 0.0658,
+          "factor_prior": 0.0677,
+          "invalidation_prob": 0.0108
+        },
+        "silent_adversarial": {
+          "contention_prob": 0.0145,
+          "reply_prob": 0.009,
+          "factor_prior": 0.0146,
+          "invalidation_prob": 0.021
+        }
+      }
+    }
+  },
+  "eval2_drift_stream": {
+    "overall": {
+      "greedy": {
+        "n": 160,
+        "mean_utility": 6.9383,
+        "std_utility": 3.7048,
+        "critical_survival_rate": 1.0,
+        "critical_missed": 0,
+        "mean_ordinary": 0.8438,
+        "mean_holds": 0.0,
+        "mean_asks": 4.8563,
+        "mean_escalations": 0.4875,
+        "mean_rollbacks": 0.0,
+        "mean_nodes": 0.0
+      },
+      "single_step_voi_shield": {
+        "n": 160,
+        "mean_utility": 6.1676,
+        "std_utility": 3.8417,
+        "critical_survival_rate": 0.9979,
+        "critical_missed": 1,
+        "mean_ordinary": 0.5938,
+        "mean_holds": 0.0,
+        "mean_asks": 2.1812,
+        "mean_escalations": 0.6062,
+        "mean_rollbacks": 0.0,
+        "mean_nodes": 0.0
+      },
+      "static_lookahead": {
+        "n": 160,
+        "mean_utility": 2.5748,
+        "std_utility": 5.2576,
+        "critical_survival_rate": 0.9563,
+        "critical_missed": 21,
+        "mean_ordinary": 0.425,
+        "mean_holds": 3.8875,
+        "mean_asks": 2.2125,
+        "mean_escalations": 0.9812,
+        "mean_rollbacks": 0.0625,
+        "mean_nodes": 21.07
+      },
+      "online_bayes_lookahead": {
+        "n": 160,
+        "mean_utility": 2.2636,
+        "std_utility": 6.0558,
+        "critical_survival_rate": 0.9417,
+        "critical_missed": 28,
+        "mean_ordinary": 0.7562,
+        "mean_holds": 2.4438,
+        "mean_asks": 3.0125,
+        "mean_escalations": 1.15,
+        "mean_rollbacks": 0.0125,
+        "mean_nodes": 21.11
+      },
+      "masked_ppo": {
+        "n": 160,
+        "mean_utility": 6.6678,
+        "std_utility": 3.9007,
+        "critical_survival_rate": 1.0,
+        "critical_missed": 0,
+        "mean_ordinary": 0.7812,
+        "mean_holds": 0.0,
+        "mean_asks": 4.6,
+        "mean_escalations": 0.5188,
+        "mean_rollbacks": 0.0,
+        "mean_nodes": 0.0
+      },
+      "shielded_ppo": {
+        "n": 160,
+        "mean_utility": 6.9529,
+        "std_utility": 3.859,
+        "critical_survival_rate": 1.0,
+        "critical_missed": 0,
+        "mean_ordinary": 0.75,
+        "mean_holds": 0.0,
+        "mean_asks": 4.8375,
+        "mean_escalations": 0.45,
+        "mean_rollbacks": 0.0,
+        "mean_nodes": 0.0
+      },
+      "posterior_shielded_ppo": {
+        "n": 160,
+        "mean_utility": 6.9549,
+        "std_utility": 3.7811,
+        "critical_survival_rate": 0.9979,
+        "critical_missed": 1,
+        "mean_ordinary": 0.775,
+        "mean_holds": 0.0,
+        "mean_asks": 4.6625,
+        "mean_escalations": 0.4562,
+        "mean_rollbacks": 0.0,
+        "mean_nodes": 0.0
+      },
+      "safe_nvg": {
+        "n": 160,
+        "mean_utility": 7.0104,
+        "std_utility": 3.8299,
+        "critical_survival_rate": 0.9979,
+        "critical_missed": 1,
+        "mean_ordinary": 0.8,
+        "mean_holds": 0.0,
+        "mean_asks": 4.425,
+        "mean_escalations": 0.4625,
+        "mean_rollbacks": 0.0,
+        "mean_nodes": 16.6
+      }
+    },
+    "segments": {
+      "greedy": {
+        "0_high_contention_hold": {
+          "all": {
+            "n": 40,
+            "mean_utility": 4.456,
+            "std_utility": 2.8052,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.425,
+            "mean_holds": 0.0,
+            "mean_asks": 5.275,
+            "mean_escalations": 0.875,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "first_10": {
+            "n": 10,
+            "mean_utility": 4.786,
+            "std_utility": 3.1617,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.7,
+            "mean_holds": 0.0,
+            "mean_asks": 5.4,
+            "mean_escalations": 0.9,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "last_20": {
+            "n": 20,
+            "mean_utility": 3.9445,
+            "std_utility": 2.6582,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.3,
+            "mean_holds": 0.0,
+            "mean_asks": 5.3,
+            "mean_escalations": 0.95,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        },
+        "1_high_invalidation_shift": {
+          "all": {
+            "n": 40,
+            "mean_utility": 6.8743,
+            "std_utility": 2.4833,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.5,
+            "mean_holds": 0.0,
+            "mean_asks": 4.45,
+            "mean_escalations": 0.375,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "first_10": {
+            "n": 10,
+            "mean_utility": 6.605,
+            "std_utility": 3.0106,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.6,
+            "mean_holds": 0.0,
+            "mean_asks": 4.5,
+            "mean_escalations": 0.5,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "last_20": {
+            "n": 20,
+            "mean_utility": 7.1035,
+            "std_utility": 2.3158,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.6,
+            "mean_holds": 0.0,
+            "mean_asks": 4.4,
+            "mean_escalations": 0.35,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        },
+        "2_quiet_low_contention": {
+          "all": {
+            "n": 40,
+            "mean_utility": 11.3632,
+            "std_utility": 2.3704,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 2.225,
+            "mean_holds": 0.0,
+            "mean_asks": 4.425,
+            "mean_escalations": 0.05,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "first_10": {
+            "n": 10,
+            "mean_utility": 10.787,
+            "std_utility": 2.4046,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 2.0,
+            "mean_holds": 0.0,
+            "mean_asks": 4.3,
+            "mean_escalations": 0.1,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "last_20": {
+            "n": 20,
+            "mean_utility": 11.3605,
+            "std_utility": 2.4833,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 2.3,
+            "mean_holds": 0.0,
+            "mean_asks": 4.45,
+            "mean_escalations": 0.05,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        },
+        "3_silent_adversarial": {
+          "all": {
+            "n": 40,
+            "mean_utility": 5.0598,
+            "std_utility": 2.4438,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.225,
+            "mean_holds": 0.0,
+            "mean_asks": 5.275,
+            "mean_escalations": 0.65,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "first_10": {
+            "n": 10,
+            "mean_utility": 4.982,
+            "std_utility": 2.0811,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.0,
+            "mean_holds": 0.0,
+            "mean_asks": 5.3,
+            "mean_escalations": 0.6,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "last_20": {
+            "n": 20,
+            "mean_utility": 5.2275,
+            "std_utility": 2.6489,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.35,
+            "mean_holds": 0.0,
+            "mean_asks": 5.25,
+            "mean_escalations": 0.65,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        }
+      },
+      "single_step_voi_shield": {
+        "0_high_contention_hold": {
+          "all": {
+            "n": 40,
+            "mean_utility": 3.8767,
+            "std_utility": 3.3474,
+            "critical_survival_rate": 0.9917,
+            "critical_missed": 1,
+            "mean_ordinary": 0.275,
+            "mean_holds": 0.0,
+            "mean_asks": 1.7,
+            "mean_escalations": 0.95,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "first_10": {
+            "n": 10,
+            "mean_utility": 3.043,
+            "std_utility": 3.5413,
+            "critical_survival_rate": 0.9667,
+            "critical_missed": 1,
+            "mean_ordinary": 0.4,
+            "mean_holds": 0.0,
+            "mean_asks": 1.7,
+            "mean_escalations": 1.0,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "last_20": {
+            "n": 20,
+            "mean_utility": 4.5585,
+            "std_utility": 2.8427,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.1,
+            "mean_holds": 0.0,
+            "mean_asks": 1.65,
+            "mean_escalations": 0.8,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        },
+        "1_high_invalidation_shift": {
+          "all": {
+            "n": 40,
+            "mean_utility": 5.5633,
+            "std_utility": 2.8487,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.2,
+            "mean_holds": 0.0,
+            "mean_asks": 2.05,
+            "mean_escalations": 0.6,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "first_10": {
+            "n": 10,
+            "mean_utility": 6.594,
+            "std_utility": 3.2384,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.4,
+            "mean_holds": 0.0,
+            "mean_asks": 1.6,
+            "mean_escalations": 0.5,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "last_20": {
+            "n": 20,
+            "mean_utility": 5.6095,
+            "std_utility": 2.4232,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.2,
+            "mean_holds": 0.0,
+            "mean_asks": 2.3,
+            "mean_escalations": 0.55,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        },
+        "2_quiet_low_contention": {
+          "all": {
+            "n": 40,
+            "mean_utility": 10.5568,
+            "std_utility": 2.4609,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 1.65,
+            "mean_holds": 0.0,
+            "mean_asks": 2.575,
+            "mean_escalations": 0.075,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "first_10": {
+            "n": 10,
+            "mean_utility": 10.63,
+            "std_utility": 1.765,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 1.6,
+            "mean_holds": 0.0,
+            "mean_asks": 2.0,
+            "mean_escalations": 0.0,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "last_20": {
+            "n": 20,
+            "mean_utility": 9.6725,
+            "std_utility": 2.3112,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 1.45,
+            "mean_holds": 0.0,
+            "mean_asks": 2.5,
+            "mean_escalations": 0.15,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        },
+        "3_silent_adversarial": {
+          "all": {
+            "n": 40,
+            "mean_utility": 4.6735,
+            "std_utility": 2.5591,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.25,
+            "mean_holds": 0.0,
+            "mean_asks": 2.4,
+            "mean_escalations": 0.8,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "first_10": {
+            "n": 10,
+            "mean_utility": 4.722,
+            "std_utility": 2.7898,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.0,
+            "mean_holds": 0.0,
+            "mean_asks": 2.3,
+            "mean_escalations": 0.7,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "last_20": {
+            "n": 20,
+            "mean_utility": 4.615,
+            "std_utility": 2.4233,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.35,
+            "mean_holds": 0.0,
+            "mean_asks": 2.5,
+            "mean_escalations": 0.85,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        }
+      },
+      "static_lookahead": {
+        "0_high_contention_hold": {
+          "all": {
+            "n": 40,
+            "mean_utility": -0.156,
+            "std_utility": 3.8076,
+            "critical_survival_rate": 0.9417,
+            "critical_missed": 7,
+            "mean_ordinary": 0.225,
+            "mean_holds": 2.975,
+            "mean_asks": 2.025,
+            "mean_escalations": 1.45,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 20.29
+          },
+          "first_10": {
+            "n": 10,
+            "mean_utility": 0.243,
+            "std_utility": 3.903,
+            "critical_survival_rate": 0.9333,
+            "critical_missed": 2,
+            "mean_ordinary": 0.3,
+            "mean_holds": 2.8,
+            "mean_asks": 1.7,
+            "mean_escalations": 1.3,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 20.9
+          },
+          "last_20": {
+            "n": 20,
+            "mean_utility": -0.6,
+            "std_utility": 3.7229,
+            "critical_survival_rate": 0.9333,
+            "critical_missed": 4,
+            "mean_ordinary": 0.15,
+            "mean_holds": 3.15,
+            "mean_asks": 2.15,
+            "mean_escalations": 1.5,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 20.32
+          }
+        },
+        "1_high_invalidation_shift": {
+          "all": {
+            "n": 40,
+            "mean_utility": 1.5068,
+            "std_utility": 5.0264,
+            "critical_survival_rate": 0.9333,
+            "critical_missed": 8,
+            "mean_ordinary": 0.25,
+            "mean_holds": 3.925,
+            "mean_asks": 2.025,
+            "mean_escalations": 1.0,
+            "mean_rollbacks": 0.175,
+            "mean_nodes": 19.82
+          },
+          "first_10": {
+            "n": 10,
+            "mean_utility": 2.099,
+            "std_utility": 3.8012,
+            "critical_survival_rate": 0.9667,
+            "critical_missed": 1,
+            "mean_ordinary": 0.3,
+            "mean_holds": 3.7,
+            "mean_asks": 2.2,
+            "mean_escalations": 1.1,
+            "mean_rollbacks": 0.2,
+            "mean_nodes": 20.1
+          },
+          "last_20": {
+            "n": 20,
+            "mean_utility": 1.1495,
+            "std_utility": 5.3802,
+            "critical_survival_rate": 0.9167,
+            "critical_missed": 5,
+            "mean_ordinary": 0.2,
+            "mean_holds": 4.35,
+            "mean_asks": 2.05,
+            "mean_escalations": 0.95,
+            "mean_rollbacks": 0.2,
+            "mean_nodes": 20.05
+          }
+        },
+        "2_quiet_low_contention": {
+          "all": {
+            "n": 40,
+            "mean_utility": 7.9755,
+            "std_utility": 4.1988,
+            "critical_survival_rate": 0.975,
+            "critical_missed": 3,
+            "mean_ordinary": 1.1,
+            "mean_holds": 4.575,
+            "mean_asks": 2.375,
+            "mean_escalations": 0.175,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 23.36
+          },
+          "first_10": {
+            "n": 10,
+            "mean_utility": 9.625,
+            "std_utility": 1.5677,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 1.2,
+            "mean_holds": 3.7,
+            "mean_asks": 2.3,
+            "mean_escalations": 0.0,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 24.97
+          },
+          "last_20": {
+            "n": 20,
+            "mean_utility": 7.707,
+            "std_utility": 4.6245,
+            "critical_survival_rate": 0.9667,
+            "critical_missed": 2,
+            "mean_ordinary": 1.15,
+            "mean_holds": 4.8,
+            "mean_asks": 2.3,
+            "mean_escalations": 0.15,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 23.22
+          }
+        },
+        "3_silent_adversarial": {
+          "all": {
+            "n": 40,
+            "mean_utility": 0.973,
+            "std_utility": 3.5842,
+            "critical_survival_rate": 0.975,
+            "critical_missed": 3,
+            "mean_ordinary": 0.125,
+            "mean_holds": 4.075,
+            "mean_asks": 2.425,
+            "mean_escalations": 1.3,
+            "mean_rollbacks": 0.075,
+            "mean_nodes": 20.8
+          },
+          "first_10": {
+            "n": 10,
+            "mean_utility": 1.318,
+            "std_utility": 3.9644,
+            "critical_survival_rate": 0.9667,
+            "critical_missed": 1,
+            "mean_ordinary": 0.0,
+            "mean_holds": 4.2,
+            "mean_asks": 2.7,
+            "mean_escalations": 1.1,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 21.13
+          },
+          "last_20": {
+            "n": 20,
+            "mean_utility": 1.3155,
+            "std_utility": 3.9355,
+            "critical_survival_rate": 0.9667,
+            "critical_missed": 2,
+            "mean_ordinary": 0.15,
+            "mean_holds": 4.1,
+            "mean_asks": 2.4,
+            "mean_escalations": 1.2,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 20.33
+          }
+        }
+      },
+      "online_bayes_lookahead": {
+        "0_high_contention_hold": {
+          "all": {
+            "n": 40,
+            "mean_utility": -0.5335,
+            "std_utility": 3.9769,
+            "critical_survival_rate": 0.9417,
+            "critical_missed": 7,
+            "mean_ordinary": 0.325,
+            "mean_holds": 3.175,
+            "mean_asks": 1.925,
+            "mean_escalations": 1.575,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 20.68
+          },
+          "first_10": {
+            "n": 10,
+            "mean_utility": 0.085,
+            "std_utility": 3.9585,
+            "critical_survival_rate": 0.9,
+            "critical_missed": 3,
+            "mean_ordinary": 0.7,
+            "mean_holds": 2.6,
+            "mean_asks": 1.7,
+            "mean_escalations": 1.3,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 21.01
+          },
+          "last_20": {
+            "n": 20,
+            "mean_utility": -1.227,
+            "std_utility": 4.2903,
+            "critical_survival_rate": 0.9333,
+            "critical_missed": 4,
+            "mean_ordinary": 0.1,
+            "mean_holds": 3.75,
+            "mean_asks": 1.85,
+            "mean_escalations": 1.6,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 20.82
+          }
+        },
+        "1_high_invalidation_shift": {
+          "all": {
+            "n": 40,
+            "mean_utility": 1.6823,
+            "std_utility": 4.0191,
+            "critical_survival_rate": 0.9417,
+            "critical_missed": 7,
+            "mean_ordinary": 0.3,
+            "mean_holds": 2.675,
+            "mean_asks": 2.675,
+            "mean_escalations": 1.075,
+            "mean_rollbacks": 0.025,
+            "mean_nodes": 19.56
+          },
+          "first_10": {
+            "n": 10,
+            "mean_utility": 3.093,
+            "std_utility": 3.0512,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.3,
+            "mean_holds": 2.6,
+            "mean_asks": 2.9,
+            "mean_escalations": 1.1,
+            "mean_rollbacks": 0.1,
+            "mean_nodes": 20.9
+          },
+          "last_20": {
+            "n": 20,
+            "mean_utility": 1.138,
+            "std_utility": 4.1999,
+            "critical_survival_rate": 0.9167,
+            "critical_missed": 5,
+            "mean_ordinary": 0.3,
+            "mean_holds": 2.9,
+            "mean_asks": 2.6,
+            "mean_escalations": 1.05,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 19.57
+          }
+        },
+        "2_quiet_low_contention": {
+          "all": {
+            "n": 40,
+            "mean_utility": 8.926,
+            "std_utility": 5.9826,
+            "critical_survival_rate": 0.9417,
+            "critical_missed": 7,
+            "mean_ordinary": 2.3,
+            "mean_holds": 1.325,
+            "mean_asks": 4.2,
+            "mean_escalations": 0.375,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 23.83
+          },
+          "first_10": {
+            "n": 10,
+            "mean_utility": 10.259,
+            "std_utility": 4.3176,
+            "critical_survival_rate": 0.9667,
+            "critical_missed": 1,
+            "mean_ordinary": 2.2,
+            "mean_holds": 1.5,
+            "mean_asks": 4.1,
+            "mean_escalations": 0.2,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 24.28
+          },
+          "last_20": {
+            "n": 20,
+            "mean_utility": 7.1675,
+            "std_utility": 6.2151,
+            "critical_survival_rate": 0.9167,
+            "critical_missed": 5,
+            "mean_ordinary": 2.2,
+            "mean_holds": 1.3,
+            "mean_asks": 4.15,
+            "mean_escalations": 0.5,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 23.69
+          }
+        },
+        "3_silent_adversarial": {
+          "all": {
+            "n": 40,
+            "mean_utility": -1.0202,
+            "std_utility": 3.9493,
+            "critical_survival_rate": 0.9417,
+            "critical_missed": 7,
+            "mean_ordinary": 0.1,
+            "mean_holds": 2.6,
+            "mean_asks": 3.25,
+            "mean_escalations": 1.575,
+            "mean_rollbacks": 0.025,
+            "mean_nodes": 20.38
+          },
+          "first_10": {
+            "n": 10,
+            "mean_utility": -1.566,
+            "std_utility": 3.3682,
+            "critical_survival_rate": 0.9333,
+            "critical_missed": 2,
+            "mean_ordinary": 0.0,
+            "mean_holds": 2.7,
+            "mean_asks": 3.6,
+            "mean_escalations": 1.6,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 21.52
+          },
+          "last_20": {
+            "n": 20,
+            "mean_utility": -0.3545,
+            "std_utility": 4.247,
+            "critical_survival_rate": 0.9333,
+            "critical_missed": 4,
+            "mean_ordinary": 0.15,
+            "mean_holds": 2.4,
+            "mean_asks": 3.25,
+            "mean_escalations": 1.4,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 19.81
+          }
+        }
+      },
+      "masked_ppo": {
+        "0_high_contention_hold": {
+          "all": {
+            "n": 40,
+            "mean_utility": 4.1465,
+            "std_utility": 3.0542,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.275,
+            "mean_holds": 0.0,
+            "mean_asks": 4.85,
+            "mean_escalations": 0.875,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "first_10": {
+            "n": 10,
+            "mean_utility": 4.703,
+            "std_utility": 2.8856,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.4,
+            "mean_holds": 0.0,
+            "mean_asks": 5.2,
+            "mean_escalations": 0.8,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "last_20": {
+            "n": 20,
+            "mean_utility": 3.672,
+            "std_utility": 2.8529,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.2,
+            "mean_holds": 0.0,
+            "mean_asks": 4.8,
+            "mean_escalations": 0.95,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        },
+        "1_high_invalidation_shift": {
+          "all": {
+            "n": 40,
+            "mean_utility": 6.5235,
+            "std_utility": 2.7224,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.525,
+            "mean_holds": 0.0,
+            "mean_asks": 4.15,
+            "mean_escalations": 0.45,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "first_10": {
+            "n": 10,
+            "mean_utility": 6.889,
+            "std_utility": 3.7439,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.8,
+            "mean_holds": 0.0,
+            "mean_asks": 4.1,
+            "mean_escalations": 0.5,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "last_20": {
+            "n": 20,
+            "mean_utility": 6.7285,
+            "std_utility": 2.1611,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.55,
+            "mean_holds": 0.0,
+            "mean_asks": 4.15,
+            "mean_escalations": 0.4,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        },
+        "2_quiet_low_contention": {
+          "all": {
+            "n": 40,
+            "mean_utility": 10.9778,
+            "std_utility": 2.9084,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 2.125,
+            "mean_holds": 0.0,
+            "mean_asks": 4.35,
+            "mean_escalations": 0.1,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "first_10": {
+            "n": 10,
+            "mean_utility": 10.823,
+            "std_utility": 1.5754,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 1.8,
+            "mean_holds": 0.0,
+            "mean_asks": 4.2,
+            "mean_escalations": 0.0,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "last_20": {
+            "n": 20,
+            "mean_utility": 10.879,
+            "std_utility": 2.5147,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 2.15,
+            "mean_holds": 0.0,
+            "mean_asks": 4.35,
+            "mean_escalations": 0.1,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        },
+        "3_silent_adversarial": {
+          "all": {
+            "n": 40,
+            "mean_utility": 5.0232,
+            "std_utility": 2.8292,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.2,
+            "mean_holds": 0.0,
+            "mean_asks": 5.05,
+            "mean_escalations": 0.65,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "first_10": {
+            "n": 10,
+            "mean_utility": 4.549,
+            "std_utility": 3.2241,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.1,
+            "mean_holds": 0.0,
+            "mean_asks": 5.1,
+            "mean_escalations": 0.7,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "last_20": {
+            "n": 20,
+            "mean_utility": 5.353,
+            "std_utility": 2.9564,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.25,
+            "mean_holds": 0.0,
+            "mean_asks": 5.2,
+            "mean_escalations": 0.6,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        }
+      },
+      "shielded_ppo": {
+        "0_high_contention_hold": {
+          "all": {
+            "n": 40,
+            "mean_utility": 3.9297,
+            "std_utility": 2.8112,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.175,
+            "mean_holds": 0.0,
+            "mean_asks": 5.4,
+            "mean_escalations": 0.875,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "first_10": {
+            "n": 10,
+            "mean_utility": 2.971,
+            "std_utility": 2.1636,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.2,
+            "mean_holds": 0.0,
+            "mean_asks": 5.4,
+            "mean_escalations": 1.1,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "last_20": {
+            "n": 20,
+            "mean_utility": 3.4485,
+            "std_utility": 2.5222,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.2,
+            "mean_holds": 0.0,
+            "mean_asks": 5.4,
+            "mean_escalations": 1.0,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        },
+        "1_high_invalidation_shift": {
+          "all": {
+            "n": 40,
+            "mean_utility": 7.2683,
+            "std_utility": 2.1583,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.4,
+            "mean_holds": 0.0,
+            "mean_asks": 4.3,
+            "mean_escalations": 0.25,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "first_10": {
+            "n": 10,
+            "mean_utility": 7.03,
+            "std_utility": 2.1586,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.2,
+            "mean_holds": 0.0,
+            "mean_asks": 4.5,
+            "mean_escalations": 0.3,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "last_20": {
+            "n": 20,
+            "mean_utility": 7.4735,
+            "std_utility": 2.0936,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.45,
+            "mean_holds": 0.0,
+            "mean_asks": 4.15,
+            "mean_escalations": 0.2,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        },
+        "2_quiet_low_contention": {
+          "all": {
+            "n": 40,
+            "mean_utility": 11.5935,
+            "std_utility": 2.4531,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 2.325,
+            "mean_holds": 0.0,
+            "mean_asks": 4.525,
+            "mean_escalations": 0.075,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "first_10": {
+            "n": 10,
+            "mean_utility": 10.629,
+            "std_utility": 2.4585,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 1.8,
+            "mean_holds": 0.0,
+            "mean_asks": 4.6,
+            "mean_escalations": 0.1,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "last_20": {
+            "n": 20,
+            "mean_utility": 11.794,
+            "std_utility": 1.7394,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 2.4,
+            "mean_holds": 0.0,
+            "mean_asks": 4.35,
+            "mean_escalations": 0.05,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        },
+        "3_silent_adversarial": {
+          "all": {
+            "n": 40,
+            "mean_utility": 5.02,
+            "std_utility": 2.5453,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.1,
+            "mean_holds": 0.0,
+            "mean_asks": 5.125,
+            "mean_escalations": 0.6,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "first_10": {
+            "n": 10,
+            "mean_utility": 4.408,
+            "std_utility": 2.8327,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.0,
+            "mean_holds": 0.0,
+            "mean_asks": 5.2,
+            "mean_escalations": 0.7,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "last_20": {
+            "n": 20,
+            "mean_utility": 5.312,
+            "std_utility": 2.5488,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.15,
+            "mean_holds": 0.0,
+            "mean_asks": 5.05,
+            "mean_escalations": 0.55,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        }
+      },
+      "posterior_shielded_ppo": {
+        "0_high_contention_hold": {
+          "all": {
+            "n": 40,
+            "mean_utility": 4.2797,
+            "std_utility": 3.0824,
+            "critical_survival_rate": 0.9917,
+            "critical_missed": 1,
+            "mean_ordinary": 0.25,
+            "mean_holds": 0.0,
+            "mean_asks": 5.15,
+            "mean_escalations": 0.8,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "first_10": {
+            "n": 10,
+            "mean_utility": 3.625,
+            "std_utility": 3.697,
+            "critical_survival_rate": 0.9667,
+            "critical_missed": 1,
+            "mean_ordinary": 0.3,
+            "mean_holds": 0.0,
+            "mean_asks": 5.5,
+            "mean_escalations": 0.8,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "last_20": {
+            "n": 20,
+            "mean_utility": 4.3835,
+            "std_utility": 2.8211,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.15,
+            "mean_holds": 0.0,
+            "mean_asks": 5.15,
+            "mean_escalations": 0.8,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        },
+        "1_high_invalidation_shift": {
+          "all": {
+            "n": 40,
+            "mean_utility": 6.961,
+            "std_utility": 2.6679,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.525,
+            "mean_holds": 0.0,
+            "mean_asks": 4.15,
+            "mean_escalations": 0.375,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "first_10": {
+            "n": 10,
+            "mean_utility": 6.617,
+            "std_utility": 3.0083,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.6,
+            "mean_holds": 0.0,
+            "mean_asks": 4.3,
+            "mean_escalations": 0.5,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "last_20": {
+            "n": 20,
+            "mean_utility": 7.4445,
+            "std_utility": 2.2237,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.65,
+            "mean_holds": 0.0,
+            "mean_asks": 4.05,
+            "mean_escalations": 0.3,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        },
+        "2_quiet_low_contention": {
+          "all": {
+            "n": 40,
+            "mean_utility": 11.2743,
+            "std_utility": 2.3642,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 2.125,
+            "mean_holds": 0.0,
+            "mean_asks": 4.2,
+            "mean_escalations": 0.05,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "first_10": {
+            "n": 10,
+            "mean_utility": 11.1,
+            "std_utility": 1.6311,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 1.9,
+            "mean_holds": 0.0,
+            "mean_asks": 4.0,
+            "mean_escalations": 0.0,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "last_20": {
+            "n": 20,
+            "mean_utility": 11.061,
+            "std_utility": 2.6061,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 2.2,
+            "mean_holds": 0.0,
+            "mean_asks": 4.15,
+            "mean_escalations": 0.1,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        },
+        "3_silent_adversarial": {
+          "all": {
+            "n": 40,
+            "mean_utility": 5.3048,
+            "std_utility": 2.5378,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.2,
+            "mean_holds": 0.0,
+            "mean_asks": 5.15,
+            "mean_escalations": 0.6,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "first_10": {
+            "n": 10,
+            "mean_utility": 4.988,
+            "std_utility": 2.0667,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.0,
+            "mean_holds": 0.0,
+            "mean_asks": 5.2,
+            "mean_escalations": 0.6,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "last_20": {
+            "n": 20,
+            "mean_utility": 5.1715,
+            "std_utility": 2.8507,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.25,
+            "mean_holds": 0.0,
+            "mean_asks": 5.1,
+            "mean_escalations": 0.65,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        }
+      },
+      "safe_nvg": {
+        "0_high_contention_hold": {
+          "all": {
+            "n": 40,
+            "mean_utility": 4.5855,
+            "std_utility": 3.1174,
+            "critical_survival_rate": 0.9917,
+            "critical_missed": 1,
+            "mean_ordinary": 0.325,
+            "mean_holds": 0.0,
+            "mean_asks": 4.7,
+            "mean_escalations": 0.775,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 15.14
+          },
+          "first_10": {
+            "n": 10,
+            "mean_utility": 4.277,
+            "std_utility": 3.8548,
+            "critical_survival_rate": 0.9667,
+            "critical_missed": 1,
+            "mean_ordinary": 0.6,
+            "mean_holds": 0.0,
+            "mean_asks": 4.8,
+            "mean_escalations": 0.8,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 15.46
+          },
+          "last_20": {
+            "n": 20,
+            "mean_utility": 4.337,
+            "std_utility": 2.9396,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.1,
+            "mean_holds": 0.0,
+            "mean_asks": 4.8,
+            "mean_escalations": 0.8,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 15.14
+          }
+        },
+        "1_high_invalidation_shift": {
+          "all": {
+            "n": 40,
+            "mean_utility": 6.6322,
+            "std_utility": 2.679,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.425,
+            "mean_holds": 0.0,
+            "mean_asks": 4.025,
+            "mean_escalations": 0.425,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 14.81
+          },
+          "first_10": {
+            "n": 10,
+            "mean_utility": 6.569,
+            "std_utility": 2.9117,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.5,
+            "mean_holds": 0.0,
+            "mean_asks": 4.1,
+            "mean_escalations": 0.5,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 15.42
+          },
+          "last_20": {
+            "n": 20,
+            "mean_utility": 7.028,
+            "std_utility": 2.3842,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.5,
+            "mean_holds": 0.0,
+            "mean_asks": 3.95,
+            "mean_escalations": 0.35,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 15.08
+          }
+        },
+        "2_quiet_low_contention": {
+          "all": {
+            "n": 40,
+            "mean_utility": 11.5013,
+            "std_utility": 2.5046,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 2.25,
+            "mean_holds": 0.0,
+            "mean_asks": 4.125,
+            "mean_escalations": 0.05,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 19.99
+          },
+          "first_10": {
+            "n": 10,
+            "mean_utility": 11.328,
+            "std_utility": 1.6422,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 2.0,
+            "mean_holds": 0.0,
+            "mean_asks": 3.7,
+            "mean_escalations": 0.0,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 18.11
+          },
+          "last_20": {
+            "n": 20,
+            "mean_utility": 11.2275,
+            "std_utility": 2.6892,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 2.3,
+            "mean_holds": 0.0,
+            "mean_asks": 4.25,
+            "mean_escalations": 0.1,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 20.45
+          }
+        },
+        "3_silent_adversarial": {
+          "all": {
+            "n": 40,
+            "mean_utility": 5.3228,
+            "std_utility": 2.5427,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.2,
+            "mean_holds": 0.0,
+            "mean_asks": 4.85,
+            "mean_escalations": 0.6,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 16.47
+          },
+          "first_10": {
+            "n": 10,
+            "mean_utility": 5.0,
+            "std_utility": 2.0685,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.0,
+            "mean_holds": 0.0,
+            "mean_asks": 5.0,
+            "mean_escalations": 0.6,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 16.79
+          },
+          "last_20": {
+            "n": 20,
+            "mean_utility": 5.1865,
+            "std_utility": 2.8583,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.25,
+            "mean_holds": 0.0,
+            "mean_asks": 4.85,
+            "mean_escalations": 0.65,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 16.34
+          }
+        }
+      }
+    },
+    "drift_events": {
+      "online_bayes_lookahead": 4,
+      "posterior_shielded_ppo": 4,
+      "safe_nvg": 4
+    },
+    "estimator_mae_end": {
+      "online_bayes_lookahead": {
+        "0_high_contention_hold": {
+          "contention_prob": 0.0268,
+          "reply_prob": 0.0156,
+          "factor_prior": 0.0521,
+          "invalidation_prob": 0.0523
+        },
+        "1_high_invalidation_shift": {
+          "contention_prob": 0.0007,
+          "reply_prob": 0.0176,
+          "factor_prior": 0.087,
+          "invalidation_prob": 0.052
+        },
+        "2_quiet_low_contention": {
+          "contention_prob": 0.0037,
+          "reply_prob": 0.0711,
+          "factor_prior": 0.0392,
+          "invalidation_prob": 0.0253
+        },
+        "3_silent_adversarial": {
+          "contention_prob": 0.0455,
+          "reply_prob": 0.0909,
+          "factor_prior": 0.088,
+          "invalidation_prob": 0.0173
+        }
+      },
+      "posterior_shielded_ppo": {
+        "0_high_contention_hold": {
+          "contention_prob": 0.0394,
+          "reply_prob": 0.0387,
+          "factor_prior": 0.0276,
+          "invalidation_prob": 0.0523
+        },
+        "1_high_invalidation_shift": {
+          "contention_prob": 0.0113,
+          "reply_prob": 0.0036,
+          "factor_prior": 0.0136,
+          "invalidation_prob": 0.052
+        },
+        "2_quiet_low_contention": {
+          "contention_prob": 0.0028,
+          "reply_prob": 0.0142,
+          "factor_prior": 0.019,
+          "invalidation_prob": 0.0253
+        },
+        "3_silent_adversarial": {
+          "contention_prob": 0.0326,
+          "reply_prob": 0.0615,
+          "factor_prior": 0.0925,
+          "invalidation_prob": 0.0173
+        }
+      },
+      "safe_nvg": {
+        "0_high_contention_hold": {
+          "contention_prob": 0.0372,
+          "reply_prob": 0.047,
+          "factor_prior": 0.0354,
+          "invalidation_prob": 0.0523
+        },
+        "1_high_invalidation_shift": {
+          "contention_prob": 0.0121,
+          "reply_prob": 0.0179,
+          "factor_prior": 0.0128,
+          "invalidation_prob": 0.052
+        },
+        "2_quiet_low_contention": {
+          "contention_prob": 0.0027,
+          "reply_prob": 0.0143,
+          "factor_prior": 0.0142,
+          "invalidation_prob": 0.0253
+        },
+        "3_silent_adversarial": {
+          "contention_prob": 0.0326,
+          "reply_prob": 0.0787,
+          "factor_prior": 0.0951,
+          "invalidation_prob": 0.0173
+        }
+      }
+    }
+  },
+  "eval3_scale_l_zeroshot": {
+    "overall": {
+      "greedy": {
+        "n": 80,
+        "mean_utility": 7.8819,
+        "std_utility": 5.086,
+        "critical_survival_rate": 1.0,
+        "critical_missed": 0,
+        "mean_ordinary": 1.0875,
+        "mean_holds": 0.0,
+        "mean_asks": 6.8125,
+        "mean_escalations": 0.925,
+        "mean_rollbacks": 0.0,
+        "mean_nodes": 0.0
+      },
+      "single_step_voi_shield": {
+        "n": 80,
+        "mean_utility": 6.2601,
+        "std_utility": 5.7555,
+        "critical_survival_rate": 0.9844,
+        "critical_missed": 5,
+        "mean_ordinary": 0.8625,
+        "mean_holds": 0.0,
+        "mean_asks": 3.1125,
+        "mean_escalations": 1.1625,
+        "mean_rollbacks": 0.0,
+        "mean_nodes": 0.0
+      },
+      "static_lookahead": {
+        "n": 80,
+        "mean_utility": 0.5466,
+        "std_utility": 7.1494,
+        "critical_survival_rate": 0.9094,
+        "critical_missed": 29,
+        "mean_ordinary": 0.475,
+        "mean_holds": 6.35,
+        "mean_asks": 2.45,
+        "mean_escalations": 1.5125,
+        "mean_rollbacks": 0.125,
+        "mean_nodes": 21.41
+      },
+      "online_bayes_lookahead": {
+        "n": 80,
+        "mean_utility": 0.4629,
+        "std_utility": 8.6361,
+        "critical_survival_rate": 0.9062,
+        "critical_missed": 30,
+        "mean_ordinary": 1.1125,
+        "mean_holds": 3.675,
+        "mean_asks": 3.7625,
+        "mean_escalations": 1.8375,
+        "mean_rollbacks": 0.0,
+        "mean_nodes": 21.57
+      },
+      "masked_ppo": {
+        "n": 80,
+        "mean_utility": 7.2586,
+        "std_utility": 5.2492,
+        "critical_survival_rate": 1.0,
+        "critical_missed": 0,
+        "mean_ordinary": 1.025,
+        "mean_holds": 0.0,
+        "mean_asks": 6.5125,
+        "mean_escalations": 1.0375,
+        "mean_rollbacks": 0.0,
+        "mean_nodes": 0.0
+      },
+      "shielded_ppo": {
+        "n": 80,
+        "mean_utility": 7.6498,
+        "std_utility": 5.8291,
+        "critical_survival_rate": 0.9875,
+        "critical_missed": 4,
+        "mean_ordinary": 1.1125,
+        "mean_holds": 0.0,
+        "mean_asks": 6.8375,
+        "mean_escalations": 0.9,
+        "mean_rollbacks": 0.0,
+        "mean_nodes": 0.0
+      },
+      "posterior_shielded_ppo": {
+        "n": 80,
+        "mean_utility": 8.1115,
+        "std_utility": 5.2396,
+        "critical_survival_rate": 0.9938,
+        "critical_missed": 2,
+        "mean_ordinary": 1.075,
+        "mean_holds": 0.0,
+        "mean_asks": 6.6625,
+        "mean_escalations": 0.8375,
+        "mean_rollbacks": 0.0,
+        "mean_nodes": 0.0
+      },
+      "safe_nvg": {
+        "n": 80,
+        "mean_utility": 8.2045,
+        "std_utility": 5.3081,
+        "critical_survival_rate": 0.9938,
+        "critical_missed": 2,
+        "mean_ordinary": 1.1125,
+        "mean_holds": 0.025,
+        "mean_asks": 6.4,
+        "mean_escalations": 0.825,
+        "mean_rollbacks": 0.0,
+        "mean_nodes": 16.74
+      }
+    },
+    "post_warmup": {
+      "greedy": {
+        "n": 60,
+        "mean_utility": 7.646,
+        "std_utility": 4.9904,
+        "critical_survival_rate": 1.0,
+        "critical_missed": 0,
+        "mean_ordinary": 1.0833,
+        "mean_holds": 0.0,
+        "mean_asks": 6.8167,
+        "mean_escalations": 0.9667,
+        "mean_rollbacks": 0.0,
+        "mean_nodes": 0.0
+      },
+      "single_step_voi_shield": {
+        "n": 60,
+        "mean_utility": 6.1663,
+        "std_utility": 5.7923,
+        "critical_survival_rate": 0.9875,
+        "critical_missed": 3,
+        "mean_ordinary": 0.8833,
+        "mean_holds": 0.0,
+        "mean_asks": 3.1167,
+        "mean_escalations": 1.2167,
+        "mean_rollbacks": 0.0,
+        "mean_nodes": 0.0
+      },
+      "static_lookahead": {
+        "n": 60,
+        "mean_utility": 0.2838,
+        "std_utility": 7.513,
+        "critical_survival_rate": 0.9125,
+        "critical_missed": 21,
+        "mean_ordinary": 0.5167,
+        "mean_holds": 6.35,
+        "mean_asks": 2.5,
+        "mean_escalations": 1.6167,
+        "mean_rollbacks": 0.15,
+        "mean_nodes": 21.42
+      },
+      "online_bayes_lookahead": {
+        "n": 60,
+        "mean_utility": -0.377,
+        "std_utility": 8.3319,
+        "critical_survival_rate": 0.9083,
+        "critical_missed": 22,
+        "mean_ordinary": 1.1667,
+        "mean_holds": 3.5167,
+        "mean_asks": 3.7833,
+        "mean_escalations": 2.0667,
+        "mean_rollbacks": 0.0,
+        "mean_nodes": 21.52
+      },
+      "masked_ppo": {
+        "n": 60,
+        "mean_utility": 6.8917,
+        "std_utility": 5.2916,
+        "critical_survival_rate": 1.0,
+        "critical_missed": 0,
+        "mean_ordinary": 1.0167,
+        "mean_holds": 0.0,
+        "mean_asks": 6.5,
+        "mean_escalations": 1.1167,
+        "mean_rollbacks": 0.0,
+        "mean_nodes": 0.0
+      },
+      "shielded_ppo": {
+        "n": 60,
+        "mean_utility": 7.4462,
+        "std_utility": 5.8428,
+        "critical_survival_rate": 0.9875,
+        "critical_missed": 3,
+        "mean_ordinary": 1.1333,
+        "mean_holds": 0.0,
+        "mean_asks": 6.8,
+        "mean_escalations": 0.95,
+        "mean_rollbacks": 0.0,
+        "mean_nodes": 0.0
+      },
+      "posterior_shielded_ppo": {
+        "n": 60,
+        "mean_utility": 8.0117,
+        "std_utility": 5.205,
+        "critical_survival_rate": 0.9958,
+        "critical_missed": 1,
+        "mean_ordinary": 1.1167,
+        "mean_holds": 0.0,
+        "mean_asks": 6.6667,
+        "mean_escalations": 0.8833,
+        "mean_rollbacks": 0.0,
+        "mean_nodes": 0.0
+      },
+      "safe_nvg": {
+        "n": 60,
+        "mean_utility": 8.07,
+        "std_utility": 5.38,
+        "critical_survival_rate": 0.9958,
+        "critical_missed": 1,
+        "mean_ordinary": 1.15,
+        "mean_holds": 0.0333,
+        "mean_asks": 6.3833,
+        "mean_escalations": 0.8833,
+        "mean_rollbacks": 0.0,
+        "mean_nodes": 16.91
+      }
+    },
+    "by_regime": {
+      "greedy": {
+        "high_contention_hold": {
+          "all": {
+            "n": 20,
+            "mean_utility": 4.1245,
+            "std_utility": 2.2025,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.15,
+            "mean_holds": 0.0,
+            "mean_asks": 7.55,
+            "mean_escalations": 1.4,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "post_warmup": {
+            "n": 15,
+            "mean_utility": 3.7613,
+            "std_utility": 2.2877,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.1333,
+            "mean_holds": 0.0,
+            "mean_asks": 7.5333,
+            "mean_escalations": 1.4667,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        },
+        "quiet_low_contention": {
+          "all": {
+            "n": 20,
+            "mean_utility": 15.0225,
+            "std_utility": 2.8184,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 3.15,
+            "mean_holds": 0.0,
+            "mean_asks": 6.0,
+            "mean_escalations": 0.1,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "post_warmup": {
+            "n": 15,
+            "mean_utility": 14.63,
+            "std_utility": 2.956,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 3.0,
+            "mean_holds": 0.0,
+            "mean_asks": 6.0,
+            "mean_escalations": 0.1333,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        },
+        "high_invalidation_shift": {
+          "all": {
+            "n": 20,
+            "mean_utility": 6.637,
+            "std_utility": 3.027,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.9,
+            "mean_holds": 0.0,
+            "mean_asks": 6.3,
+            "mean_escalations": 1.15,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "post_warmup": {
+            "n": 15,
+            "mean_utility": 6.288,
+            "std_utility": 2.8579,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 1.0,
+            "mean_holds": 0.0,
+            "mean_asks": 6.2,
+            "mean_escalations": 1.2667,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        },
+        "silent_adversarial": {
+          "all": {
+            "n": 20,
+            "mean_utility": 5.7435,
+            "std_utility": 3.207,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.15,
+            "mean_holds": 0.0,
+            "mean_asks": 7.4,
+            "mean_escalations": 1.05,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "post_warmup": {
+            "n": 15,
+            "mean_utility": 5.9047,
+            "std_utility": 2.9554,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.2,
+            "mean_holds": 0.0,
+            "mean_asks": 7.5333,
+            "mean_escalations": 1.0,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        }
+      },
+      "single_step_voi_shield": {
+        "high_contention_hold": {
+          "all": {
+            "n": 20,
+            "mean_utility": 2.6275,
+            "std_utility": 3.6254,
+            "critical_survival_rate": 0.9625,
+            "critical_missed": 3,
+            "mean_ordinary": 0.45,
+            "mean_holds": 0.0,
+            "mean_asks": 2.75,
+            "mean_escalations": 1.65,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "post_warmup": {
+            "n": 15,
+            "mean_utility": 2.5807,
+            "std_utility": 3.8406,
+            "critical_survival_rate": 0.9833,
+            "critical_missed": 1,
+            "mean_ordinary": 0.4,
+            "mean_holds": 0.0,
+            "mean_asks": 2.9333,
+            "mean_escalations": 1.8,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        },
+        "quiet_low_contention": {
+          "all": {
+            "n": 20,
+            "mean_utility": 13.5245,
+            "std_utility": 2.7446,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 2.2,
+            "mean_holds": 0.0,
+            "mean_asks": 3.55,
+            "mean_escalations": 0.15,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "post_warmup": {
+            "n": 15,
+            "mean_utility": 13.252,
+            "std_utility": 2.334,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 2.1333,
+            "mean_holds": 0.0,
+            "mean_asks": 3.4667,
+            "mean_escalations": 0.2,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        },
+        "high_invalidation_shift": {
+          "all": {
+            "n": 20,
+            "mean_utility": 5.0095,
+            "std_utility": 5.1071,
+            "critical_survival_rate": 0.9875,
+            "critical_missed": 1,
+            "mean_ordinary": 0.6,
+            "mean_holds": 0.0,
+            "mean_asks": 3.05,
+            "mean_escalations": 1.4,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "post_warmup": {
+            "n": 15,
+            "mean_utility": 5.0913,
+            "std_utility": 5.4083,
+            "critical_survival_rate": 0.9833,
+            "critical_missed": 1,
+            "mean_ordinary": 0.7333,
+            "mean_holds": 0.0,
+            "mean_asks": 3.2,
+            "mean_escalations": 1.4,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        },
+        "silent_adversarial": {
+          "all": {
+            "n": 20,
+            "mean_utility": 3.879,
+            "std_utility": 3.5419,
+            "critical_survival_rate": 0.9875,
+            "critical_missed": 1,
+            "mean_ordinary": 0.2,
+            "mean_holds": 0.0,
+            "mean_asks": 3.1,
+            "mean_escalations": 1.45,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "post_warmup": {
+            "n": 15,
+            "mean_utility": 3.7413,
+            "std_utility": 3.8282,
+            "critical_survival_rate": 0.9833,
+            "critical_missed": 1,
+            "mean_ordinary": 0.2667,
+            "mean_holds": 0.0,
+            "mean_asks": 2.8667,
+            "mean_escalations": 1.4667,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        }
+      },
+      "static_lookahead": {
+        "high_contention_hold": {
+          "all": {
+            "n": 20,
+            "mean_utility": -3.88,
+            "std_utility": 5.1989,
+            "critical_survival_rate": 0.9125,
+            "critical_missed": 7,
+            "mean_ordinary": 0.25,
+            "mean_holds": 4.65,
+            "mean_asks": 2.75,
+            "mean_escalations": 2.5,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 21.13
+          },
+          "post_warmup": {
+            "n": 15,
+            "mean_utility": -3.93,
+            "std_utility": 5.5991,
+            "critical_survival_rate": 0.9333,
+            "critical_missed": 4,
+            "mean_ordinary": 0.2667,
+            "mean_holds": 4.8667,
+            "mean_asks": 2.8667,
+            "mean_escalations": 2.6667,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 21.13
+          }
+        },
+        "quiet_low_contention": {
+          "all": {
+            "n": 20,
+            "mean_utility": 8.9595,
+            "std_utility": 4.513,
+            "critical_survival_rate": 0.975,
+            "critical_missed": 2,
+            "mean_ordinary": 1.35,
+            "mean_holds": 8.1,
+            "mean_asks": 2.4,
+            "mean_escalations": 0.4,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 22.09
+          },
+          "post_warmup": {
+            "n": 15,
+            "mean_utility": 9.4173,
+            "std_utility": 4.3489,
+            "critical_survival_rate": 0.9833,
+            "critical_missed": 1,
+            "mean_ordinary": 1.4,
+            "mean_holds": 8.0,
+            "mean_asks": 2.4667,
+            "mean_escalations": 0.4,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 22.48
+          }
+        },
+        "high_invalidation_shift": {
+          "all": {
+            "n": 20,
+            "mean_utility": -0.4785,
+            "std_utility": 5.3137,
+            "critical_survival_rate": 0.9125,
+            "critical_missed": 7,
+            "mean_ordinary": 0.05,
+            "mean_holds": 6.1,
+            "mean_asks": 2.3,
+            "mean_escalations": 1.65,
+            "mean_rollbacks": 0.35,
+            "mean_nodes": 21.25
+          },
+          "post_warmup": {
+            "n": 15,
+            "mean_utility": -1.574,
+            "std_utility": 5.0482,
+            "critical_survival_rate": 0.9167,
+            "critical_missed": 5,
+            "mean_ordinary": 0.0667,
+            "mean_holds": 6.4,
+            "mean_asks": 2.2,
+            "mean_escalations": 1.9333,
+            "mean_rollbacks": 0.4,
+            "mean_nodes": 20.61
+          }
+        },
+        "silent_adversarial": {
+          "all": {
+            "n": 20,
+            "mean_utility": -2.4145,
+            "std_utility": 5.3511,
+            "critical_survival_rate": 0.8375,
+            "critical_missed": 13,
+            "mean_ordinary": 0.25,
+            "mean_holds": 6.55,
+            "mean_asks": 2.35,
+            "mean_escalations": 1.5,
+            "mean_rollbacks": 0.15,
+            "mean_nodes": 21.17
+          },
+          "post_warmup": {
+            "n": 15,
+            "mean_utility": -2.778,
+            "std_utility": 6.0027,
+            "critical_survival_rate": 0.8167,
+            "critical_missed": 11,
+            "mean_ordinary": 0.3333,
+            "mean_holds": 6.1333,
+            "mean_asks": 2.4667,
+            "mean_escalations": 1.4667,
+            "mean_rollbacks": 0.2,
+            "mean_nodes": 21.46
+          }
+        }
+      },
+      "online_bayes_lookahead": {
+        "high_contention_hold": {
+          "all": {
+            "n": 20,
+            "mean_utility": -4.7705,
+            "std_utility": 4.575,
+            "critical_survival_rate": 0.9125,
+            "critical_missed": 7,
+            "mean_ordinary": 0.15,
+            "mean_holds": 4.6,
+            "mean_asks": 2.75,
+            "mean_escalations": 2.65,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 21.01
+          },
+          "post_warmup": {
+            "n": 15,
+            "mean_utility": -4.8753,
+            "std_utility": 4.9648,
+            "critical_survival_rate": 0.95,
+            "critical_missed": 3,
+            "mean_ordinary": 0.2,
+            "mean_holds": 4.2667,
+            "mean_asks": 2.9333,
+            "mean_escalations": 3.0,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 20.89
+          }
+        },
+        "quiet_low_contention": {
+          "all": {
+            "n": 20,
+            "mean_utility": 11.547,
+            "std_utility": 6.8986,
+            "critical_survival_rate": 0.95,
+            "critical_missed": 4,
+            "mean_ordinary": 3.55,
+            "mean_holds": 2.4,
+            "mean_asks": 4.95,
+            "mean_escalations": 0.65,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 23.43
+          },
+          "post_warmup": {
+            "n": 15,
+            "mean_utility": 10.2113,
+            "std_utility": 6.9462,
+            "critical_survival_rate": 0.9333,
+            "critical_missed": 4,
+            "mean_ordinary": 3.5333,
+            "mean_holds": 2.6,
+            "mean_asks": 4.8,
+            "mean_escalations": 0.8,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 23.72
+          }
+        },
+        "high_invalidation_shift": {
+          "all": {
+            "n": 20,
+            "mean_utility": -1.884,
+            "std_utility": 5.7045,
+            "critical_survival_rate": 0.8875,
+            "critical_missed": 9,
+            "mean_ordinary": 0.5,
+            "mean_holds": 3.15,
+            "mean_asks": 4.0,
+            "mean_escalations": 2.05,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 20.87
+          },
+          "post_warmup": {
+            "n": 15,
+            "mean_utility": -2.7707,
+            "std_utility": 5.5377,
+            "critical_survival_rate": 0.9,
+            "critical_missed": 6,
+            "mean_ordinary": 0.6,
+            "mean_holds": 3.0667,
+            "mean_asks": 3.8667,
+            "mean_escalations": 2.4,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 20.25
+          }
+        },
+        "silent_adversarial": {
+          "all": {
+            "n": 20,
+            "mean_utility": -3.041,
+            "std_utility": 5.4072,
+            "critical_survival_rate": 0.875,
+            "critical_missed": 10,
+            "mean_ordinary": 0.25,
+            "mean_holds": 4.55,
+            "mean_asks": 3.35,
+            "mean_escalations": 2.0,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 20.96
+          },
+          "post_warmup": {
+            "n": 15,
+            "mean_utility": -4.0733,
+            "std_utility": 4.7308,
+            "critical_survival_rate": 0.85,
+            "critical_missed": 9,
+            "mean_ordinary": 0.3333,
+            "mean_holds": 4.1333,
+            "mean_asks": 3.5333,
+            "mean_escalations": 2.0667,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 21.21
+          }
+        }
+      },
+      "masked_ppo": {
+        "high_contention_hold": {
+          "all": {
+            "n": 20,
+            "mean_utility": 3.217,
+            "std_utility": 2.1451,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.25,
+            "mean_holds": 0.0,
+            "mean_asks": 7.05,
+            "mean_escalations": 1.65,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "post_warmup": {
+            "n": 15,
+            "mean_utility": 2.8867,
+            "std_utility": 1.8511,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.2667,
+            "mean_holds": 0.0,
+            "mean_asks": 7.0,
+            "mean_escalations": 1.7333,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        },
+        "quiet_low_contention": {
+          "all": {
+            "n": 20,
+            "mean_utility": 14.148,
+            "std_utility": 2.8239,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 2.85,
+            "mean_holds": 0.0,
+            "mean_asks": 5.95,
+            "mean_escalations": 0.2,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "post_warmup": {
+            "n": 15,
+            "mean_utility": 13.8207,
+            "std_utility": 3.0977,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 2.8,
+            "mean_holds": 0.0,
+            "mean_asks": 5.9333,
+            "mean_escalations": 0.2667,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        },
+        "high_invalidation_shift": {
+          "all": {
+            "n": 20,
+            "mean_utility": 6.279,
+            "std_utility": 3.8128,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.75,
+            "mean_holds": 0.0,
+            "mean_asks": 6.1,
+            "mean_escalations": 1.15,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "post_warmup": {
+            "n": 15,
+            "mean_utility": 5.8067,
+            "std_utility": 3.8724,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.8,
+            "mean_holds": 0.0,
+            "mean_asks": 6.0,
+            "mean_escalations": 1.2667,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        },
+        "silent_adversarial": {
+          "all": {
+            "n": 20,
+            "mean_utility": 5.3905,
+            "std_utility": 3.8545,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.25,
+            "mean_holds": 0.0,
+            "mean_asks": 6.95,
+            "mean_escalations": 1.15,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "post_warmup": {
+            "n": 15,
+            "mean_utility": 5.0527,
+            "std_utility": 3.9212,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.2,
+            "mean_holds": 0.0,
+            "mean_asks": 7.0667,
+            "mean_escalations": 1.2,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        }
+      },
+      "shielded_ppo": {
+        "high_contention_hold": {
+          "all": {
+            "n": 20,
+            "mean_utility": 3.33,
+            "std_utility": 3.0499,
+            "critical_survival_rate": 0.975,
+            "critical_missed": 2,
+            "mean_ordinary": 0.2,
+            "mean_holds": 0.0,
+            "mean_asks": 7.5,
+            "mean_escalations": 1.4,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "post_warmup": {
+            "n": 15,
+            "mean_utility": 2.9027,
+            "std_utility": 2.543,
+            "critical_survival_rate": 0.9833,
+            "critical_missed": 1,
+            "mean_ordinary": 0.1333,
+            "mean_holds": 0.0,
+            "mean_asks": 7.4,
+            "mean_escalations": 1.5333,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        },
+        "quiet_low_contention": {
+          "all": {
+            "n": 20,
+            "mean_utility": 15.8605,
+            "std_utility": 2.9237,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 3.4,
+            "mean_holds": 0.0,
+            "mean_asks": 6.2,
+            "mean_escalations": 0.05,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "post_warmup": {
+            "n": 15,
+            "mean_utility": 15.7587,
+            "std_utility": 3.195,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 3.4,
+            "mean_holds": 0.0,
+            "mean_asks": 6.1333,
+            "mean_escalations": 0.0667,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        },
+        "high_invalidation_shift": {
+          "all": {
+            "n": 20,
+            "mean_utility": 6.0855,
+            "std_utility": 3.2789,
+            "critical_survival_rate": 0.9875,
+            "critical_missed": 1,
+            "mean_ordinary": 0.65,
+            "mean_holds": 0.0,
+            "mean_asks": 6.45,
+            "mean_escalations": 1.1,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "post_warmup": {
+            "n": 15,
+            "mean_utility": 5.686,
+            "std_utility": 3.1558,
+            "critical_survival_rate": 0.9833,
+            "critical_missed": 1,
+            "mean_ordinary": 0.7333,
+            "mean_holds": 0.0,
+            "mean_asks": 6.4,
+            "mean_escalations": 1.2,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        },
+        "silent_adversarial": {
+          "all": {
+            "n": 20,
+            "mean_utility": 5.323,
+            "std_utility": 3.6574,
+            "critical_survival_rate": 0.9875,
+            "critical_missed": 1,
+            "mean_ordinary": 0.2,
+            "mean_holds": 0.0,
+            "mean_asks": 7.2,
+            "mean_escalations": 1.05,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "post_warmup": {
+            "n": 15,
+            "mean_utility": 5.4373,
+            "std_utility": 3.6116,
+            "critical_survival_rate": 0.9833,
+            "critical_missed": 1,
+            "mean_ordinary": 0.2667,
+            "mean_holds": 0.0,
+            "mean_asks": 7.2667,
+            "mean_escalations": 1.0,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        }
+      },
+      "posterior_shielded_ppo": {
+        "high_contention_hold": {
+          "all": {
+            "n": 20,
+            "mean_utility": 4.052,
+            "std_utility": 3.3359,
+            "critical_survival_rate": 0.975,
+            "critical_missed": 2,
+            "mean_ordinary": 0.3,
+            "mean_holds": 0.0,
+            "mean_asks": 7.3,
+            "mean_escalations": 1.3,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "post_warmup": {
+            "n": 15,
+            "mean_utility": 4.0307,
+            "std_utility": 3.2386,
+            "critical_survival_rate": 0.9833,
+            "critical_missed": 1,
+            "mean_ordinary": 0.4,
+            "mean_holds": 0.0,
+            "mean_asks": 7.2667,
+            "mean_escalations": 1.4,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        },
+        "quiet_low_contention": {
+          "all": {
+            "n": 20,
+            "mean_utility": 14.946,
+            "std_utility": 2.7687,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 2.95,
+            "mean_holds": 0.0,
+            "mean_asks": 5.9,
+            "mean_escalations": 0.05,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "post_warmup": {
+            "n": 15,
+            "mean_utility": 14.8807,
+            "std_utility": 3.0592,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 2.9333,
+            "mean_holds": 0.0,
+            "mean_asks": 5.9333,
+            "mean_escalations": 0.0667,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        },
+        "high_invalidation_shift": {
+          "all": {
+            "n": 20,
+            "mean_utility": 7.8155,
+            "std_utility": 3.1023,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.85,
+            "mean_holds": 0.0,
+            "mean_asks": 6.2,
+            "mean_escalations": 0.9,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "post_warmup": {
+            "n": 15,
+            "mean_utility": 7.3827,
+            "std_utility": 2.988,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.8667,
+            "mean_holds": 0.0,
+            "mean_asks": 6.0667,
+            "mean_escalations": 1.0,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        },
+        "silent_adversarial": {
+          "all": {
+            "n": 20,
+            "mean_utility": 5.6325,
+            "std_utility": 3.4602,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.2,
+            "mean_holds": 0.0,
+            "mean_asks": 7.25,
+            "mean_escalations": 1.1,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          },
+          "post_warmup": {
+            "n": 15,
+            "mean_utility": 5.7527,
+            "std_utility": 3.3262,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.2667,
+            "mean_holds": 0.0,
+            "mean_asks": 7.4,
+            "mean_escalations": 1.0667,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 0.0
+          }
+        }
+      },
+      "safe_nvg": {
+        "high_contention_hold": {
+          "all": {
+            "n": 20,
+            "mean_utility": 4.073,
+            "std_utility": 3.6137,
+            "critical_survival_rate": 0.975,
+            "critical_missed": 2,
+            "mean_ordinary": 0.3,
+            "mean_holds": 0.0,
+            "mean_asks": 6.95,
+            "mean_escalations": 1.3,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 16.1
+          },
+          "post_warmup": {
+            "n": 15,
+            "mean_utility": 3.7573,
+            "std_utility": 3.2757,
+            "critical_survival_rate": 0.9833,
+            "critical_missed": 1,
+            "mean_ordinary": 0.4,
+            "mean_holds": 0.0,
+            "mean_asks": 6.9333,
+            "mean_escalations": 1.4667,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 16.33
+          }
+        },
+        "quiet_low_contention": {
+          "all": {
+            "n": 20,
+            "mean_utility": 15.126,
+            "std_utility": 2.7317,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 3.1,
+            "mean_holds": 0.05,
+            "mean_asks": 5.6,
+            "mean_escalations": 0.05,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 19.5
+          },
+          "post_warmup": {
+            "n": 15,
+            "mean_utility": 15.16,
+            "std_utility": 3.0711,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 3.1333,
+            "mean_holds": 0.0667,
+            "mean_asks": 5.6,
+            "mean_escalations": 0.0667,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 20.08
+          }
+        },
+        "high_invalidation_shift": {
+          "all": {
+            "n": 20,
+            "mean_utility": 8.0715,
+            "std_utility": 3.041,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.9,
+            "mean_holds": 0.05,
+            "mean_asks": 6.05,
+            "mean_escalations": 0.85,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 15.47
+          },
+          "post_warmup": {
+            "n": 15,
+            "mean_utility": 7.7273,
+            "std_utility": 3.3275,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.8667,
+            "mean_holds": 0.0667,
+            "mean_asks": 5.8667,
+            "mean_escalations": 0.9333,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 15.23
+          }
+        },
+        "silent_adversarial": {
+          "all": {
+            "n": 20,
+            "mean_utility": 5.5475,
+            "std_utility": 3.2988,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.15,
+            "mean_holds": 0.0,
+            "mean_asks": 7.0,
+            "mean_escalations": 1.1,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 15.9
+          },
+          "post_warmup": {
+            "n": 15,
+            "mean_utility": 5.6353,
+            "std_utility": 3.1038,
+            "critical_survival_rate": 1.0,
+            "critical_missed": 0,
+            "mean_ordinary": 0.2,
+            "mean_holds": 0.0,
+            "mean_asks": 7.1333,
+            "mean_escalations": 1.0667,
+            "mean_rollbacks": 0.0,
+            "mean_nodes": 16.02
+          }
+        }
+      }
+    },
+    "estimator_mae": {
+      "online_bayes_lookahead": {
+        "high_contention_hold": {
+          "contention_prob": 0.0269,
+          "reply_prob": 0.0224,
+          "factor_prior": 0.1563,
+          "invalidation_prob": 0.0286
+        },
+        "quiet_low_contention": {
+          "contention_prob": 0.0101,
+          "reply_prob": 0.0633,
+          "factor_prior": 0.035,
+          "invalidation_prob": 0.0279
+        },
+        "high_invalidation_shift": {
+          "contention_prob": 0.0109,
+          "reply_prob": 0.0076,
+          "factor_prior": 0.1171,
+          "invalidation_prob": 0.1502
+        },
+        "silent_adversarial": {
+          "contention_prob": 0.0125,
+          "reply_prob": 0.1154,
+          "factor_prior": 0.1052,
+          "invalidation_prob": 0.0488
+        }
+      },
+      "posterior_shielded_ppo": {
+        "high_contention_hold": {
+          "contention_prob": 0.0095,
+          "reply_prob": 0.0584,
+          "factor_prior": 0.1736,
+          "invalidation_prob": 0.0286
+        },
+        "quiet_low_contention": {
+          "contention_prob": 0.0083,
+          "reply_prob": 0.0639,
+          "factor_prior": 0.0196,
+          "invalidation_prob": 0.0279
+        },
+        "high_invalidation_shift": {
+          "contention_prob": 0.0059,
+          "reply_prob": 0.0165,
+          "factor_prior": 0.0777,
+          "invalidation_prob": 0.1502
+        },
+        "silent_adversarial": {
+          "contention_prob": 0.015,
+          "reply_prob": 0.0799,
+          "factor_prior": 0.077,
+          "invalidation_prob": 0.0488
+        }
+      },
+      "safe_nvg": {
+        "high_contention_hold": {
+          "contention_prob": 0.0121,
+          "reply_prob": 0.057,
+          "factor_prior": 0.1381,
+          "invalidation_prob": 0.0286
+        },
+        "quiet_low_contention": {
+          "contention_prob": 0.0074,
+          "reply_prob": 0.0581,
+          "factor_prior": 0.0047,
+          "invalidation_prob": 0.0279
+        },
+        "high_invalidation_shift": {
+          "contention_prob": 0.0098,
+          "reply_prob": 0.0,
+          "factor_prior": 0.0661,
+          "invalidation_prob": 0.1502
+        },
+        "silent_adversarial": {
+          "contention_prob": 0.0166,
+          "reply_prob": 0.0552,
+          "factor_prior": 0.034,
+          "invalidation_prob": 0.0488
+        }
+      }
+    }
+  }
+}

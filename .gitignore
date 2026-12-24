@@ -12,3 +12,5 @@ build/
 *.egg-info/
 .pytest_cache/
 tmp/
+research/checkpoints/*.pt
+!research/checkpoints/iter4_mlp_exit_r2_s101.pt

@@ -1,6 +1,6 @@
 """Simon Personal Agent Harness.
 
-A pure-stdlib, domain-agnostic harness for long-horizon personal agents.
+A domain-agnostic harness for long-horizon autonomous decision-making and verifiable execution.
 The package is organized into four layers: ``memory``, ``verify``,
 ``planner``, and ``runtime``.
 """
