@@ -448,7 +448,7 @@ def _plot_full_progression(best_e1, best_e2, best_e3):
     ax3.set_title("C · Drift Recovery Error (-81.4%)")
     ax3.legend(loc="upper right", fontsize=8.0)
 
-    fig.suptitle("Simon Agent Harness — 5-Iteration Auto-Research Summary (RTX 3060 CUDA)", fontweight="bold", y=1.02)
+    fig.suptitle("Simon Agent Harness — 5-Stage Experimental Progression Summary (RTX 3060 CUDA)", fontweight="bold", y=1.02)
     fig.tight_layout()
     fig.savefig(FIG_DIR / "iter5_full_progression.png", bbox_inches="tight")
     plt.close(fig)
