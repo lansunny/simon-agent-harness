@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simon Agent Harness — Architecture Design</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --soft: #64748b;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.55;
+    }
+
+    .page {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 20px 56px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding: 18px 24px;
+      background: #0f172a;
+      color: #ffffff;
+      border-radius: 14px;
+    }
+    .topbar h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 750;
+      letter-spacing: -0.2px;
+    }
+    .topbar .sub {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 3px;
+    }
+    .top-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .hint-pill {
+      font-size: 12px;
+      color: #bae6fd;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .nav a {
+      text-decoration: none;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .nav a:hover { background: rgba(255, 255, 255, 0.18); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+    }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .card-head h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 750;
+    }
+    .kicker {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: #2563eb;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin-right: 8px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: var(--sans);
+    }
+    .btn:hover { border-color: #2563eb; color: #2563eb; }
+    .btn.active { background: #0f172a; border-color: #0f172a; color: #fff; }
+    .btn.active-teal { background: #0f766e; border-color: #0f766e; color: #fff; }
+    .btn.active-red { background: #dc2626; border-color: #dc2626; color: #fff; }
+    .btn.active-amber { background: #d97706; border-color: #d97706; color: #fff; }
+
+    .svg-box {
+      background: #fcfdff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      overflow-x: auto;
+    }
+    .svg-box svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-width: 920px;
+    }
+
+    /* Clickable SVG elements */
+    .clickable {
+      cursor: pointer;
+      transition: opacity 0.16s ease, filter 0.16s ease;
+    }
+    .clickable:hover > rect:first-of-type {
+      filter: drop-shadow(0 3px 8px rgba(37, 99, 235, 0.22));
+      stroke-width: 2.5;
+    }
+    .clickable.selected > rect:first-of-type {
+      stroke-width: 3;
+      filter: drop-shadow(0 0 10px rgba(37, 99, 235, 0.34));
+    }
+    .arch-node { transition: opacity 0.18s ease; }
+    .arch-node.dimmed { opacity: 0.18; }
+    .arch-edge { transition: opacity 0.18s ease, stroke-width 0.18s ease; }
+    .arch-edge.dimmed { opacity: 0.10; }
+    .arch-edge.highlight { stroke-width: 3 !important; opacity: 1 !important; }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .line { width: 24px; border-top: 2.2px solid #334155; }
+    .line.fb { border-top: 2.2px dashed #0f766e; }
+    .line.cas { border-top: 2.2px dashed #dc2626; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 1050px) { .two-col { grid-template-columns: 1fr; } }
+    .sub-box {
+      background: #fcfdff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .sub-box h3 {
+      margin: 0 0 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .sub-box svg { display: block; width: 100%; height: auto; }
+
+    /* Slide-over Detail Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.24);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 90;
+    }
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(460px, 92vw);
+      height: 100vh;
+      background: #ffffff;
+      border-left: 1px solid var(--border);
+      box-shadow: -12px 0 36px rgba(15, 23, 42, 0.14);
+      transform: translateX(100%);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+    }
+    .drawer.open {
+      transform: translateX(0);
+    }
+    .drawer-head {
+      padding: 18px 20px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .drawer-badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .drawer-head h3 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 750;
+      color: var(--text);
+    }
+    .drawer-close {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--muted);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .drawer-close:hover {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+    .drawer-body {
+      padding: 18px 20px 28px;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .d-block {
+      margin-bottom: 18px;
+    }
+    .d-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: var(--soft);
+      margin-bottom: 6px;
+    }
+    .d-text {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+    .d-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: #1e293b;
+    }
+    .d-list li {
+      margin-bottom: 6px;
+    }
+    .d-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: #1e293b;
+      line-height: 1.6;
+      white-space: pre-wrap;
+    }
+    .d-inv {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: #991b1b;
+    }
+    .d-files {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .d-files li {
+      font-family: var(--mono);
+      font-size: 12px;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 5px 9px;
+      color: #0f172a;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div>
+        <h1>Simon Agent Harness — Architecture Design</h1>
+        <div class="sub">Entry · Memory &amp; Belief · Planning &amp; Shield · Verification · Arbitration &amp; Tools · Durable Runtime · Trace</div>
+      </div>
+      <div class="top-right">
+        <span class="hint-pill">点击图中任意模块查看详细介绍</span>
+        <nav class="nav">
+          <a href="#layer-map">01 分层总图</a>
+          <a href="#decision-flow">02 决策引擎</a>
+          <a href="#runtime-invariants">03 Runtime 与交接</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- 01: FULL LAYERED ARCHITECTURE -->
+    <section id="layer-map" class="card">
+      <div class="card-head">
+        <h2><span class="kicker">01</span>Agent Harness 分层架构图</h2>
+        <div class="btn-row" id="scenario-btns">
+          <button class="btn active" data-sc="all">总览</button>
+          <button class="btn" data-sc="normal">排期闭环</button>
+          <button class="btn" data-sc="drift">在线漂移重评</button>
+          <button class="btn" data-sc="retract">记忆撤回级联</button>
+          <button class="btn" data-sc="failover">仲裁与故障接管</button>
+        </div>
+      </div>
+
+      <div class="svg-box">
+        <svg viewBox="0 0 1180 630" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse">
+              <circle cx="2" cy="2" r="1" fill="#dbe3ef" />
+            </pattern>
+            <marker id="m-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155" />
+            </marker>
+            <marker id="m-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0f766e" />
+            </marker>
+            <marker id="m-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#dc2626" />
+            </marker>
+            <marker id="m-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb" />
+            </marker>
+          </defs>
+
+          <rect x="0" y="0" width="1180" height="630" rx="10" fill="url(#grid)" />
+
+          <!-- Left Layer Rail -->
+          <text x="14" y="54" font-size="11" font-weight="700" fill="#64748b" font-family="ui-monospace,Consolas,monospace">L1 ENTRY</text>
+          <text x="14" y="210" font-size="11" font-weight="700" fill="#64748b" font-family="ui-monospace,Consolas,monospace">L2 COGNITION</text>
+          <text x="14" y="425" font-size="11" font-weight="700" fill="#64748b" font-family="ui-monospace,Consolas,monospace">L3 RUNTIME</text>
+          <text x="14" y="582" font-size="11" font-weight="700" fill="#64748b" font-family="ui-monospace,Consolas,monospace">L4 TRACE</text>
+
+          <!-- L1: Entry & Intent -->
+          <g class="arch-node clickable" data-id="entry" data-detail="entry">
+            <rect x="115" y="18" width="960" height="68" rx="11" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8" />
+            <rect x="115" y="18" width="9" height="68" rx="3" fill="#4f46e5" />
+            <text x="140" y="44" font-size="15" font-weight="700" fill="#1e1b4b">Entry &amp; Intent（交互入口与结构化意图解析）</text>
+            <text x="140" y="66" font-size="12" fill="#4338ca" font-family="ui-monospace,Consolas,monospace">CLI (start / reply / event / retract / tick / trace)  ·  IntentParser (mock / live JSON Schema)  ·  AgentLoop</text>
+          </g>
+
+          <!-- L2 Left: Memory & Online Belief -->
+          <g class="arch-node" data-id="memory">
+            <g class="clickable" data-detail="memory">
+              <rect x="115" y="132" width="305" height="176" rx="11" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8" />
+              <rect x="115" y="132" width="305" height="32" rx="11" fill="#0f766e" />
+              <rect x="115" y="150" width="305" height="14" fill="#0f766e" />
+              <text x="130" y="153" font-size="13.5" font-weight="700" fill="#ffffff">Memory &amp; Online Belief</text>
+            </g>
+            <g class="clickable" data-detail="wiki">
+              <rect x="130" y="176" width="275" height="34" rx="7" fill="#ffffff" stroke="#99f6e4" stroke-width="1.4" />
+              <text x="142" y="197" font-size="12" font-weight="600" fill="#115e59">ExperienceWiki（Episode / Dream / Retract）</text>
+            </g>
+            <g class="clickable" data-detail="budget">
+              <rect x="130" y="218" width="275" height="34" rx="7" fill="#ffffff" stroke="#99f6e4" stroke-width="1.4" />
+              <text x="142" y="239" font-size="12" font-weight="600" fill="#115e59">ContextBudgeter（Tier 0–3 硬约束装配）</text>
+            </g>
+            <g class="clickable" data-detail="bocpd">
+              <rect x="130" y="260" width="275" height="36" rx="7" fill="#ffffff" stroke="#99f6e4" stroke-width="1.4" />
+              <text x="142" y="282" font-size="12" font-weight="600" fill="#115e59">BOCPDDynamicsEstimator（4 率在线后验）</text>
+            </g>
+          </g>
+
+          <!-- L2 Center: Planning & Safety Shield -->
+          <g class="arch-node" data-id="planning">
+            <g class="clickable" data-detail="planning">
+              <rect x="450" y="132" width="335" height="176" rx="11" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" />
+              <rect x="450" y="132" width="335" height="32" rx="11" fill="#2563eb" />
+              <rect x="450" y="150" width="335" height="14" fill="#2563eb" />
+              <text x="465" y="153" font-size="13.5" font-weight="700" fill="#ffffff">Planning &amp; Safety Shield</text>
+            </g>
+            <g class="clickable" data-detail="edf">
+              <rect x="465" y="176" width="305" height="34" rx="7" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.4" />
+              <text x="477" y="197" font-size="12" font-weight="600" fill="#1d4ed8">Multi-Task EDF Shield（d_i ≥ step + i）</text>
+            </g>
+            <g class="clickable" data-detail="engine">
+              <rect x="465" y="218" width="305" height="34" rx="7" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.4" />
+              <text x="477" y="239" font-size="12" font-weight="600" fill="#1d4ed8">AdaptiveDecisionEngine（Actor-Critic + CRN-PUCT）</text>
+            </g>
+            <g class="clickable" data-detail="voi_guard">
+              <rect x="465" y="260" width="305" height="36" rx="7" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.4" />
+              <text x="477" y="282" font-size="12" font-weight="600" fill="#1d4ed8">OptionPlanner · Safe-VOI · Dual-Resource Guard</text>
+            </g>
+          </g>
+
+          <!-- L2 Right: Verification -->
+          <g class="arch-node" data-id="verify">
+            <g class="clickable" data-detail="verify">
+              <rect x="815" y="132" width="260" height="176" rx="11" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8" />
+              <rect x="815" y="132" width="260" height="32" rx="11" fill="#7c3aed" />
+              <rect x="815" y="150" width="260" height="14" fill="#7c3aed" />
+              <text x="830" y="153" font-size="13.5" font-weight="700" fill="#ffffff">Verification &amp; Certificates</text>
+            </g>
+            <g class="clickable" data-detail="cert">
+              <rect x="830" y="176" width="230" height="34" rx="7" fill="#ffffff" stroke="#ddd6fe" stroke-width="1.4" />
+              <text x="842" y="197" font-size="12" font-weight="600" fill="#5b21b6">EvidenceState（正反回执证书）</text>
+            </g>
+            <g class="clickable" data-detail="solver">
+              <rect x="830" y="218" width="230" height="34" rx="7" fill="#ffffff" stroke="#ddd6fe" stroke-width="1.4" />
+              <text x="842" y="239" font-size="12" font-weight="600" fill="#5b21b6">Deterministic Solvers（日程/行程）</text>
+            </g>
+            <g class="clickable" data-detail="repair">
+              <rect x="830" y="260" width="230" height="36" rx="7" fill="#ffffff" stroke="#ddd6fe" stroke-width="1.4" />
+              <text x="842" y="282" font-size="12" font-weight="600" fill="#5b21b6">Validator &amp; Targeted Repair</text>
+            </g>
+          </g>
+
+          <!-- L3 Left: Multi-Agent Arbitration & Tools -->
+          <g class="arch-node" data-id="arbiter">
+            <g class="clickable" data-detail="arbiter">
+              <rect x="115" y="358" width="440" height="146" rx="11" fill="#fffbeb" stroke="#d97706" stroke-width="1.8" />
+              <rect x="115" y="358" width="440" height="32" rx="11" fill="#d97706" />
+              <rect x="115" y="376" width="440" height="14" fill="#d97706" />
+              <text x="130" y="379" font-size="13.5" font-weight="700" fill="#ffffff">Multi-Agent Arbitration &amp; Tool Gateway</text>
+            </g>
+            <g class="clickable" data-detail="arbiter_gates">
+              <rect x="130" y="402" width="410" height="38" rx="7" fill="#ffffff" stroke="#fde68a" stroke-width="1.4" />
+              <text x="142" y="425" font-size="12" font-weight="600" fill="#92400e">VerifiableArbiter：记忆溯源 → 证据证书 → 槽位冲突 → 权限审核</text>
+            </g>
+            <g class="clickable" data-detail="tool_registry">
+              <rect x="130" y="450" width="410" height="40" rx="7" fill="#ffffff" stroke="#fde68a" stroke-width="1.4" />
+              <text x="142" y="474" font-size="12" font-weight="600" fill="#92400e">ToolRegistry：READ_ONLY · REVERSIBLE_HOLD · IRREVERSIBLE_COMMIT</text>
+            </g>
+          </g>
+
+          <!-- L3 Right: Durable Runtime -->
+          <g class="arch-node" data-id="runtime">
+            <g class="clickable" data-detail="runtime">
+              <rect x="595" y="358" width="480" height="146" rx="11" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.8" />
+              <rect x="595" y="358" width="480" height="32" rx="11" fill="#1e293b" />
+              <rect x="595" y="376" width="480" height="14" fill="#1e293b" />
+              <text x="610" y="379" font-size="13.5" font-weight="700" fill="#ffffff">Durable Runtime &amp; Split-SQLite Handoff</text>
+            </g>
+            <g class="clickable" data-detail="session_mgr">
+              <rect x="610" y="402" width="450" height="38" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" />
+              <text x="622" y="425" font-size="12" font-weight="600" fill="#0f172a">SessionManager（sessions.sqlite · decision_json · meta.bocpd_state）</text>
+            </g>
+            <g class="clickable" data-detail="split_sqlite">
+              <rect x="610" y="450" width="450" height="40" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" />
+              <text x="622" y="474" font-size="12" font-weight="600" fill="#0f172a">HarnessKernel + Split-SQLite（Worker A/B 预注册 · Sink 原子切换 · Resilience）</text>
+            </g>
+          </g>
+
+          <!-- L4: Observability & Trace -->
+          <g class="arch-node clickable" data-id="trace" data-detail="trace">
+            <rect x="115" y="546" width="960" height="62" rx="11" fill="#ecfdf5" stroke="#059669" stroke-width="1.8" />
+            <rect x="115" y="546" width="9" height="62" rx="3" fill="#059669" />
+            <text x="140" y="572" font-size="14.5" font-weight="700" fill="#064e3b">Observability &amp; Replay（确定性审计与回放）</text>
+            <text x="140" y="593" font-size="12" fill="#047857" font-family="ui-monospace,Consolas,monospace">TraceRecorder (traces/&lt;session_id&gt;.jsonl)  ·  Event Log (event_log / effects / intents)  ·  Deterministic Replay</text>
+          </g>
+
+          <!-- EDGES -->
+          <path id="e-entry-mem" class="arch-edge" d="M 265 86 L 265 128" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#m-dark)" />
+          <path id="e-entry-plan" class="arch-edge" d="M 615 86 L 615 128" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#m-dark)" />
+          <path id="e-entry-ver" class="arch-edge" d="M 945 86 L 945 128" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#m-dark)" />
+          <text x="624" y="112" font-size="11" fill="#475569" font-family="ui-monospace,Consolas,monospace">ParsedTask / ParsedReply</text>
+
+          <path id="e-mem-plan" class="arch-edge" d="M 420 220 L 446 220" fill="none" stroke="#0f766e" stroke-width="2.2" marker-end="url(#m-teal)" />
+          <path id="e-ver-plan" class="arch-edge" d="M 815 220 L 789 220" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#m-blue)" />
+
+          <path id="e-plan-arb" class="arch-edge" d="M 520 308 L 520 334 L 335 334 L 335 354" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#m-dark)" />
+          <path id="e-plan-run" class="arch-edge" d="M 660 308 L 660 354" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#m-dark)" />
+          <text x="668" y="336" font-size="11" fill="#475569" font-family="ui-monospace,Consolas,monospace">PolicyDecision</text>
+
+          <path id="e-ver-run" class="arch-edge" d="M 945 308 L 945 354" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#m-dark)" />
+          <text x="953" y="336" font-size="11" fill="#475569" font-family="ui-monospace,Consolas,monospace">Certificate</text>
+
+          <path id="e-arb-run" class="arch-edge" d="M 555 431 L 591 431" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#m-dark)" />
+
+          <path id="e-arb-trace" class="arch-edge" d="M 335 504 L 335 542" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#m-dark)" />
+          <path id="e-run-trace" class="arch-edge" d="M 835 504 L 835 542" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#m-dark)" />
+
+          <!-- Online Feedback Loop -->
+          <path id="e-feedback" class="arch-edge" d="M 1075 431 L 1134 431 L 1134 108 L 325 108 L 325 128" fill="none" stroke="#0f766e" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#m-teal)" />
+          <text x="1124" y="270" font-size="11" font-weight="700" fill="#0f766e" transform="rotate(-90 1124 270)" text-anchor="middle">Runtime Events → BOCPD Posterior Update</text>
+
+          <!-- Cross-layer Memory Retraction Cascade -->
+          <path id="e-retract-arb" class="arch-edge" d="M 115 268 L 76 268 L 76 442 L 111 442" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#m-red)" />
+          <path id="e-retract-run" class="arch-edge" d="M 76 442 L 76 524 L 720 524 L 720 508" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#m-red)" />
+          <text x="65" y="365" font-size="11" font-weight="700" fill="#dc2626" transform="rotate(-90 65 365)" text-anchor="middle">retract_memory Cascade</text>
+        </svg>
+      </div>
+
+      <div class="legend">
+        <span><i class="line"></i> 控制与数据流</span>
+        <span><i class="line fb"></i> 在线 BOCPD 动力学反馈环</span>
+        <span><i class="line cas"></i> 跨层记忆撤回级联线</span>
+      </div>
+    </section>
+
+    <!-- 02: DECISION ENGINE ARCHITECTURE -->
+    <section id="decision-flow" class="card">
+      <div class="card-head">
+        <h2><span class="kicker">02</span>统一决策引擎信号流（BOCPD + EDF Shield + Actor-Critic + Selective CRN-PUCT）</h2>
+      </div>
+      <div class="svg-box">
+        <svg viewBox="0 0 1160 340" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="df-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155" />
+            </marker>
+            <marker id="df-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0f766e" />
+            </marker>
+            <marker id="df-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb" />
+            </marker>
+          </defs>
+
+          <!-- Col 1 -->
+          <g class="clickable" data-detail="d_state">
+            <rect x="18" y="20" width="220" height="135" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.7" />
+            <text x="32" y="45" font-size="13.5" font-weight="700" fill="#0f172a">DecisionState</text>
+            <text x="32" y="65" font-size="11" fill="#475569" font-family="ui-monospace,Consolas,monospace">sessions_to_decision_state()</text>
+            <text x="32" y="89" font-size="11.5" fill="#334155">• Active Tasks &amp; Deadlines</text>
+            <text x="32" y="108" font-size="11.5" fill="#334155">• Slot Status &amp; Hold TTL</text>
+            <text x="32" y="127" font-size="11.5" fill="#334155">• Pending Asks &amp; Legal Actions</text>
+          </g>
+
+          <g class="clickable" data-detail="bocpd">
+            <rect x="18" y="182" width="220" height="138" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8" />
+            <text x="32" y="207" font-size="13.5" font-weight="700" fill="#115e59">BOCPDDynamicsEstimator</text>
+            <text x="32" y="227" font-size="11" fill="#0f766e" font-family="ui-monospace,Consolas,monospace">meta.bocpd_state (SQLite)</text>
+            <text x="32" y="251" font-size="11.5" fill="#334155">• Beta-Binomial Run-Length Post</text>
+            <text x="32" y="270" font-size="11.5" fill="#334155">• 4 Rates (cont / reply / prior / inv)</text>
+            <text x="32" y="289" font-size="11.5" fill="#334155">• 8-dim Posterior + Epistemic Std</text>
+          </g>
+
+          <!-- Col 2 -->
+          <g class="clickable" data-detail="edf">
+            <rect x="282" y="20" width="260" height="118" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8" />
+            <text x="298" y="45" font-size="13.5" font-weight="700" fill="#991b1b">Multi-Task EDF Safety Shield</text>
+            <text x="298" y="65" font-size="11" fill="#b91c1c" font-family="ui-monospace,Consolas,monospace">worst_case_survivable_edf()</text>
+            <text x="298" y="88" font-size="11.5" fill="#334155">• Worst-Case 1-Step Rollforward</text>
+            <text x="298" y="107" font-size="11.5" fill="#334155">• Sorted Rescue Deadlines d_i ≥ t+i</text>
+            <text x="298" y="126" font-size="11.5" font-weight="700" fill="#dc2626">• Unsafe Action Mask (logit = -1e9)</text>
+          </g>
+
+          <g class="clickable" data-detail="d_net">
+            <rect x="282" y="164" width="260" height="156" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" />
+            <text x="298" y="189" font-size="13.5" font-weight="700" fill="#1d4ed8">Action-Conditioned Actor-Critic</text>
+            <text x="298" y="209" font-size="11" fill="#2563eb" font-family="ui-monospace,Consolas,monospace">24-dim State + 24-dim Per-Action</text>
+            <text x="298" y="233" font-size="11.5" fill="#334155">• State Enc → h_s (192)</text>
+            <text x="298" y="252" font-size="11.5" fill="#334155">• Shared Action Enc → h_a[i] (192)</text>
+            <text x="298" y="271" font-size="11.5" fill="#334155">• Actor: [h_s, h_a, h_s⊙h_a] → π(a|s)</text>
+            <text x="298" y="290" font-size="11.5" fill="#334155">• Critic: Masked Mean Pool → V(s)</text>
+          </g>
+
+          <!-- Col 3 -->
+          <g class="clickable" data-detail="d_gate">
+            <rect x="588" y="20" width="272" height="114" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8" />
+            <text x="604" y="45" font-size="13.5" font-weight="700" fill="#5b21b6">Selective Search Gate</text>
+            <text x="604" y="68" font-size="11.5" fill="#334155">Top1 − Top2 Margin ≥ τ_m</text>
+            <text x="604" y="87" font-size="11.5" fill="#334155">AND Epistemic Std &lt; τ_u AND EDF &gt; 0</text>
+            <text x="604" y="108" font-size="11.5" font-weight="700" fill="#7c3aed">Pass → Direct Shielded Policy</text>
+            <text x="604" y="124" font-size="11.5" fill="#6d28d9">Miss → Trigger Belief Search</text>
+          </g>
+
+          <g class="clickable" data-detail="d_puct">
+            <rect x="588" y="164" width="272" height="156" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8" />
+            <text x="604" y="189" font-size="13.5" font-weight="700" fill="#b45309">Belief-Space CRN-PUCT</text>
+            <text x="604" y="209" font-size="11" fill="#d97706" font-family="ui-monospace,Consolas,monospace">sample_belief_step()</text>
+            <text x="604" y="233" font-size="11.5" fill="#334155">• Top-K Candidates + HOLD / ASK</text>
+            <text x="604" y="252" font-size="11.5" fill="#334155">• Paired RNG Seeds Across Actions</text>
+            <text x="604" y="271" font-size="11.5" fill="#334155">• Rollout Under BOCPD Estimates</text>
+            <text x="604" y="290" font-size="11.5" fill="#334155">• Leaf Bootstrap via Critic V(s')</text>
+          </g>
+
+          <!-- Col 4 -->
+          <g class="clickable" data-detail="d_actions">
+            <rect x="906" y="46" width="234" height="248" rx="11" fill="#0f172a" stroke="#334155" stroke-width="1.6" />
+            <text x="924" y="76" font-size="14" font-weight="700" fill="#ffffff">Unified Action Space</text>
+            <text x="924" y="96" font-size="11" fill="#94a3b8" font-family="ui-monospace,Consolas,monospace">PolicyDecision → SessionManager</text>
+
+            <rect x="924" y="114" width="198" height="32" rx="7" fill="#1e293b" stroke="#3b82f6" />
+            <text x="936" y="134" font-size="12" font-weight="700" fill="#93c5fd">HOLD · 可逆占位</text>
+
+            <rect x="924" y="154" width="198" height="32" rx="7" fill="#1e293b" stroke="#475569" />
+            <text x="936" y="174" font-size="12" font-weight="700" fill="#e2e8f0">ASK / WAIT · 询问或等待</text>
+
+            <rect x="924" y="194" width="198" height="32" rx="7" fill="#1e293b" stroke="#475569" />
+            <text x="936" y="214" font-size="12" font-weight="700" fill="#e2e8f0">RELEASE · 释放占位</text>
+
+            <rect x="924" y="234" width="198" height="32" rx="7" fill="#1e293b" stroke="#475569" />
+            <text x="936" y="254" font-size="12" font-weight="700" fill="#e2e8f0">EXECUTE / ESCALATE</text>
+          </g>
+
+          <!-- Connectors -->
+          <path d="M 238 78 L 278 78" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#df-arr)" />
+          <path d="M 238 122 L 260 122 L 260 218 L 278 218" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#df-arr)" />
+          <path d="M 238 252 L 278 252" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#df-teal)" />
+          <path d="M 238 308 L 564 308 L 564 268 L 584 268" fill="none" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#df-teal)" />
+          <path d="M 412 138 L 412 160" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#df-arr)" />
+          <path d="M 542 208 L 564 208 L 564 78 L 584 78" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#df-blue)" />
+          <path d="M 542 246 L 584 246" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#df-blue)" />
+          <path d="M 724 134 L 724 160" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#df-arr)" />
+          <path d="M 860 78 L 884 78 L 884 140 L 902 140" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#df-arr)" />
+          <path d="M 860 244 L 902 244" fill="none" stroke="#d97706" stroke-width="2.2" marker-end="url(#df-arr)" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- 03: DURABLE RUNTIME & SAFETY INVARIANTS -->
+    <section id="runtime-invariants" class="card">
+      <div class="card-head">
+        <h2><span class="kicker">03</span>Durable Runtime 状态机、四道门仲裁与 Split-SQLite 交接</h2>
+      </div>
+      <div class="two-col">
+        <div class="sub-box">
+          <h3>SessionManager 持久化状态机</h3>
+          <svg viewBox="0 0 560 330" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="s-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155" />
+              </marker>
+              <marker id="s-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#dc2626" />
+              </marker>
+            </defs>
+
+            <g class="clickable" data-detail="sm_running">
+              <rect x="20" y="34" width="110" height="44" rx="9" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8" />
+              <text x="75" y="61" text-anchor="middle" font-size="12.5" font-weight="700" fill="#312e81">RUNNING</text>
+            </g>
+
+            <g class="clickable" data-detail="sm_wait_user">
+              <rect x="195" y="30" width="155" height="52" rx="9" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+              <text x="272" y="53" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">WAITING_USER</text>
+              <text x="272" y="71" text-anchor="middle" font-size="10.5" fill="#b45309">待审核 / 缺证据 · 可选 HOLD</text>
+            </g>
+
+            <path d="M 248 30 C 248 0, 298 0, 298 26" fill="none" stroke="#d97706" stroke-width="1.7" marker-end="url(#s-arr)" />
+            <text x="272" y="14" text-anchor="middle" font-size="10.5" fill="#92400e">defer / empty / unknown / 证据未齐</text>
+
+            <g class="clickable" data-detail="sm_wait_timer">
+              <rect x="195" y="144" width="155" height="52" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+              <text x="272" y="167" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">WAITING_TIMER</text>
+              <text x="272" y="185" text-anchor="middle" font-size="10.5" fill="#1d4ed8">Guarded Alarm (rev)</text>
+            </g>
+
+            <path d="M 350 160 C 392 146, 392 192, 354 180" fill="none" stroke="#2563eb" stroke-width="1.7" marker-end="url(#s-arr)" />
+            <text x="445" y="170" text-anchor="middle" font-size="10.5" fill="#1d4ed8">reschedule → rev+1</text>
+
+            <g class="clickable" data-detail="sm_committed">
+              <rect x="195" y="254" width="155" height="52" rx="9" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+              <text x="272" y="277" text-anchor="middle" font-size="13" font-weight="700" fill="#065f46">COMMITTED</text>
+              <text x="272" y="295" text-anchor="middle" font-size="10.5" fill="#047857">幂等投递 · 回写 BOCPD</text>
+            </g>
+
+            <g class="clickable" data-detail="sm_revoked">
+              <rect x="415" y="226" width="128" height="70" rx="9" fill="#fef2f2" stroke="#dc2626" stroke-width="2" />
+              <text x="479" y="252" text-anchor="middle" font-size="13" font-weight="700" fill="#991b1b">REVOKED</text>
+              <text x="479" y="270" text-anchor="middle" font-size="10.5" fill="#b91c1c">rollback(hold_token)</text>
+              <text x="479" y="286" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">active = 0</text>
+            </g>
+
+            <path d="M 130 56 L 191 56" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#s-arr)" />
+            <path d="M 75 78 L 75 170 L 191 170" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#s-arr)" />
+            <text x="128" y="162" text-anchor="middle" font-size="10.5" fill="#475569">免审且证据齐</text>
+
+            <path d="M 272 82 L 272 140" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#s-arr)" />
+            <text x="280" y="116" font-size="10.5" fill="#334155">approve + 证书通过</text>
+
+            <path d="M 272 196 L 272 250" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#s-arr)" />
+            <text x="280" y="228" font-size="10.5" fill="#047857">tick (A 崩由 B 接管)</text>
+
+            <path d="M 350 66 L 479 66 L 479 222" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#s-red)" />
+            <text x="470" y="114" text-anchor="end" font-size="10.5" fill="#dc2626">cancel / retract_memory</text>
+            <path d="M 350 188 L 442 188 L 442 222" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#s-red)" />
+          </svg>
+        </div>
+
+        <div class="sub-box">
+          <h3>四道门仲裁 + Split-SQLite 预注册切换</h3>
+          <svg viewBox="0 0 560 330" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="r-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155" />
+              </marker>
+            </defs>
+
+            <text x="16" y="20" font-size="11.5" font-weight="700" fill="#b45309" font-family="ui-monospace,Consolas,monospace">A. VerifiableArbiter（任意拒绝/冲突败方 → rollback(hold_token)）</text>
+            <g class="clickable" data-detail="gate_mem">
+              <rect x="16" y="32" width="118" height="56" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.6" />
+              <text x="75" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">① 记忆溯源</text>
+              <text x="75" y="72" text-anchor="middle" font-size="10.5" fill="#78350f">validate_deps</text>
+            </g>
+
+            <g class="clickable" data-detail="gate_cert">
+              <rect x="152" y="32" width="118" height="56" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6" />
+              <text x="211" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="#5b21b6">② 证据证书</text>
+              <text x="211" y="72" text-anchor="middle" font-size="10.5" fill="#6d28d9">certificate_ok</text>
+            </g>
+
+            <g class="clickable" data-detail="gate_conflict">
+              <rect x="288" y="32" width="118" height="56" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6" />
+              <text x="347" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">③ 冲突裁决</text>
+              <text x="347" y="72" text-anchor="middle" font-size="10.5" fill="#1d4ed8">关键性/死线排序</text>
+            </g>
+
+            <g class="clickable" data-detail="gate_review">
+              <rect x="424" y="32" width="120" height="56" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.6" />
+              <text x="484" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">④ 权限审核</text>
+              <text x="484" y="72" text-anchor="middle" font-size="10.5" fill="#047857">不可逆提交授权</text>
+            </g>
+
+            <path d="M 134 60 L 148 60" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#r-arr)" />
+            <path d="M 270 60 L 284 60" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#r-arr)" />
+            <path d="M 406 60 L 420 60" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#r-arr)" />
+
+            <line x1="16" y1="108" x2="544" y2="108" stroke="#e2e8f0" stroke-width="1.4" />
+
+            <text x="16" y="132" font-size="11.5" font-weight="700" fill="#0f172a" font-family="ui-monospace,Consolas,monospace">B. Split-SQLite Pre-Register-Before-Switch</text>
+
+            <g class="clickable" data-detail="sq_arm">
+              <rect x="16" y="146" width="150" height="68" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.6" />
+              <text x="91" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">1. Arm Worker A/B</text>
+              <text x="91" y="186" text-anchor="middle" font-size="10.5" fill="#475569">独立 SQLite 写入 rev</text>
+              <text x="91" y="202" text-anchor="middle" font-size="10.5" fill="#475569">切换前不可投递</text>
+            </g>
+
+            <g class="clickable" data-detail="sq_switch">
+              <rect x="200" y="146" width="160" height="68" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" />
+              <text x="280" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">2. Atomic Sink Switch</text>
+              <text x="280" y="186" text-anchor="middle" font-size="10.5" fill="#1d4ed8">BEGIN IMMEDIATE</text>
+              <text x="280" y="202" text-anchor="middle" font-size="10.5" fill="#1d4ed8">current.rev = rev</text>
+            </g>
+
+            <g class="clickable" data-detail="sq_fire">
+              <rect x="394" y="146" width="150" height="68" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.8" />
+              <text x="469" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">3. Idempotent Fire</text>
+              <text x="469" y="186" text-anchor="middle" font-size="10.5" fill="#047857">A 崩 → B 接管</text>
+              <text x="469" y="202" text-anchor="middle" font-size="10.5" fill="#047857">核验 active &amp; 唯一键</text>
+            </g>
+
+            <path d="M 166 180 L 196 180" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#r-arr)" />
+            <path d="M 360 180 L 390 180" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#r-arr)" />
+
+            <g class="clickable" data-detail="sq_cascade">
+              <rect x="16" y="236" width="528" height="72" rx="9" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5" />
+              <text x="32" y="259" font-size="12.5" font-weight="700" fill="#991b1b">Memory-Retraction Cascade Invariant</text>
+              <text x="32" y="279" font-size="11.5" fill="#7f1d1d">retract_memory(ep) → ① Wiki retracted=1 → ② Sink current.active=0</text>
+              <text x="32" y="297" font-size="11.5" fill="#7f1d1d">→ ③ Session REVOKED &amp; rollback(hold_token) → fire_reminder 二次拦截</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- SLIDE-OVER DETAIL DRAWER -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <span class="drawer-badge" id="dr-badge">LAYER</span>
+        <h3 id="dr-title">模块名称</h3>
+      </div>
+      <button class="drawer-close" id="drawer-close" title="关闭 (ESC)">×</button>
+    </div>
+    <div class="drawer-body">
+      <div class="d-block">
+        <div class="d-label">架构定位</div>
+        <p class="d-text" id="dr-role"></p>
+      </div>
+      <div class="d-block">
+        <div class="d-label">内部机制与工作流程</div>
+        <ul class="d-list" id="dr-steps"></ul>
+      </div>
+      <div class="d-block">
+        <div class="d-label">输入 → 输出与状态契约</div>
+        <div class="d-box" id="dr-io"></div>
+      </div>
+      <div class="d-block">
+        <div class="d-label">核心设计不变量</div>
+        <div class="d-inv" id="dr-inv"></div>
+      </div>
+      <div class="d-block">
+        <div class="d-label">对应源码与接口</div>
+        <ul class="d-files" id="dr-files"></ul>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    (function () {
+      const DETAILS = {
+        entry: {
+          badge: "L1 · ENTRY & INTENT",
+          bg: "#eef2ff", color: "#4f46e5",
+          title: "Entry & Intent（入口与意图解析层）",
+          role: "整个 Harness 的统一交互入口，负责承接 CLI 多进程命令、将自然语言任务/用户回复解析为严格结构化对象，以及驱动有界工具修复循环。",
+          steps: [
+            "CLI 提供 start / reply / event / retract / tick / trace 子命令，并支持 --policy、--checkpoint、--mode mock|live、--fallback-local 参数。",
+            "parse_task_prompt 与 parse_user_reply 根据持久化会话 mode 分流：mock 走确定性双语本地解析，live 严格调用 OpenAI 兼容模型客户端并执行 JSON Schema 校验。",
+            "AgentLoop 在工具调用轮次与修复次数上限内执行，通过校验器将结构化错误回灌模型做定向修复。"
+          ],
+          io: "IN : 自然语言任务 / 用户回复 / 异步事件 / CLI 参数\nOUT: ParsedTask / ParsedReply (intent ∈ {approve, cancel, defer, empty, provide_evidence, update_constraint, unknown})",
+          inv: "live 模式下缺密钥或返回畸形 JSON 时直接报错，绝不静默回退本地解析器（除非显式传入 fallback_to_local=True）；cancel / defer / empty / unknown 永远不能被解析为 approved=True。",
+          files: ["simon_harness/cli.py", "simon_harness/session/intent_parser.py", "simon_harness/agent/model_client.py", "simon_harness/agent/loop.py"]
+        },
+        memory: {
+          badge: "L2 · MEMORY & BELIEF",
+          bg: "#f0fdfa", color: "#0f766e",
+          title: "Memory & Online Belief（记忆与在线信念层）",
+          role: "同时管理“跨会话长期经验记忆”、“有限窗口上下文装配”和“环境动力学在线概率估计”三类状态，为上层规划与仲裁提供可审计先验。",
+          steps: [
+            "ExperienceWiki 持久化任务历史片段，定期 Dream 构建版本化场景知识页，并按时间衰减聚合先验。",
+            "ContextBudgeter 在固定上下文预算下按 Tier 0–3 优先级确定性裁剪历史内容。",
+            "BOCPDDynamicsEstimator 实时吸收运行反馈，动态维护环境竞争率、回复率、可用率、失效率的后验分布。"
+          ],
+          io: "IN : 历史 Episode、执行反馈、运行时事件（slot_taken / quiet_tick / reply / retract）\nOUT: WikiPage、Bounded Context、8 维 BOCPD 后验向量与依赖有效性判定",
+          inv: "任何依赖已撤回或过期记忆的计划和定时任务必须被拦截或级联作废；上下文裁剪永远不得丢弃 Tier 0 硬约束。",
+          files: ["simon_harness/memory/experience_wiki.py", "simon_harness/memory/context_budget.py", "simon_harness/planner/bocpd.py"]
+        },
+        wiki: {
+          badge: "L2 · MEMORY SUBMODULE",
+          bg: "#f0fdfa", color: "#0f766e",
+          title: "ExperienceWiki（可审计长期记忆库）",
+          role: "基于 SQLite 的追加式经验记忆存储，为多智能体提供按 domain 与 scene 隔离的可版本化经验页面及依赖溯源能力。",
+          steps: [
+            "record_episode 以追加方式写入历史片段并计算内容摘要，拒绝相同 episode_id 下的静默篡改。",
+            "dream() 仅聚合 retracted=0 且在 TTL 窗口内的有效 episode，生成递增的 wiki_version 页面。",
+            "estimate_priors() 支持半衰期时间衰减平滑，旧历史权重自然衰减。",
+            "retract_episode() 显式标记撤回并递增 revision，触发跨层依赖校验失败。"
+          ],
+          io: "STORAGE: kernel SQLite (episodes / wiki_builds / wiki_pages)\nAPI: record_episode · dream · query_page · estimate_priors · validate_dependencies · retract_episode",
+          inv: "历史记录不可被静默覆盖；validate_dependencies 对任何引用 retracted=1 记忆的计划必须返回失败。",
+          files: ["simon_harness/memory/experience_wiki.py"]
+        },
+        budget: {
+          badge: "L2 · MEMORY SUBMODULE",
+          bg: "#f0fdfa", color: "#0f766e",
+          title: "ContextBudgeter（分层上下文预算器）",
+          role: "在有限上下文容量下以确定性优先级装配提示词与工具输出，防止长对话历史挤掉关键约束或活跃状态。",
+          steps: [
+            "将上下文条目划分为 Tier 0（硬约束）、Tier 1（活跃状态）、Tier 2（验证记忆）、Tier 3（可选历史）。",
+            "assemble() 按层级顺序装填，超出预算时仅从低优先级向高优先级丢弃。",
+            "bound_tool_result() 对冗长工具输出执行有界截断，避免单次工具调用撑爆上下文窗口。"
+          ],
+          io: "IN : list[ContextItem(key, text, tier)] + context_budget\nOUT: AssembledContext(kept, dropped, used_units)",
+          inv: "Tier 0 硬约束条目永不被静默裁剪；若硬约束本身超出预算则显式抛出 ContextBudgetError。",
+          files: ["simon_harness/memory/context_budget.py"]
+        },
+        bocpd: {
+          badge: "L2 · ONLINE BELIEF",
+          bg: "#f0fdfa", color: "#0f766e",
+          title: "BOCPDDynamicsEstimator（在线变点检测）",
+          role: "基于精确截断共轭 Beta-Binomial BOCPD（Adams & MacKay）实时追踪 4 个未知且会突变的环境动力学概率，并持久化于 SQLite。",
+          steps: [
+            "为 contention_prob、reply_prob、factor_prior、invalidation_prob 分别维护截断运行长度分布 r ∈ {0..R_max}。",
+            "每次收到观测 (successes, failures) 时，用 exact Beta-Binomial 对数边际似然更新各运行长度权重，并按 hazard 概率分出 r=0 的变点分支。",
+            "输出贝叶斯模型平均（BMA）均值、混合认知不确定度 epistemic_uncertainty，以及偏移门控估计 shift_gated_estimates()。",
+            "通过 to_dict() / from_dict() 持久化在 sessions.sqlite 的 meta.bocpd_state 中，跨进程无缝延续。"
+          ],
+          io: "IN : observe_contention / observe_reply / observe_factor / observe_invalidation\nOUT: point_estimates() · shift_gated_estimates() · epistemic_uncertainty() · 8-dim posterior_vector()",
+          inv: "严格零真值泄露：仅依赖智能体可观测事件更新后验；冷启动（0 观测）下使用无偏先验，仅在观测到突变不确定度升高后触发风险门控。",
+          files: ["simon_harness/planner/bocpd.py", "research/bocpd.py"]
+        },
+        planning: {
+          badge: "L2 · PLANNING & SHIELD",
+          bg: "#eff6ff", color: "#1d4ed8",
+          title: "Planning & Safety Shield（统一规划与安全护盾层）",
+          role: "将“直接执行、可逆占位、主动询问、等待、释放、升级介入”统一在同一决策空间，在硬安全边界下平衡长期收益与风险。",
+          steps: [
+            "多会话运行时通过 sessions_to_decision_state() 将活跃会话转化为统一的多任务 DecisionState。",
+            "入口先经多任务 EDF 安全护盾过滤，再由 AdaptiveDecisionEngine 结合神经网络先验与按需 CRN-PUCT 选出最优动作。",
+            "同时保留单步 Safe-VOI、双资源 Guard 与确定性 OptionPreservingPlanner 支撑不同调度粒度。"
+          ],
+          io: "IN : DecisionState / BeliefState + BOCPD 后验\nOUT: PolicyDecision(action, edf_margin, edf_safe, search_triggered, action_scores, recommended_query)",
+          inv: "所有决策模块均只读可观测信念状态；未经安全护盾放行的高危动作不得进入执行路径。",
+          files: ["simon_harness/planner/adaptive_policy.py", "simon_harness/planner/option_planner.py", "simon_harness/planner/safe_voi.py", "simon_harness/planner/guard.py"]
+        },
+        edf: {
+          badge: "L2 · HARD SAFETY BOUNDARY",
+          bg: "#fef2f2", color: "#b91c1c",
+          title: "Multi-Task EDF Safety Shield（多任务单位容量安全护盾）",
+          role: "在每一步动作选择前，从组合调度层面判定候选动作是否会破坏活跃关键任务的最坏情形可存活边界。",
+          steps: [
+            "对每个合法候选动作执行最坏情况一步前推：假设未锁定空位被抢、在途询问超时、依赖外部条件的占位中途作废。",
+            "只将“最晚升级时间 (deadline - esc_lead)”与“未过期且无外部依赖的铁保底占位 (factor_id is None)”视为可靠救命退路，回溯寻找不重复分配。",
+            "将所有活跃关键任务的救命截止时间升序排列，检查单位动作容量约束 d_i ≥ step + i，计算最小余量 min_edf_margin。",
+            "对余量 < 0 的高危动作输出掩码 False，并在神经网络层将对应 logit 置为 -1e9 硬屏蔽。"
+          ],
+          io: "IN : DecisionState + legal_actions\nOUT: safe_action_mask (list[bool]) + min_edf_margin (int) + worst_case_survivable_edf (bool)",
+          inv: "只要初始状态满足 EDF 可行性，每步严格限制在护盾掩码内动作即可保证所有活跃关键任务在最坏外生干扰下均有确定性兜底路径。",
+          files: ["simon_harness/planner/adaptive_policy.py", "research/scaled_env.py"]
+        },
+        engine: {
+          badge: "L2 · UNIFIED POLICY",
+          bg: "#eff6ff", color: "#1d4ed8",
+          title: "AdaptiveDecisionEngine（统一自适应决策引擎）",
+          role: "将训练好的动作条件 Actor-Critic 策略、BOCPD 后验、EDF 护盾与按需 CRN-PUCT 信念搜索统一接入运行时。",
+          steps: [
+            "支持四种策略后端：adaptive（自动懒加载训练权重，无 PyTorch 时退回 bocpd_puct）、neural_puct、bocpd_puct、legacy。",
+            "进程级缓存 _SCORER_CACHE 复用加载后的模型权重，避免多会话重复反序列化。",
+            "先经 EDF 掩码与策略网络计算 Top1−Top2 置信度间隔；若高置信且 BOCPD 不确定度低且 EDF 余量充足，直接走快速路径跳过搜索。",
+            "否则触发对齐 RNG 流的 CRN-PUCT 信念推演，结合 Critic 叶节点估分选出最终动作并写入审计记录。"
+          ],
+          io: "IN : DecisionState + target_task_id + BOCPDDynamicsEstimator\nOUT: PolicyDecision (序列化写入 sessions.sqlite 的 decision_json 与 trace)",
+          inv: "模块顶层无强制第三方依赖导入，torch 仅在 NeuralPolicyScorer 内部懒加载；CRN 推演按排序槽位等量消耗随机数防止分支流失步。",
+          files: ["simon_harness/planner/adaptive_policy.py", "research/checkpoints/iter4_mlp_exit_r2_s101.pt"]
+        },
+        voi_guard: {
+          badge: "L2 · PLANNING SUBMODULES",
+          bg: "#eff6ff", color: "#1d4ed8",
+          title: "OptionPlanner · Safe-VOI · Dual-Resource Guard",
+          role: "提供确定性多步前瞻规划、单步风险感知主动询问排序，以及双资源时间窗最晚安全提醒时刻求解。",
+          steps: [
+            "OptionPreservingPlanner 在 DynamicWorld 上执行有限预算多步束搜索前瞻并受最坏情形存活约束。",
+            "Safe-VOI 仅在回复延迟或丢失也不越过关键死线的安全查询集合 Q_safe 内做上界剪枝排序。",
+            "Guard 通过共享预算的二分回放求解最晚安全提醒时刻 alert_at，并严格输出 protected / conflict_proved / unresolved 三路语义。"
+          ],
+          io: "IN : Case(goals, busy) / SafeVoiCase / BeliefState\nOUT: Advice(alert_at, status, witness) / SafeVoi Action / Option Action",
+          inv: "Guard 在预算耗尽时只能返回 unresolved（绝不伪装 conflict_proved），且当前步未决时立即返回 alert_at = now 请求介入。",
+          files: ["simon_harness/planner/option_planner.py", "simon_harness/planner/safe_voi.py", "simon_harness/planner/guard.py", "simon_harness/planner/search.py"]
+        },
+        verify: {
+          badge: "L2 · VERIFICATION LAYER",
+          bg: "#f5f3ff", color: "#6d28d9",
+          title: "Verification & Certificates（确定性校验与证书层）",
+          role: "将语义抽取与约束求解彻底解耦：大模型负责理解口语并抽取结构化规格，确定性模块负责校验合法性、求解最优方案并签发完成证据证书。",
+          steps: [
+            "validate_spec 严格检查抽取出的时间窗、忙时段、时长与约束结构。",
+            "确定性求解器生成可行日程或行程方案，无法通过校验时给出精准错误原因驱动定向修复。",
+            "EvidenceState 持续累积正反回执，判断任务目标是否已具备可审计的完成证明。"
+          ],
+          io: "IN : 结构化任务规格 + 显式 yes/no 时段回执\nOUT: 验证通过的解 / 定向错误反馈 / EvidenceState 证书判定",
+          inv: "未经确定性校验或缺少完成证据证书的候选方案，不允许越权进入正式提交状态。",
+          files: ["simon_harness/verify/certificate.py", "simon_harness/verify/trip_solver.py", "simon_harness/verify/template_adapter.py"]
+        },
+        cert: {
+          badge: "L2 · VERIFY SUBMODULE",
+          bg: "#f5f3ff", color: "#6d28d9",
+          title: "EvidenceState（完成证据证书）",
+          role: "在部分可观测日程中区分“找到一个可行时段”与“证明它是合法最早时段”，并反向指导下一轮最该询问的缺口时段。",
+          steps: [
+            "在离散 30 分钟工作时间格上维护已知忙区间、显式肯定回执 yes 与显式否定回执 no。",
+            "has_certificate() 仅当存在合法 yes 时段，且在 earliest_required=True 时所有严格更早的合法格点均被忙区间或 no 回执排除时，才返回认证通过。",
+            "证据未齐时，结合 select_first 按从早到晚顺序返回 recommended_query，指导会话继续追问。"
+          ],
+          io: "STATE: work_start, work_end, duration_min, busy_intervals, earliest_required, yes[], no[]\nOUT: (ok, cert_slot, cert_reason) + recommended_query",
+          inv: "当 earliest_required=True 时，仅拿到某时段可用回执绝不能签发证书，必须完备排除全部更早合法格点。",
+          files: ["simon_harness/verify/certificate.py"]
+        },
+        solver: {
+          badge: "L2 · VERIFY SUBMODULE",
+          bg: "#f5f3ff", color: "#6d28d9",
+          title: "Deterministic Solvers（日程与行程确定性求解器）",
+          role: "对结构化后的日程区间与多城市航班行程约束做精确区间合并与约束求解，避免模型直接口算时间或串联航班出错。",
+          steps: [
+            "Calendar 求解器合并忙时段并扫描工作窗内全部合法时间格，精确输出最早可行槽位。",
+            "Trip 求解器在城市停留天数、直飞拓扑与固定会议日期约束下搜索精确满足全部约束的行程链。"
+          ],
+          io: "IN : 校验通过的 Normalized Spec\nOUT: 精确满足全部硬约束的可行解或不可行诊断",
+          inv: "同一输入规格永远产出确定性一致结果，不依赖随机采样。",
+          files: ["simon_harness/verify/trip_solver.py", "simon_harness/verify/certificate.py", "simon_harness/verify/template_adapter.py"]
+        },
+        repair: {
+          badge: "L2 · VERIFY SUBMODULE",
+          bg: "#f5f3ff", color: "#6d28d9",
+          title: "Validator & Targeted Repair（规格校验与定向修复）",
+          role: "把确定性校验失败转化为结构化诊断反馈，接入 AgentLoop 在有界修复轮次内引导模型精准修补字段。",
+          steps: [
+            "检查时间格式、起止先后、持续时长合法性与必填字段完整性。",
+            "校验失败时不笼统重试，而是把具体违规字段和约束冲突作为下一轮修复指令回灌给模型。",
+            "超过 max_repairs 仍不合法则显式返回 invalid 状态并中止提交。"
+          ],
+          io: "IN : 模型原始 JSON 规格输出\nOUT: (normalized_spec, None) 或 (None, structured_issue)",
+          inv: "绝不把未通过 Schema 与语义校验的半成品规格放行给求解器或工具层。",
+          files: ["simon_harness/agent/loop.py", "simon_harness/verify/trip_solver.py"]
+        },
+        arbiter: {
+          badge: "L3 · MULTI-AGENT & TOOLS",
+          bg: "#fffbeb", color: "#b45309",
+          title: "Multi-Agent Arbitration & Tool Gateway（多智能体仲裁与工具网关）",
+          role: "负责多角色智能体的记忆/工具权限隔离、跨领域提案冲突裁决，以及按副作用等级管控所有外部动作。",
+          steps: [
+            "MultiAgentCoordinator 按 AgentSpec 严格隔离各角色的记忆读取范围（domain + memory_scenes）与允许工具白名单。",
+            "汇总各角色提交的 AgentProposal 后，统一交由 VerifiableArbiter 按四道门顺序裁决。",
+            "所有工具调用统一经过 ToolRegistry 校验参数、权限与副作用级别，对被拒或落败提案自动回滚可逆占位。"
+          ],
+          io: "IN : list[AgentSpec] + list[AgentProposal]\nOUT: CoordinationReport (approved / deferred_conflict / clarify / rejected_memory / holds_rolled_back)",
+          inv: "任何 worker 不得直接调用 IRREVERSIBLE_COMMIT 工具；共享资源冲突中关键任务优先，败方占位必须幂等回滚。",
+          files: ["simon_harness/agents/coordinator.py", "simon_harness/agents/arbiter.py", "simon_harness/agents/spec.py", "simon_harness/tools/registry.py"]
+        },
+        arbiter_gates: {
+          badge: "L3 · ARBITER PIPELINE",
+          bg: "#fffbeb", color: "#b45309",
+          title: "VerifiableArbiter（四道门顺序仲裁器）",
+          role: "以固定、确定性的四阶段流水线审查所有并发提案，保证无效提案不会污染共享槽位。",
+          steps: [
+            "门 ① 记忆溯源：校验 memory_deps 指向的 episode 与 wiki 版本未撤回且未过期，否则 rejected_memory。",
+            "门 ② 证据证书：校验 certificate_ok=True，否则返回 clarify 要求补充证据。",
+            "门 ③ 共享槽位冲突：按确定性键 (not is_critical, deadline_min, -confidence, agent_id) 排序抢占槽位，后到冲突者 deferred_conflict。",
+            "门 ④ 权限审核：涉及 requires_review 或关键提交门控时置为 awaiting_review，通过后方为 approved。"
+          ],
+          io: "IN : proposals + shared_busy_slots + ExperienceWiki + ToolRegistry\nOUT: ArbiterReport + 确定性裁决轨迹事件",
+          inv: "门 ① 与门 ② 排在门 ③ 之前，确保失效记忆或无证提案在占用共享资源前就被拦截；全部拒绝路径均自动调用 rollback(hold_token)。",
+          files: ["simon_harness/agents/arbiter.py"]
+        },
+        tool_registry: {
+          badge: "L3 · TOOL ISOLATION",
+          bg: "#fffbeb", color: "#b45309",
+          title: "ToolRegistry（三级副作用工具网关）",
+          role: "把工具按外部后果分级隔离，为“先占坑、后确认、错则回滚”的决策架构提供底层原语。",
+          steps: [
+            "READ_ONLY：只读查询类工具，在白名单内可直接执行。",
+            "REVERSIBLE_HOLD：可逆占位工具（如 hold_slot、stage_release_draft），执行后返回唯一 hold_token 并登记回滚句柄。",
+            "IRREVERSIBLE_COMMIT：不可逆提交工具（如 book_slot、publish_release），在 allow_irreversible=False 时直接拒绝，必须由仲裁层显式放行。",
+            "rollback(hold_token) / rollback_all() 支持幂等撤销活跃占位并释放沙箱资源。"
+          ],
+          io: "API: register · schemas(allowed_tools) · execute(..., allow_irreversible) · rollback(hold_token) · active_holds()",
+          inv: "未授权不可逆调用返回 denied=True 且不产生任何外部副作用；hold_token 回滚具备幂等性。",
+          files: ["simon_harness/tools/registry.py", "simon_harness/tools/builtin.py"]
+        },
+        runtime: {
+          badge: "L3 · DURABLE RUNTIME",
+          bg: "#f1f5f9", color: "#0f172a",
+          title: "Durable Runtime & Split-SQLite（持久化运行时层）",
+          role: "将交互会话、定时任务发布、双 Worker 故障转移、在线 BOCPD 持久状态与弹性熔断原语整合为可跨进程恢复的执行底座。",
+          steps: [
+            "SessionManager 负责多会话 SQLite 持久化、用户回复闭环、事件注入与策略动态调度。",
+            "HarnessKernel 统一协调经验记忆、计划发布、记忆撤回级联与定时触发。",
+            "Split-SQLite 交接协议通过先预注册 Worker A/B 再原子切换 Sink 修订号实现单机崩溃安全投递。"
+          ],
+          io: "STORAGE: sessions.sqlite · kernel/sink.sqlite · worker_A.sqlite · worker_B.sqlite · wiki.sqlite",
+          inv: "任意进程重启后状态无损恢复；单机 Worker 故障不丢任务也不重复投递；记忆撤回原子阻断后续执行。",
+          files: ["simon_harness/session/store.py", "simon_harness/runtime/kernel.py", "simon_harness/runtime/handoff.py", "simon_harness/runtime/resilience.py"]
+        },
+        session_mgr: {
+          badge: "L3 · RUNTIME SUBMODULE",
+          bg: "#f1f5f9", color: "#0f172a",
+          title: "SessionManager（多会话持久化状态机）",
+          role: "对外承接 start / reply / event / retract / tick 完整生命周期，并把 BOCPD 与 AdaptiveDecisionEngine 真正接进每次状态转移。",
+          steps: [
+            "sessions 表存储 prompt、mode、state、parsed_task_json、evidence_json、hold_token、decision_json 等完整字段（支持自动 ALTER TABLE 迁移）。",
+            "meta 表持久化 bocpd_state；每次回复、槽位冲突、quiet_tick、事实失效、记忆撤回与任务提交均实时更新并落盘。",
+            "进入 WAITING_USER 或收到动态事件时，构建多会话 DecisionState 调用策略引擎决定是否获取/跳过/释放 hold_token 或触发升级提醒。",
+            "严格执行授权与证据证书门控，只有所有条件完备时才通过 HarnessKernel 发布定时提醒。"
+          ],
+          io: "DB: root/sessions.sqlite (sessions, meta) + root/traces/<session_id>.jsonl\nAPI: start_session · reply_session · inject_event · retract_session_memory · tick_session · get_dynamics_state",
+          inv: "所有 SQLite 连接使用 contextlib.closing 管理；未获授权或证据不完备的会话绝不调用发布接口。",
+          files: ["simon_harness/session/store.py"]
+        },
+        split_sqlite: {
+          badge: "L3 · HANDOFF & RESILIENCE",
+          bg: "#f1f5f9", color: "#0f172a",
+          title: "HarnessKernel + Split-SQLite + Resilience",
+          role: "把定时任务注册与活跃修订切换分离到独立 SQLite 库，同时集成熔断器、调用预算计费与故障分类。",
+          steps: [
+            "submit_plan 先计算 Guard 安全提醒时刻，递增 rev，并向 Worker A/B 预注册定时行。",
+            "随后在 Sink 的 BEGIN IMMEDIATE 事务中校验前驱活跃、修订递增与记忆依赖，原子切换 current.rev。",
+            "到期 tick 时，即使 Worker A 崩溃，Worker B 仍会以唯一键与 rev == current.rev 幂等完成唯一一次投递。",
+            "resilience.py 提供 CircuitBreaker、BudgetMeter、ExecutionScope 与故障分类，保护外部模型/工具调用。"
+          ],
+          io: "TABLES: current · effects · events · event_log · consumed_events · intents · worker_timers",
+          inv: "Pre-Register-Before-Switch：预注册后崩溃仅丢失未发布修订（可重试），绝不会误触发旧修订或重复投递新修订。",
+          files: ["simon_harness/runtime/kernel.py", "simon_harness/runtime/handoff.py", "simon_harness/runtime/resilience.py"]
+        },
+        trace: {
+          badge: "L4 · OBSERVABILITY",
+          bg: "#ecfdf5", color: "#047857",
+          title: "Observability & Replay（确定性审计与回放层）",
+          role: "记录系统内每一条意图解析、策略决策、护盾判定、仲裁裁决与执行回执，形成可追溯、可逐字节复现的结构化时间线。",
+          steps: [
+            "TraceRecorder 以线程安全方式向 traces/<session_id>.jsonl 追加结构化 TraceEvent（含序号 seq、event_type、agent_id、payload）。",
+            "确定性模式下默认省略墙钟时间 ts，保证相同输入序列产出完全一致的日志产物。",
+            "format_trace() 将事件流渲染为人类可读审计时间线，CLI trace 子命令同时输出会话摘要、最新决策与 BOCPD 动态状态。"
+          ],
+          io: "IN : session_started · policy_decision · session_reply_parsed · arbiter_* · session_committed · session_revoked\nOUT: traces/<session_id>.jsonl + format_trace() 可读时间线",
+          inv: "关键状态转移与策略裁决必须留痕；离线重放链路不引入非确定性墙钟噪声。",
+          files: ["simon_harness/trace/recorder.py"]
+        },
+
+        /* Section 02 Nodes */
+        d_state: {
+          badge: "02 · INPUT ADAPTER",
+          bg: "#f8fafc", color: "#334155",
+          title: "DecisionState（多会话决策快照）",
+          role: "把 SessionManager 中的多个并发活跃会话或 DynamicWorld 的观测统一抽象为标准决策状态，屏蔽上层差异。",
+          steps: [
+            "扫描 sessions.sqlite 中全部非终结会话（RUNNING / WAITING_USER / WAITING_TIMER），映射为带截止步与关键性标记的 DecisionTask。",
+            "将等待用户确认/证据的会话挂载到 pending_asks（不虚构未授权即可执行的假保底槽位），准确刻画等待期间的外部抢占与失效风险。",
+            "按当前活跃任务数自动标注 scale_tag（S / M / L）并生成合法动作集合 legal_actions()。"
+          ],
+          io: "IN : active_sessions (list[dict]) + target_session_id + now_min\nOUT: DecisionState(tasks, slots, queries, slot_status, hold_expiry, pending_asks)",
+          inv: "状态快照严格不包含任何环境隐藏真值，确保上层策略与真实部署观测完全一致。",
+          files: ["simon_harness/planner/adaptive_policy.py"]
+        },
+        d_net: {
+          badge: "02 · NEURAL POLICY & VALUE",
+          bg: "#eff6ff", color: "#1d4ed8",
+          title: "Action-Conditioned Actor-Critic（尺度无关双头网络）",
+          role: "在任意并发任务数与任意合法动作数下，同时输出各合法动作的策略先验概率 π(a|s) 与当前局势价值估计 V(s)。",
+          steps: [
+            "全局状态特征（24 维比例化紧迫度、EDF 余量比与 8 维 BOCPD 后验）经 state_enc 编码为 h_s ∈ R^192。",
+            "每个合法动作抽 24 维局部特征（动作类型、任务紧迫度、槽位竞争任务占比、护盾标记），共享 action_enc 编为 h_a[i] ∈ R^192。",
+            "Actor 头对每个动作拼接 [h_s, h_a[i], h_s ⊙ h_a[i]] 打分，叠加 EDF 掩码后 softmax 输出策略分布。",
+            "Critic 头对全部有效动作向量做置换不变的掩码均值池化，与 h_s 拼接输出标量局势估分 V(s)。"
+          ],
+          io: "IN : state_feat (24) + action_feats (N_a × 24) + edf_mask (N_a)\nOUT: masked_probs (N_a) + scalar value V(s)",
+          inv: "输入维度与参数量完全独立于任务总数与候选动作数 N_a，支持跨规模直接前向推理。",
+          files: ["simon_harness/planner/adaptive_policy.py", "research/rl_agents.py"]
+        },
+        d_gate: {
+          badge: "02 · SELECTIVE COMPUTE",
+          bg: "#f5f3ff", color: "#6d28d9",
+          title: "Selective Search Gate（置信度与不确定度门控）",
+          role: "按当前策略把握程度与环境稳定度动态决定“直接执行网络动作”还是“启动在线信念搜索”，平衡推理延迟与决策质量。",
+          steps: [
+            "计算策略网络输出的第一名与第二名动作概率差：margin = p_(1) − p_(2)。",
+            "读取 BOCPD 实时混合认知不确定度 epistemic_uncertainty 以及 EDF 安全余量 edf_margin。",
+            "当且仅当高置信（margin ≥ τ_m）、低不确定度（unc < τ_u）且安全余量充足（edf_margin > 0）时，直接跳过搜索输出网络动作；否则进入 CRN-PUCT。"
+          ],
+          io: "IN : priors_safe + epistemic_uncertainty + edf_margin\nOUT: search_triggered (bool) → Fast Path 或 CRN-PUCT",
+          inv: "环境突变导致 BOCPD 不确定度拉高，或 EDF 逼近边界时，强制打开搜索不得跳过。",
+          files: ["simon_harness/planner/adaptive_policy.py", "research/safe_mcts.py"]
+        },
+        d_puct: {
+          badge: "02 · BELIEF SEARCH",
+          bg: "#fffbeb", color: "#b45309",
+          title: "Belief-Space CRN-PUCT（共同随机数低方差信念搜索）",
+          role: "在神经网络先验基础上，利用 BOCPD 当前实时估计的 4 个环境概率向前滚动推演多步，精准比较各候选动作的长期净效用。",
+          steps: [
+            "按网络先验筛出 Top-K 根候选动作，并强制保底纳入最优 HOLD / ASK / RELEASE / ESCALATE 保持候选多样性。",
+            "采用共同随机数（CRN）：每一轮模拟先生成统一基础种子，让所有 K 个候选动作面对完全相同的外生抢占/回复/失效样本。",
+            "在 sample_belief_step 中按排序槽位与因子等量消耗随机数，滚动推演 3–4 步，未终局叶节点用 Critic 价值头 V(s') 收尾。",
+            "汇总各候选均值 Q_mean 并叠加轻量先验项 0.05 · p_prior，选出最优安全动作。"
+          ],
+          io: "IN : DecisionState + safe_actions + BOCPD estimates + Neural Scorer\nOUT: 最优安全 Action + action_scores 字典",
+          inv: "所有推演分支严格仅使用 BOCPD 在线估计率且每步强制受 EDF 护盾约束。",
+          files: ["simon_harness/planner/adaptive_policy.py", "research/safe_mcts.py"]
+        },
+        d_actions: {
+          badge: "02 · ACTION OUTPUT",
+          bg: "#f1f5f9", color: "#0f172a",
+          title: "Unified Action Space（统一六类决策动作）",
+          role: "把“等待、询问、可逆占位、释放占位、正式执行、请求人类介入”置于同等地位统一权衡，并将决策结果直接映射为运行时操作。",
+          steps: [
+            "HOLD：调用 ToolRegistry 获取可逆 hold_token 保护目标槽位。",
+            "WAIT / ASK：不额外付费占坑，保持 WAITING_USER 并结合 EvidenceState 推荐下一追问时段。",
+            "RELEASE：环境失效风险过高或不再值得占位时，主动释放已有 hold_token。",
+            "EXECUTE / ESCALATE：证据与授权完备时发布定时提交；EDF 余量耗尽或策略判定高危时触发升级提醒。"
+          ],
+          io: "OUT: PolicyDecision → SessionManager 状态变更 + policy_decision / policy_escalation_recommended 轨迹",
+          inv: "策略输出服从硬验证门控：即使评分偏向执行，未通过证据证书与审核授权前绝不越权提交。",
+          files: ["simon_harness/planner/adaptive_policy.py", "simon_harness/session/store.py"]
+        },
+
+        /* Section 03 Nodes */
+        sm_running: {
+          badge: "03 · SESSION STATE",
+          bg: "#eef2ff", color: "#4f46e5",
+          title: "RUNNING（会话初始化与规划态）",
+          role: "start_session 创建会话记录后的初始处理态，完成任务解析、初始证据建模与首次策略评估。",
+          steps: [
+            "调用 parse_task_prompt 解析截止时间、时长、忙时段、审核要求与最早约束。",
+            "初始化 EvidenceState 与记忆依赖 episode_ids，写入 sessions.sqlite 与 session_started 事件。",
+            "若无需审核且证据完备则直接评估并发布定时任务进入 WAITING_TIMER；否则转入 WAITING_USER。"
+          ],
+          io: "TRANSITIONS: RUNNING → WAITING_USER | WAITING_TIMER | FAILED",
+          inv: "会话一经创建即先持久化记录再做后续外部动作，防止中途异常丢失上下文。",
+          files: ["simon_harness/session/store.py"]
+        },
+        sm_wait_user: {
+          badge: "03 · SESSION STATE",
+          bg: "#fffbeb", color: "#b45309",
+          title: "WAITING_USER（等待用户确认或补充证据态）",
+          role: "在缺证据或需人工审核期间安全挂起会话，并由统一策略动态决定是否持有可逆占位。",
+          steps: [
+            "进入前调用 AdaptiveDecisionEngine 评估是否需要 HOLD（高竞争占坑、低竞争/高失效跳过占位）。",
+            "收到 defer / empty / unknown 或证据仍不完备的 reply 时，更新证据与 BOCPD 后继续停留本态，绝不误提交。",
+            "收到动态反馈事件（quiet_tick / slot_taken / fact_invalidated）时重评策略并按需调整占位。"
+          ],
+          io: "TRANSITIONS: WAITING_USER → WAITING_USER | WAITING_TIMER | REVOKED",
+          inv: "停留本态期间 published=False 且不向 Worker 注册可执行定时器；tick 不会触发任何外部执行。",
+          files: ["simon_harness/session/store.py"]
+        },
+        sm_wait_timer: {
+          badge: "03 · SESSION STATE",
+          bg: "#eff6ff", color: "#1d4ed8",
+          title: "WAITING_TIMER（定时等待与重排态）",
+          role: "授权与证据证书全部满足后，已通过 Guard 计算安全提醒时刻并向 Split-SQLite 发布活跃 Alarm 的待投递态。",
+          steps: [
+            "记录当前有效修订号 rev 与提醒时刻 alert_at。",
+            "若中途注入 reschedule 冲突事件，重新运行 Guard 并以前驱 Alarm 为条件原子发布 rev + 1。",
+            "等待外部时钟推进至 alert_at 并调用 tick_session 执行投递。"
+          ],
+          io: "TRANSITIONS: WAITING_TIMER → WAITING_TIMER (rev+1) | COMMITTED | REVOKED",
+          inv: "同一任务同时最多只有一个 active=1 的有效修订；重排发布失败不会破坏旧有效修订。",
+          files: ["simon_harness/session/store.py", "simon_harness/runtime/kernel.py"]
+        },
+        sm_committed: {
+          badge: "03 · SESSION STATE",
+          bg: "#ecfdf5", color: "#047857",
+          title: "COMMITTED（幂等完成态）",
+          role: "定时任务经 Worker A 或故障接管的 Worker B 唯一投递后的终结态。",
+          steps: [
+            "核验 Sink 中写入唯一回执 receipts 后，将状态转为 COMMITTED 并记录 session_committed 事件。",
+            "自动向持久化 BOCPD 回写成功存活观测（observe_contention(0, 1) 与 observe_invalidation(0, 1)）。",
+            "后续重复 tick 或事件注入保持幂等，不再产生额外副作用。"
+          ],
+          io: "TERMINAL STATE: executed_count = 1 (唯一回执 owner = A 或 B)",
+          inv: "受 Sink effects 唯一键保护，任何重试或双 Worker 并发触发均保证至多执行 1 次。",
+          files: ["simon_harness/session/store.py", "simon_harness/runtime/handoff.py"]
+        },
+        sm_revoked: {
+          badge: "03 · SESSION STATE",
+          bg: "#fef2f2", color: "#b91c1c",
+          title: "REVOKED（撤回终止态）",
+          role: "用户显式取消（cancel）或源记忆被撤回（retract_session_memory）后进入的不可恢复安全终止态。",
+          steps: [
+            "幂等回滚当前持有的 hold_token，并撤销 Sink 中关联的活跃定时修订。",
+            "清除 rev / alert_at 并置 approval_granted=False，写入 session_revoked 审计记录。",
+            "记忆撤回路径同步更新 BOCPD 失效观测（observe_invalidation(1, 0)）。"
+          ],
+          io: "TERMINAL STATE: hold_token = None · published = False · executed_count = 0",
+          inv: "一旦进入 REVOKED，后续任意时间点的 tick 均保持 REVOKED 且严格产生 0 次执行。",
+          files: ["simon_harness/session/store.py", "simon_harness/runtime/handoff.py"]
+        },
+        gate_mem: {
+          badge: "03 · ARBITER GATE 1",
+          bg: "#fffbeb", color: "#b45309",
+          title: "门 ① 记忆溯源校验（Memory Provenance Gate）",
+          role: "验证提案依赖的所有历史 episode 与 wiki 版本在当前时刻仍然有效，防止基于过时或作废信息做决策。",
+          steps: [
+            "检查 proposal.memory_deps 是否非空。",
+            "调用 ExperienceWiki.validate_dependencies(deps, now_ts) 核对存在性、未撤回标记与 TTL 有效期。",
+            "任一依赖失效即判定 rejected_memory，并立即回滚提案持有的 hold_token。"
+          ],
+          io: "CHECK: validate_dependencies(memory_deps, now_ts)\nFAIL : status = rejected_memory + rollback(hold_token)",
+          inv: "排在槽位竞争之前，失效记忆提案绝无机会抢占其他合法提案的共享槽位。",
+          files: ["simon_harness/agents/arbiter.py", "simon_harness/memory/experience_wiki.py"]
+        },
+        gate_cert: {
+          badge: "03 · ARBITER GATE 2",
+          bg: "#f5f3ff", color: "#6d28d9",
+          title: "门 ② 证据证书校验（Evidence Certificate Gate）",
+          role: "确保进入资源分配与提交阶段的提案已具备完备的完成证据，拒绝未经证明的盲目提交。",
+          steps: [
+            "检查 proposal.certificate_ok 布尔标记与附带的 certificate_reason。",
+            "若证书未通过，将裁决置为 clarify 并保留缺失原因以便回问用户。",
+            "同步回滚该提案持有的临时占位 hold_token，释放被锁资源。"
+          ],
+          io: "CHECK: proposal.certificate_ok == True\nFAIL : status = clarify + rollback(hold_token)",
+          inv: "未证明满足目标约束的提案不得进入共享资源竞争与不可逆执行阶段。",
+          files: ["simon_harness/agents/arbiter.py", "simon_harness/verify/certificate.py"]
+        },
+        gate_conflict: {
+          badge: "03 · ARBITER GATE 3",
+          bg: "#eff6ff", color: "#1d4ed8",
+          title: "门 ③ 跨智能体资源冲突裁决（Slot Conflict Gate）",
+          role: "解决多个领域智能体同时争抢同一共享资源槽位（如日历时段或发布窗口）的竞态冲突。",
+          steps: [
+            "将通过前两道门的提案按确定性优先级键 (not is_critical, deadline_min, -confidence, agent_id) 排序。",
+            "维护已占用槽位集合 claimed_slots（初始化包含外部 shared_busy_slots）。",
+            "高优先级提案占领目标槽位；同槽位低优先级冲突提案判定 deferred_conflict 并幂等回滚其 hold_token。"
+          ],
+          io: "SORT KEY: (not is_critical, deadline_min, -confidence, agent_id)\nFAIL    : status = deferred_conflict + rollback(hold_token)",
+          inv: "同一共享资源槽位在同一轮仲裁中至多放行一个提案，且关键任务始终优先于普通任务。",
+          files: ["simon_harness/agents/arbiter.py"]
+        },
+        gate_review: {
+          badge: "03 · ARBITER GATE 4",
+          bg: "#ecfdf5", color: "#047857",
+          title: "门 ④ 权限与审核门控（Review Authority Gate）",
+          role: "作为不可逆提交前的最后一道人工/策略授权关卡，决定提案是立即放行还是挂起等待审核。",
+          steps: [
+            "检查 proposal.requires_review 以及全局关键任务强制审核策略 require_review_for_critical。",
+            "需要人工确认时标记为 awaiting_review，不触发 IRREVERSIBLE_COMMIT 工具。",
+            "全部满足时标记为 approved，由协调器显式以 allow_irreversible=True 执行提交。"
+          ],
+          io: "PASS: status = approved → allow_irreversible=True\nHOLD: status = awaiting_review",
+          inv: "不可逆外部动作的授权权完全收口在仲裁协调层，杜绝底层 worker 越权提交。",
+          files: ["simon_harness/agents/arbiter.py", "simon_harness/agents/coordinator.py"]
+        },
+        sq_arm: {
+          badge: "03 · SPLIT-SQLITE STEP 1",
+          bg: "#f1f5f9", color: "#0f172a",
+          title: "1. Arm Worker A/B（双 Worker 预注册）",
+          role: "在修改主状态前，先把新修订的定时任务分别写入 Worker A 和 Worker B 各自的独立 SQLite 数据库。",
+          steps: [
+            "调用 LocalPair.arm(alarm) 向两个分离的 WorkerStore 写入 (job, rev, target, limit)。",
+            "此时 Sink 中的 current.rev 尚未切换，即使 Worker 提前扫描也会因修订号不匹配而被拒绝投递。",
+            "这一阶段完全不依赖跨库分布式事务。"
+          ],
+          io: "WRITE: worker_A.sqlite, worker_B.sqlite (rev = new_rev)",
+          inv: "若预注册中途发生崩溃，旧活跃修订不受任何影响，新预注册行永远无法单独生效。",
+          files: ["simon_harness/runtime/handoff.py"]
+        },
+        sq_switch: {
+          badge: "03 · SPLIT-SQLITE STEP 2",
+          bg: "#eff6ff", color: "#1d4ed8",
+          title: "2. Atomic Sink Switch（Sink 原子修订切换）",
+          role: "在双 Worker 均完成预注册后，在主控 Sink 数据库的单机事务内原子发布新修订。",
+          steps: [
+            "开启 BEGIN IMMEDIATE 写事务，通过 check_reminder 校验前驱修订活跃、新修订严格递增、尚无已投递回执。",
+            "若提供 memory_validator，在同一事务内再次校验依赖记忆未被撤回。",
+            "原子更新 current 表的 rev / target / limit / memory_deps 并写入发布审计事件。"
+          ],
+          io: "TXN: sink.sqlite BEGIN IMMEDIATE → UPDATE current SET rev = new_rev, active = 1",
+          inv: "修订切换是原子提交点：切换前旧修订生效，切换后仅新修订生效，不存在双活窗口。",
+          files: ["simon_harness/runtime/handoff.py", "simon_harness/runtime/kernel.py"]
+        },
+        sq_fire: {
+          badge: "03 · SPLIT-SQLITE STEP 3",
+          bg: "#ecfdf5", color: "#047857",
+          title: "3. Idempotent Fire（故障转移与幂等投递）",
+          role: "到期触发时容忍单个 Worker 宕机，并依靠 Sink 事务校验与唯一键保证恰好一次投递。",
+          steps: [
+            "tick 推进时钟，依次驱动活跃 Worker 调用 fire_reminder；若模拟或发生 Worker A 故障，由 Worker B 接管。",
+            "fire_reminder 在 Sink 事务内核验 active == 1、rev == current.rev、at <= limit 及 memory_validator 通过。",
+            "通过 effects 表唯一约束插入唯一投递记录（记录实际执行者 owner = A 或 B）。"
+          ],
+          io: "TXN: sink.sqlite → INSERT INTO effects(job, rev, owner, at) UNIQUE",
+          inv: "单 Worker 崩溃不丢任务；双 Worker 同时存活或重复 tick 绝不产生重复执行。",
+          files: ["simon_harness/runtime/handoff.py"]
+        },
+        sq_cascade: {
+          badge: "03 · CROSS-LAYER INVARIANT",
+          bg: "#fef2f2", color: "#b91c1c",
+          title: "Memory-Retraction Cascade（跨层记忆撤回级联）",
+          role: "贯穿 Memory、Kernel/Sink 与 Session 三层的核心一致性不变量，确保失效前提不会驱动未来定时操作。",
+          steps: [
+            "记忆层：ExperienceWiki.retract_episode(ep) 标记 retracted=1 并递增记忆版本号。",
+            "运行层：HarnessKernel.retract_memory 调用 invalidate_by_memory，在 Sink 事务中将引用该 ep 的全部活跃 current 行置 active=0。",
+            "会话层：SessionManager 将依赖该 ep 的会话置为 REVOKED、幂等回滚 hold_token，并更新 BOCPD 失效观测。",
+            "兜底层：即便跳过扫描，fire_reminder 在投递瞬间仍会二次调用 memory_validator 拦截已撤回依赖。"
+          ],
+          io: "TRIGGER: retract_session_memory(session_id, ep) / kernel.retract_memory(ep)\nEFFECT : Wiki retracted=1 ∧ Sink active=0 ∧ Session REVOKED ∧ Hold Rolled Back",
+          inv: "任何最终产生外部效果的执行，其依赖记忆在执行瞬间必然仍有效；记忆撤回后不存在旧定时器继续执行的竞态窗口。",
+          files: ["simon_harness/memory/experience_wiki.py", "simon_harness/runtime/handoff.py", "simon_harness/runtime/kernel.py", "simon_harness/session/store.py"]
+        }
+      };
+
+      const SCENARIOS = {
+        all: {
+          nodes: ["entry", "memory", "planning", "verify", "arbiter", "runtime", "trace"],
+          edges: ["e-entry-mem", "e-entry-plan", "e-entry-ver", "e-mem-plan", "e-ver-plan", "e-plan-arb", "e-plan-run", "e-ver-run", "e-arb-run", "e-arb-trace", "e-run-trace", "e-feedback", "e-retract-arb", "e-retract-run"]
+        },
+        normal: {
+          nodes: ["entry", "memory", "planning", "verify", "runtime", "trace"],
+          edges: ["e-entry-plan", "e-entry-ver", "e-mem-plan", "e-ver-plan", "e-plan-run", "e-ver-run", "e-run-trace", "e-feedback"]
+        },
+        drift: {
+          nodes: ["entry", "memory", "planning", "runtime", "trace"],
+          edges: ["e-entry-mem", "e-mem-plan", "e-plan-run", "e-run-trace", "e-feedback"]
+        },
+        retract: {
+          nodes: ["entry", "memory", "arbiter", "runtime", "trace"],
+          edges: ["e-entry-mem", "e-retract-arb", "e-retract-run", "e-run-trace"]
+        },
+        failover: {
+          nodes: ["entry", "verify", "arbiter", "runtime", "trace"],
+          edges: ["e-entry-ver", "e-ver-run", "e-arb-run", "e-arb-trace", "e-run-trace"]
+        }
+      };
+
+      const drawer = document.getElementById("drawer");
+      const backdrop = document.getElementById("drawer-backdrop");
+      const closeBtn = document.getElementById("drawer-close");
+      const clickables = document.querySelectorAll(".clickable[data-detail]");
+      const archNodes = document.querySelectorAll(".arch-node");
+      const archEdges = document.querySelectorAll(".arch-edge");
+      const scenarioBtns = document.querySelectorAll("#scenario-btns .btn");
+
+      function openDetail(key, el) {
+        const d = DETAILS[key];
+        if (!d) return;
+        clickables.forEach(c => c.classList.remove("selected"));
+        if (el) el.classList.add("selected");
+
+        const badge = document.getElementById("dr-badge");
+        badge.textContent = d.badge;
+        badge.style.background = d.bg;
+        badge.style.color = d.color;
+        document.getElementById("dr-title").textContent = d.title;
+        document.getElementById("dr-role").textContent = d.role;
+        document.getElementById("dr-steps").innerHTML = d.steps.map(s => `<li>${s}</li>`).join("");
+        document.getElementById("dr-io").textContent = d.io;
+        document.getElementById("dr-inv").textContent = d.inv;
+        document.getElementById("dr-files").innerHTML = d.files.map(f => `<li>${f}</li>`).join("");
+
+        drawer.classList.add("open");
+        backdrop.classList.add("open");
+        drawer.setAttribute("aria-hidden", "false");
+      }
+
+      function closeDetail() {
+        drawer.classList.remove("open");
+        backdrop.classList.remove("open");
+        drawer.setAttribute("aria-hidden", "true");
+        clickables.forEach(c => c.classList.remove("selected"));
+      }
+
+      clickables.forEach(el => {
+        el.addEventListener("click", (evt) => {
+          evt.stopPropagation();
+          openDetail(el.dataset.detail, el);
+        });
+      });
+
+      closeBtn.addEventListener("click", closeDetail);
+      backdrop.addEventListener("click", closeDetail);
+      document.addEventListener("keydown", (evt) => {
+        if (evt.key === "Escape") closeDetail();
+      });
+
+      function applyScenario(key) {
+        const sc = SCENARIOS[key] || SCENARIOS.all;
+        scenarioBtns.forEach(b => {
+          b.classList.remove("active", "active-teal", "active-red", "active-amber");
+          if (b.dataset.sc === key) {
+            if (key === "drift") b.classList.add("active-teal");
+            else if (key === "retract") b.classList.add("active-red");
+            else if (key === "failover") b.classList.add("active-amber");
+            else b.classList.add("active");
+          }
+        });
+        const ns = new Set(sc.nodes);
+        const es = new Set(sc.edges);
+        archNodes.forEach(n => n.classList.toggle("dimmed", !ns.has(n.dataset.id)));
+        archEdges.forEach(e => {
+          const hit = es.has(e.id);
+          e.classList.toggle("dimmed", !hit);
+          e.classList.toggle("highlight", key !== "all" && hit);
+        });
+      }
+
+      scenarioBtns.forEach(b => b.addEventListener("click", () => applyScenario(b.dataset.sc)));
+      applyScenario("all");
+    })();
+  </script>
+</body>
+</html>

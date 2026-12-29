@@ -1,0 +1,109 @@
+<svg viewBox="0 0 1160 344" width="1160" height="344" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+  </style>
+  <defs>
+    <marker id="df-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155" />
+    </marker>
+    <marker id="df-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0f766e" />
+    </marker>
+    <marker id="df-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb" />
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="1158" height="342" rx="14" fill="#fcfdff" stroke="#e2e8f0" stroke-width="1.5" />
+
+  <!-- Col 1 -->
+  <g>
+    <rect x="18" y="22" width="220" height="135" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.7" />
+    <text x="32" y="47" font-size="13.5" font-weight="700" fill="#0f172a">DecisionState</text>
+    <text x="32" y="67" font-size="11" fill="#475569" class="mono">sessions_to_decision_state()</text>
+    <text x="32" y="91" font-size="11.5" fill="#334155">• Active Tasks &amp; Deadlines</text>
+    <text x="32" y="110" font-size="11.5" fill="#334155">• Slot Status &amp; Hold TTL</text>
+    <text x="32" y="129" font-size="11.5" fill="#334155">• Pending Asks &amp; Legal Actions</text>
+  </g>
+
+  <g>
+    <rect x="18" y="184" width="220" height="138" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8" />
+    <text x="32" y="209" font-size="13.5" font-weight="700" fill="#115e59">BOCPDDynamicsEstimator</text>
+    <text x="32" y="229" font-size="11" fill="#0f766e" class="mono">meta.bocpd_state (SQLite)</text>
+    <text x="32" y="253" font-size="11.5" fill="#334155">• Beta-Binomial Run-Length Post</text>
+    <text x="32" y="272" font-size="11.5" fill="#334155">• 4 Rates (cont / reply / prior / inv)</text>
+    <text x="32" y="291" font-size="11.5" fill="#334155">• 8-dim Posterior + Epistemic Std</text>
+  </g>
+
+  <!-- Col 2 -->
+  <g>
+    <rect x="282" y="22" width="260" height="118" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8" />
+    <text x="298" y="47" font-size="13.5" font-weight="700" fill="#991b1b">Multi-Task EDF Safety Shield</text>
+    <text x="298" y="67" font-size="11" fill="#b91c1c" class="mono">worst_case_survivable_edf()</text>
+    <text x="298" y="90" font-size="11.5" fill="#334155">• Worst-Case 1-Step Rollforward</text>
+    <text x="298" y="109" font-size="11.5" fill="#334155">• Sorted Rescue Deadlines d_i ≥ t+i</text>
+    <text x="298" y="128" font-size="11.5" font-weight="700" fill="#dc2626">• Unsafe Action Mask (logit = -1e9)</text>
+  </g>
+
+  <g>
+    <rect x="282" y="166" width="260" height="156" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" />
+    <text x="298" y="191" font-size="13.5" font-weight="700" fill="#1d4ed8">Action-Conditioned Actor-Critic</text>
+    <text x="298" y="211" font-size="11" fill="#2563eb" class="mono">24-dim State + 24-dim Per-Action</text>
+    <text x="298" y="235" font-size="11.5" fill="#334155">• State Enc → h_s (192)</text>
+    <text x="298" y="254" font-size="11.5" fill="#334155">• Shared Action Enc → h_a[i] (192)</text>
+    <text x="298" y="273" font-size="11.5" fill="#334155">• Actor: [h_s, h_a, h_s⊙h_a] → π(a|s)</text>
+    <text x="298" y="292" font-size="11.5" fill="#334155">• Critic: Masked Mean Pool → V(s)</text>
+  </g>
+
+  <!-- Col 3 -->
+  <g>
+    <rect x="588" y="22" width="272" height="114" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8" />
+    <text x="604" y="47" font-size="13.5" font-weight="700" fill="#5b21b6">Selective Search Gate</text>
+    <text x="604" y="70" font-size="11.5" fill="#334155">Top1 − Top2 Margin ≥ τ_m</text>
+    <text x="604" y="89" font-size="11.5" fill="#334155">AND Epistemic Std &lt; τ_u AND EDF &gt; 0</text>
+    <text x="604" y="110" font-size="11.5" font-weight="700" fill="#7c3aed">Pass → Direct Shielded Policy</text>
+    <text x="604" y="126" font-size="11.5" fill="#6d28d9">Miss → Trigger Belief Search</text>
+  </g>
+
+  <g>
+    <rect x="588" y="166" width="272" height="156" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8" />
+    <text x="604" y="191" font-size="13.5" font-weight="700" fill="#b45309">Belief-Space CRN-PUCT</text>
+    <text x="604" y="211" font-size="11" fill="#d97706" class="mono">sample_belief_step()</text>
+    <text x="604" y="235" font-size="11.5" fill="#334155">• Top-K Candidates + HOLD / ASK</text>
+    <text x="604" y="254" font-size="11.5" fill="#334155">• Paired RNG Seeds Across Actions</text>
+    <text x="604" y="273" font-size="11.5" fill="#334155">• Rollout Under BOCPD Estimates</text>
+    <text x="604" y="292" font-size="11.5" fill="#334155">• Leaf Bootstrap via Critic V(s')</text>
+  </g>
+
+  <!-- Col 4 -->
+  <g>
+    <rect x="906" y="48" width="234" height="248" rx="11" fill="#0f172a" stroke="#334155" stroke-width="1.6" />
+    <text x="924" y="78" font-size="14" font-weight="700" fill="#ffffff">Unified Action Space</text>
+    <text x="924" y="98" font-size="11" fill="#94a3b8" class="mono">PolicyDecision → SessionManager</text>
+
+    <rect x="924" y="116" width="198" height="32" rx="7" fill="#1e293b" stroke="#3b82f6" />
+    <text x="936" y="136" font-size="12" font-weight="700" fill="#93c5fd">HOLD · 可逆占位</text>
+
+    <rect x="924" y="156" width="198" height="32" rx="7" fill="#1e293b" stroke="#475569" />
+    <text x="936" y="176" font-size="12" font-weight="700" fill="#e2e8f0">ASK / WAIT · 询问或等待</text>
+
+    <rect x="924" y="196" width="198" height="32" rx="7" fill="#1e293b" stroke="#475569" />
+    <text x="936" y="216" font-size="12" font-weight="700" fill="#e2e8f0">RELEASE · 释放占位</text>
+
+    <rect x="924" y="236" width="198" height="32" rx="7" fill="#1e293b" stroke="#475569" />
+    <text x="936" y="256" font-size="12" font-weight="700" fill="#e2e8f0">EXECUTE / ESCALATE</text>
+  </g>
+
+  <!-- Connectors -->
+  <path d="M 238 80 L 278 80" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#df-arr)" />
+  <path d="M 238 124 L 260 124 L 260 220 L 278 220" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#df-arr)" />
+  <path d="M 238 254 L 278 254" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#df-teal)" />
+  <path d="M 238 310 L 564 310 L 564 270 L 584 270" fill="none" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#df-teal)" />
+  <path d="M 412 140 L 412 162" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#df-arr)" />
+  <path d="M 542 210 L 564 210 L 564 80 L 584 80" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#df-blue)" />
+  <path d="M 542 248 L 584 248" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#df-blue)" />
+  <path d="M 724 136 L 724 162" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#df-arr)" />
+  <path d="M 860 80 L 884 80 L 884 142 L 902 142" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#df-arr)" />
+  <path d="M 860 246 L 902 246" fill="none" stroke="#d97706" stroke-width="2.2" marker-end="url(#df-arr)" />
+</svg>

@@ -21,11 +21,20 @@
 
 ## 系统架构
 
-<a href="docs/assets/simon-overview.zh.svg"><img src="docs/assets/simon-overview.zh.svg" alt="Simon 系统总览架构：BOCPD 在线变点检测、多任务 EDF 安全护盾、神经引导 CRN-PUCT、证据证书、四道门仲裁与跨层记忆撤回级联" width="100%"></a>
+> 交互式架构蓝图（支持点击 38 个模块查看设计契约与路径高亮）：[docs/architecture_visual.html](docs/architecture_visual.html)（下载后可直接用浏览器打开）；完整形式化定义见 [docs/architecture.md](docs/architecture.md)。
+
+<a href="docs/assets/simon-layered-arch.svg"><img src="docs/assets/simon-layered-arch.svg" alt="Simon Agent Harness 分层架构图：L1 Entry、L2 Memory/Planning/Verification、L3 Arbitration/Durable Runtime、L4 Trace 与在线 BOCPD 反馈环、跨层记忆撤回级联" width="100%"></a>
 
 核心包之间由两条不变量贯穿：
 1. **统一决策闭环**：`bocpd.py` 与 `adaptive_policy.py` 直接接管 `SessionManager` 多会话运行时的占位/等待/释放/升级决策；`meta.bocpd_state` 与 `decision_json` 持久化在 SQLite 中，重启后保留对环境竞争与失效概率的在线估计。`mode="live"` 严格透传至 `parse_task_prompt` / `parse_user_reply` 做 JSON Schema 校验，仅在显式 `--fallback-local` 时回退本地解析器。
-2. **跨层记忆撤回级联**：任何 `retract_memory(ep)` 在同一逻辑边界内同步撤销 `ExperienceWiki` 依赖、将内核活跃修订置 `active = 0`，并将依赖会话置为 `REVOKED`（到点 0 次执行）。完整 API 与形式化定义见 [docs/architecture.md](docs/architecture.md)。
+2. **跨层记忆撤回级联**：任何 `retract_memory(ep)` 在同一逻辑边界内同步撤销 `ExperienceWiki` 依赖、将内核活跃修订置 `active = 0`，并将依赖会话置为 `REVOKED`（到点 0 次执行）。
+
+### 统一决策引擎信号流
+
+<a href="docs/assets/simon-decision-engine.svg"><img src="docs/assets/simon-decision-engine.svg" alt="统一决策引擎信号流：DecisionState、BOCPDDynamicsEstimator、Multi-Task EDF Safety Shield、Action-Conditioned Actor-Critic、Selective Search Gate 与 Belief-Space CRN-PUCT" width="100%"></a>
+
+- **多任务安全护盾 + 在线变点追踪**：`worst_case_survivable_edf()` 对每步候选动作做最坏情况前推，并按截止线检验全部未完成关键任务的救援可行性，不安全动作直接屏蔽；`BOCPDDynamicsEstimator` 在线维护竞争率、回复率、可用先验与失效率四路精确 Beta-Binomial 后验。
+- **尺度无关策略 + 按需信念搜索**：24+24 动作条件 Actor-Critic 将任务特征与环境后验映射至固定维度，置信度门控仅在动作边际不足、认知不确定度升高或 EDF 裕量吃紧时按需触发低方差共同随机数信念搜索（CRN-PUCT）。
 
 ### 证据证书与风险门控主动询问
 
@@ -34,9 +43,9 @@
 - **结构化抽取 + 确定性校验求解**：模型负责自然语言规格抽取与定向修复；确定性求解器负责合法性校验、求解与“最早可行时段”证据证书签发（需同时拿到肯定回执并排除所有更早合法时段）。
 - **单步 Safe-VOI 与双资源 Guard**：仅在回复延迟或丢失也不越过关键截止的安全查询集合内排序；`Guard` 严格区分 `protected`、`conflict_proved` 与 `unresolved`，预算耗尽绝不伪装冲突证明。
 
-### 四道门仲裁、可逆回滚与崩溃安全交接
+### 持久化运行时、四道门仲裁与崩溃安全交接
 
-<a href="docs/assets/simon-arbiter-handoff.zh.svg"><img src="docs/assets/simon-arbiter-handoff.zh.svg" alt="VerifiableArbiter 四道门仲裁与可逆占位回滚、Split-SQLite 预注册切换和持久化会话状态机" width="100%"></a>
+<a href="docs/assets/simon-runtime-invariants.svg"><img src="docs/assets/simon-runtime-invariants.svg" alt="SessionManager 持久化状态机、VerifiableArbiter 四道门仲裁、Split-SQLite 预注册切换与跨层记忆撤回级联不变量" width="100%"></a>
 
 - **四道门仲裁与副作用分级**：工具按 `READ_ONLY` / `REVERSIBLE_HOLD` / `IRREVERSIBLE_COMMIT` 严格隔离；`VerifiableArbiter` 按 **记忆溯源 → 证据证书 → 跨智能体资源冲突 → 权限审核** 顺序裁决，任意拒绝或撞车路径均幂等回滚 `hold_token`。
 - **Split-SQLite 崩溃安全交接**：先向 Worker A/B 预注册定时器，再在 sink 事务中原子切换 `current.rev`；A 崩溃后由 B 接管并经唯一键幂等投递，全部状态变更写入无时间戳确定性 JSONL 时间线。
